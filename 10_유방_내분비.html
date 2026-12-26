@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>병태생리학 10단원 - 유방 · 내분비계 질환</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --surface-tint: #eef3f9;
+    --text: #1f242c;
+    --text-muted: #5b6472;
+    --border: #e3e0d8;
+    --accent: #2c4c7c;
+    --accent-soft: #e7eef8;
+    --ok: #1f6f54;
+    --ok-bg: #eaf6f1;
+    --ok-border: #9bd3be;
+    --err: #b83232;
+    --err-bg: #fdf0f0;
+    --err-border: #eab3b3;
+    --warn: #9a5708;
+    --warn-bg: #fef7e6;
+    --warn-border: #f0d399;
+    --mark-bg: #fff0a8;
+    --mark-text: #1c1912;
+    --star: #d98200;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(24, 34, 52, 0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #15181e;
+    --surface: #1e232c;
+    --surface-soft: #252b36;
+    --surface-tint: #223044;
+    --text: #edf0f5;
+    --text-muted: #9aa4b4;
+    --border: #303744;
+    --accent: #6ea0e6;
+    --accent-soft: #213046;
+    --ok: #4cc397;
+    --ok-bg: #183028;
+    --ok-border: #2a5b4a;
+    --err: #f07676;
+    --err-bg: #361e20;
+    --err-border: #683338;
+    --warn: #f2be6b;
+    --warn-bg: #352a19;
+    --warn-border: #664f2b;
+    --mark-bg: #665115;
+    --mark-text: #fff7d6;
+    --star: #f5b335;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.62; font-size: 16px; overflow-x: hidden;
+  }
+
+  .ql-banner {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); color: var(--warn);
+    padding: 9px 16px; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ql-banner.hidden { display: none; }
+  .ql-close {
+    background: transparent; border: 1px solid var(--warn-border); color: var(--warn);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .topbar-inner { max-width: 920px; margin: 0 auto; padding: 12px 16px 10px; }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .title-block { min-width: 0; }
+  .unit-kicker {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .sub-badge {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  h1 { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .stats-row {
+    margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .progress-track { flex: 1; min-width: 120px; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+  .stat-pill { font-weight: 700; color: var(--text); }
+  .stat-ok { color: var(--ok); }
+  .stat-err { color: var(--err); }
+
+  .filter-bar {
+    max-width: 920px; margin: 14px auto 0; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Chapter sub-filter */
+  .chapter-bar {
+    max-width: 920px; margin: 10px auto 0; padding: 0 16px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .ch-chip {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .ch-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  main {
+    max-width: 920px; margin: 14px auto 90px; padding: 0 16px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .empty-state {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 36px 20px; text-align: center; color: var(--text-muted);
+  }
+
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .q-card.state-ok { border-left: 4px solid var(--ok); }
+  .q-card.state-err { border-left: 4px solid var(--err); }
+
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .q-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .q-num { font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 7px; }
+  .q-exam { font-size: 12.5px; font-weight: 700; color: var(--text-muted); background: var(--surface-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 7px; }
+  .q-tag { font-size: 12px; color: var(--text-muted); padding: 2px 7px; border-radius: 7px; background: var(--surface-soft); }
+  .q-corrected {
+    font-size: 11.5px; font-weight: 700; color: var(--warn);
+    background: var(--warn-bg); border: 1px solid var(--warn-border); padding: 2px 8px; border-radius: 7px;
+  }
+  .star-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 9px; font-size: 14px; cursor: pointer; line-height: 1.2;
+  }
+  .star-btn.starred { color: var(--star); border-color: var(--warn-border); background: var(--warn-bg); }
+
+  .case-box {
+    background: var(--surface-soft); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 14.5px;
+  }
+  .case-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .q-stem { font-size: 16.5px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-row { display: flex; align-items: stretch; gap: 6px; }
+  .choice-btn {
+    flex: 1; text-align: left; border: 1.5px solid var(--border); background: var(--surface-soft);
+    color: var(--text); border-radius: 11px; padding: 11px 14px; font-size: 15px; line-height: 1.45;
+    cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .choice-btn:hover { border-color: var(--accent); }
+  .choice-idx { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+  .choice-btn.struck { opacity: 0.45; text-decoration: line-through; }
+  .choice-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+  .choice-btn.correct .choice-idx { color: var(--ok); }
+  .choice-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
+  .choice-btn.wrong .choice-idx { color: var(--err); }
+  .strike-btn {
+    width: 34px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .strike-btn.active { background: var(--border); color: var(--text); }
+
+  /* Explanation + Trigger Keyword Bar */
+  .exp-wrap { margin-top: 14px; display: none; flex-direction: column; gap: 10px; }
+  .exp-wrap.open { display: flex; }
+
+  .trigger-bar {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    border-radius: 11px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .trigger-label {
+    background: var(--warn);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .kw-mark {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+  }
+  .kw-bold {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .exp-box {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 13px 15px; font-size: 14.5px;
+  }
+  .exp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-weight: 800; font-size: 14px;
+  }
+  .ans-badge { color: var(--ok); }
+  .exp-body { margin: 0; white-space: pre-line; line-height: 1.72; }
+  .correction-note {
+    margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border);
+    color: var(--warn); font-size: 13px; font-weight: 600;
+  }
+
+  .concept-card { background: var(--surface-tint); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+  .concept-toggle {
+    width: 100%; border: none; background: transparent; color: var(--accent);
+    padding: 11px 15px; font-size: 14px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .concept-body { padding: 0 15px 14px; font-size: 14px; display: none; }
+  .concept-body.open { display: block; }
+  .concept-body ul { margin: 6px 0 0; padding-left: 18px; }
+  .concept-body li { margin-bottom: 4px; }
+  .mini-table {
+    width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
+    background: var(--surface); border-radius: 8px; overflow: hidden;
+  }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  .mini-table th { background: var(--surface-soft); font-weight: 700; color: var(--accent); }
+  .q-footer { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+
+  .unseen-wrap { max-width: 920px; margin: -60px auto 80px; padding: 0 16px; }
+  .unseen-card { background: var(--surface); border: 1.5px solid var(--accent); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .unseen-head {
+    width: 100%; border: none; background: var(--accent-soft); color: var(--accent);
+    padding: 14px 18px; font-size: 15px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .unseen-body { padding: 16px 18px; display: none; flex-direction: column; gap: 12px; }
+  .unseen-body.open { display: flex; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); font-size: 14px;
+  }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+  .check-item.done { opacity: 0.6; }
+
+  #pad-canvas { position: fixed; inset: 0; z-index: 60; pointer-events: none; touch-action: none; display: none; }
+  #pad-canvas.active { display: block; pointer-events: auto; cursor: crosshair; }
+  .pad-toolbar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+    padding: 7px 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    display: none; align-items: center; gap: 8px;
+  }
+  .pad-toolbar.active { display: flex; }
+  .pen-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .pen-dot.selected { border-color: var(--text); transform: scale(1.12); }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .pad-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80; background: rgba(15, 20, 30, 0.5);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 380px; width: 100%; padding: 20px; }
+  .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-primary { background: var(--err); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .toast {
+    position: fixed; bottom: 24px; right: 20px; z-index: 90;
+    background: #1f242c; color: #fff; padding: 10px 15px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 0.95; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 17px; }
+    .q-card { padding: 15px; }
+    .q-stem { font-size: 15.5px; }
+    .choice-btn { font-size: 14.5px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ql-banner" class="ql-banner">
+  <span>💡 아이패드 파일 앱 미리보기(Quick Look)에서는 저장·필기가 제한될 수 있습니다. 공유 버튼 → <strong>Safari에서 열기</strong>로 사용해 주세요.</span>
+  <button type="button" class="ql-close" id="ql-close-btn">닫기</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <div class="title-block">
+        <div class="unit-kicker">
+          <span id="unit-kicker-text">병태생리학</span>
+          <span class="sub-badge" id="unit-subtitle-badge"></span>
+        </div>
+        <h1 id="unit-title"></h1>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn" href="index.html" style="text-decoration:none;">🏠 홈</a>
+        <button type="button" class="icon-btn" id="pad-toggle-btn">✏️ 필기</button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn">🌙</button>
+        <button type="button" class="icon-btn" id="reset-btn">↺ 초기화</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <span>풀이 <span class="stat-pill" id="stat-solved">0/0</span></span>
+      <span>정답률 <span class="stat-pill stat-ok" id="stat-acc">0%</span></span>
+      <span>오답 <span class="stat-pill stat-err" id="stat-wrong">0</span></span>
+      <span>★ <span class="stat-pill" id="stat-star">0</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-chips" id="filter-chips">
+    <button type="button" class="chip active" data-filter="all">전체</button>
+    <button type="button" class="chip" data-filter="unsolved">미풀이</button>
+    <button type="button" class="chip" data-filter="wrong">오답</button>
+    <button type="button" class="chip" data-filter="starred">★ 북마크</button>
+  </div>
+  <div class="sub-actions">
+    <button type="button" class="mini-btn" id="retry-wrong-btn">오답만 다시 풀기</button>
+    <button type="button" class="mini-btn" id="toggle-all-exp-btn">해설 전체 펼치기</button>
+  </div>
+</div>
+
+<div class="chapter-bar" id="chapter-bar"></div>
+
+<main id="quiz-list"></main>
+
+<section class="unseen-wrap" id="unseen-wrap">
+  <div class="unseen-card">
+    <button type="button" class="unseen-head" id="unseen-toggle-btn">
+      <span>🎯 78회 대비 미출제 핵심 1분 체크 (요약집 3종 기반)</span>
+      <span id="unseen-arrow">▼ 펼치기</span>
+    </button>
+    <div class="unseen-body" id="unseen-body"></div>
+  </div>
+</section>
+
+<canvas id="pad-canvas"></canvas>
+<div class="pad-toolbar" id="pad-toolbar">
+  <button type="button" class="pen-dot selected" data-color="#1f242c" data-size="2.4" style="background:#1f242c;" title="검정펜"></button>
+  <button type="button" class="pen-dot" data-color="#2c4c7c" data-size="2.4" style="background:#2c4c7c;" title="파랑펜"></button>
+  <button type="button" class="pen-dot" data-color="#c92a2a" data-size="2.4" style="background:#c92a2a;" title="빨강펜"></button>
+  <button type="button" class="pen-dot" data-color="rgba(255, 212, 59, 0.45)" data-size="14" style="background:#ffd43b;" title="형광펜"></button>
+  <button type="button" class="pad-btn" id="pad-eraser-btn">지우개</button>
+  <button type="button" class="pad-btn" id="pad-undo-btn">되돌리기</button>
+  <button type="button" class="pad-btn" id="pad-clear-btn">모두 지우기</button>
+  <button type="button" class="pad-btn active" id="pad-done-btn">완료</button>
+</div>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <h3>풀이 기록을 초기화할까요?</h3>
+    <p>선택한 답안과 소거선 표시가 초기화됩니다. (★ 북마크와 1분 체크 기록은 유지됩니다.)</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="modal-cancel-btn">취소</button>
+      <button type="button" class="btn-primary" id="modal-confirm-btn">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="unit-meta" type="application/json">
+{
+  "id": "patho_u10",
+  "order": 10,
+  "subject": "병태생리학",
+  "title": "유방 · 내분비계 질환",
+  "subtitle": "범문 9판 23~24장 · 기출 27문항 (수정사항 1건 반영)",
+  "storagePrefix": "patho_u10_v1"
+}
+</script>
+
+<script id="unit-questions" type="application/json">
+[
+  {
+    "id": "u10_q01",
+    "chapter": "23장 유방",
+    "exam": "75회",
+    "number": 16,
+    "topic": "가족성 유방암·BRCA1",
+    "corrected": false,
+    "question": "어머니, 외할머니가 모두 유방암인 가족력이 있는 20대 여자의 유방암 발생 위험도를 확인하기 위해 시행하는 유전자 돌연변이 검사의 항목은?",
+    "choices": [
+      "APC",
+      "BCL2",
+      "BRCA1",
+      "MYC",
+      "RB1"
+    ],
+    "answer": 3,
+    "trigger": "==가족성 유방암 감수성 유전자(80~90%)== → **BRCA1** (BRCA2 · TP53 · CHEK2)",
+    "explanation": "유방암의 약 12%는 유전성 감수성 유전자(==BRCA1, BRCA2, TP53, CHEK2==)의 배선 돌연변이와 관련되며, 특히 ==BRCA1과 BRCA2== 변이는 단일유전자 가족성 유방암 원인의 80~90%를 차지합니다.\n• ① **APC**: 가족성 샘종성 폴립증(대장암) / ② **BCL2**: 세포사멸 억제(여포림프종) / ④ **MYC**: 원발암유전자(버킷림프종) / ⑤ **RB1**: 망막모세포종.",
+    "conceptTitle": "유방암 핵심 분류 & 위험인자 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "항목",
+        "핵심 포인트"
+      ],
+      "rows": [
+        [
+          "위험인자",
+          "==BRCA1/2·TP53==, 가족력, 이른 초경·늦은 폐경, 치밀유방, 비만 (==20세 전 분만·긴 모유수유는 위험↓==)"
+        ],
+        [
+          "상피내암",
+          "도관성(DCIS) vs ==소엽성(LCIS: E-카드헤린 소실, 비접착 양상)=="
+        ],
+        [
+          "침습암",
+          "==ER+/HER2-==(내강형, 최다) / ==ER-/HER2-==(바닥형·삼중음성암, 예후 불량)"
+        ],
+        [
+          "최대 예후인자",
+          "==겨드랑이 림프절 전이 상태== (석회화·고밀도 징후)"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q02",
+    "chapter": "24장 내분비계",
+    "exam": "14년 모의",
+    "number": 13,
+    "topic": "제1형 당뇨병·DKA 병태생리",
+    "corrected": false,
+    "question": "30세 F, 다음 다뇨증상이 있으며 최근 체중이 10kg 감소하였으며 BG = 1192 mg/dL, 흐린 시력이 나타나며 당뇨병성 케톤산증이 진단되었다. 이 질환의 병태생리는?",
+    "choices": [
+      "체중 증가로 인한 인슐린 감소",
+      "자가면역반응으로 인한 베타세포 파괴",
+      "인슐린 저항성 증가",
+      "체중 감소로 인한 항상성 소실",
+      "간에서 포도당 합성 증가"
+    ],
+    "answer": 2,
+    "trigger": "==다음·다뇨·체중감소 + 고혈당 + 당뇨병성 케톤산증(DKA)== → **제1형 당뇨병 = 자가면역반응에 의한 췌장 β세포 파괴**",
+    "explanation": "급격한 체중감소, 심한 고혈당, ==당뇨병성 케톤산증(DKA)==은 인슐린 절대 결핍이 원인인 ==제1형 당뇨병==의 전형적 소견입니다. 유전적 소인(==HLA-DR3, DR4==)을 가진 환자에서 자가면역반응으로 랑게르한스섬 ==β세포가 80% 이상 파괴==되어 발생합니다.\n• ③ 말초 인슐린 저항성 증가는 ==제2형 당뇨병==의 핵심 기전입니다.",
+    "conceptTitle": "제1형 vs 제2형 당뇨병 1초 비교 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "구분",
+        "제1형 당뇨병",
+        "제2형 당뇨병"
+      ],
+      "rows": [
+        [
+          "핵심 기전",
+          "==자가면역 → β세포 파괴== (인슐린 절대 결핍)",
+          "==말초 인슐린 저항성↑== + 상대적 분비 장애"
+        ],
+        [
+          "유전·HLA",
+          "==HLA-DR3, DR4== 연관, 일란성 일치율 30~70%",
+          "HLA 무관, 일란성 일치율 70~90%(가족력 강함)"
+        ],
+        [
+          "급성 합병증",
+          "==당뇨병성 케톤산증(DKA)== (아세톤 호흡)",
+          "==고혈당-고삼투성 비케톤성 증후군(HHS)=="
+        ],
+        [
+          "β세포 지표",
+          "==C-펩타이드↓== (인슐린 주사 필수)",
+          "초기 정상/증가, 후기 감소(아밀로이드 침착)"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q03",
+    "chapter": "24장 내분비계",
+    "exam": "14년 모의",
+    "number": 14,
+    "topic": "그레이브스병 병태생리",
+    "corrected": false,
+    "question": "그레이브스병은 젊은 성인에서 가장 흔히 발생하는 갑상선기능항진증이다. 이 질환이 발생했을 때 나타나는 주요 병인은?",
+    "choices": [
+      "카테콜아민 분비 증가",
+      "기초대사율 증가",
+      "서맥과 저체온증",
+      "갑상선 크기 감소",
+      "T3, T4, TSH 혈중 농도 감소"
+    ],
+    "answer": 2,
+    "trigger": "==그레이브스병(갑상선기능항진증)== → **기초대사율 증가** (T3·T4↑, TSH↓, 빈맥·열감·갑상선 비대)",
+    "explanation": "==그레이브스병==은 TSH 수용체에 결합해 자극(agonist)하는 ==IgG 자가항체(제2형 과민반응)==로 인해 갑상선호르몬(T3, T4)이 과다 분비되어 ==기초대사율이 증가==하는 질환입니다.\n• ① 카테콜아민 과다분비는 크롬친화세포종 / ③ 서맥·저체온은 갑상선기능저하증 / ④ 갑상선은 대칭적으로 ==비대== / ⑤ ==T3·T4 증가, TSH 감소==.",
+    "conceptTitle": "갑상선기능항진증 vs 저하증 핵심 지표 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "구분",
+        "호르몬 수치",
+        "대표 질환 · 임상증상"
+      ],
+      "rows": [
+        [
+          "기능항진증",
+          "==T3·T4 ↑, TSH ↓==",
+          "==그레이브스병==(제2형): 기초대사↑, 빈맥·심계항진, 체중↓, 열감·발한, ==안구돌출==, 정강뼈앞 점액부종"
+        ],
+        [
+          "기능저하증",
+          "==T3·T4 ↓, TSH ↑==",
+          "==하시모토 갑상선염==(성인 90%), ==크레틴병==(영아·정신지체): 서맥·저체온, 체중↑, 점액수종"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q04",
+    "chapter": "24장 내분비계",
+    "exam": "15년 1차 모의",
+    "number": 2,
+    "topic": "심방나트륨이뇨인자(ANF)",
+    "corrected": false,
+    "question": "심방의 특정세포에서 분비되는 호르몬으로 콩팥의 특이적 수용체와 결합하여 나트륨의 뇨 중 배설을 촉진하므로 안지오텐신 2에 의해 유도되는 혈관 수축과는 반대의 작용을 하는 것은?",
+    "choices": [
+      "tyroxine",
+      "calcitonin",
+      "renin",
+      "ANF",
+      "aldosterone"
+    ],
+    "answer": 4,
+    "trigger": "==심방 심근세포 분비 + Na⁺ 뇨 배설 촉진 + 안지오텐신 II 반대(혈관이완)== → **ANF(ANP)**",
+    "explanation": "==ANF(심방나트륨이뇨인자, atrial natriuretic factor = ANP)==는 심방 심근세포에서 분비되는 펩타이드 호르몬으로, 콩팥에서 나트륨 배설을 촉진하고 강력한 혈관이완 작용을 통해 ==안지오텐신 II(혈관수축) 및 알도스테론과 길항==합니다.\n• ① tyroxine(갑상샘·대사) / ② calcitonin(갑상샘·혈중 Ca²⁺↓) / ③ renin(콩팥 방사구체세포·안지오텐신 활성화) / ⑤ aldosterone(부신피질·Na⁺ 재흡수·K⁺ 배설).",
+    "conceptTitle": "주요 호르몬 분비기관 & 기능 매칭",
+    "conceptTable": {
+      "headers": [
+        "호르몬",
+        "분비기관",
+        "핵심 작용"
+      ],
+      "rows": [
+        [
+          "ANF / ANP",
+          "==심장(심방)==",
+          "==Na⁺ 배설↑, 혈관이완== (RAAS 길항)"
+        ],
+        [
+          "Calcitonin",
+          "==갑상샘(C세포)==",
+          "혈중 Ca²⁺ 농도 감소"
+        ],
+        [
+          "Renin",
+          "==콩팥(방사구체)==",
+          "안지오텐신 활성화 → 혈압 상승"
+        ],
+        [
+          "Aldosterone",
+          "==부신피질(사구대)==",
+          "Na⁺ 재흡수↑, K⁺ 배설↑"
+        ],
+        [
+          "ADH",
+          "==뇌하수체 후엽==",
+          "집합관 수분 재흡수↑"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q05",
+    "chapter": "24장 내분비계",
+    "exam": "15년 1차 모의",
+    "number": 12,
+    "topic": "제1형 당뇨병 특징",
+    "corrected": false,
+    "question": "제 1형 당뇨병을 가장 잘 설명한 것은?",
+    "choices": [
+      "인슐린이 상대적으로 부족하거나 인슐린 저항성이 발생",
+      "아세트산 또는 베타히드록시부티르산 같은 케톤체 생성",
+      "식이요법, 체중조절, 혈당강하제로 치료 가능",
+      "당뇨 합병증은 잘 발생하지 않음",
+      "베타세포의 질량이 정상이거나 약간 감소함"
+    ],
+    "answer": 2,
+    "trigger": "==제1형 당뇨병== → **지방 산화 과다 → 아세토아세트산·β-히드록시부티르산 등 케톤체 생성(DKA)**",
+    "explanation": "==제1형 당뇨병==은 인슐린 절대 결핍으로 세포가 포도당을 이용하지 못해 지방을 대체 에너지원으로 산화시키므로 ==아세토아세트산·β-히드록시부티르산 등의 케톤체가 과다 생성(케톤산증)==됩니다.\n• ①·③·⑤는 모두 ==제2형 당뇨병==의 특징이며, ④ 제1형 당뇨병도 미세혈관·대혈관 합병증 발생 위험이 높습니다.",
+    "conceptTitle": "당뇨병성 케톤산증(DKA) 생성 경로",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==인슐린 절대 부족== → 세포 포도당 섭취↓(고혈당) → ==지방·단백질 이화작용↑== → 유리지방산(FFA) 간 유입 → ==케톤체(아세토아세트산·β-히드록시부티르산·아세톤)== 생성 → 대사성 산증 + ==과일향(아세톤) 호흡==."
+    ]
+  },
+  {
+    "id": "u10_q06",
+    "chapter": "24장 내분비계",
+    "exam": "15년 1차 모의",
+    "number": 13,
+    "topic": "당뇨병성 케톤산증(DKA) 원인",
+    "corrected": true,
+    "question": "당뇨병성 케톤산증 원인은?",
+    "choices": [
+      "인슐린의 과도한 축적",
+      "요 포도당 증가",
+      "아디포넥틴 증가",
+      "지방과 단백질의 이화작용 증가",
+      "전해질 손실 증가"
+    ],
+    "answer": 4,
+    "trigger": "==당뇨병성 케톤산증(DKA) 원인== → **인슐린 결핍 → 지방과 단백질의 이화작용 증가** (★수정사항 반영)",
+    "explanation": "인슐린이 결핍되면 세포가 포도당을 에너지로 쓰지 못해 저장된 ==지방과 단백질의 이화작용(분해)이 급격히 증가==하고, 과량의 유리지방산이 간에서 케톤체로 전환되어 ==당뇨병성 케톤산증==이 발생합니다.\n• ★ ==과목별 수정사항(26.08.02) 반영==: 2015년 1차 모의평가 3권 해설집의 11·13번 정답 오기(`①→④`)를 정정한 확정 정답 **④**입니다.",
+    "conceptTitle": "DKA 핵심 기전 반복 출제 패턴",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==15년 1차 모의 13번==: 지방과 단백질의 ==이화작용 증가==.",
+      "==66회 15번==: 지방과 단백질의 ==분해 촉진==.",
+      "==77회 19번==: ==지방 이화작용 증가==."
+    ]
+  },
+  {
+    "id": "u10_q07",
+    "chapter": "24장 내분비계",
+    "exam": "15년 2차 모의",
+    "number": 15,
+    "topic": "그레이브스병 임상증상",
+    "corrected": false,
+    "question": "그레이브스병의 증상을 가장 잘 설명한 것은?",
+    "choices": [
+      "점액수종성 심장 비대",
+      "안와부위 부종과 부푼 얼굴",
+      "신체 및 지능 발달이 느려짐",
+      "갑상샘종(goiter) 발생과 기초대사율 감소",
+      "안구돌출과 땀이 많아짐"
+    ],
+    "answer": 5,
+    "trigger": "==그레이브스병 증상== → **안구돌출 + 땀 과다(열감·빈맥·체중감소·기초대사율↑)**",
+    "explanation": "==그레이브스병==은 갑상선기능항진증으로 기초대사율이 증가해 ==열감·땀 과다·빈맥·체중감소==가 나타나며, 안구 뒤쪽 지방·근육조직 염증으로 ==안구돌출(exophthalmos)==과 정강뼈앞 피부병증(오렌지 껍질·돼지피부)이 특징적입니다.\n• ① 점액수종성 심장비대, ② 부푼 얼굴, ③ 크레틴병(지능·신체발달 지연), ④ 기초대사율 감소는 모두 ==갑상선기능저하증== 증상입니다.",
+    "conceptTitle": "그레이브스병 3대 특징 (Triad)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "1) ==갑상샘기능항진증== (미만성 대칭적 갑상샘종, 기초대사↑, 열감·발한·빈맥·체중↓).",
+      "2) ==안구돌출증(안구병증)== (복시, 눈꺼풀 처짐/부종).",
+      "3) ==정강뼈앞 점액부종==(오렌지 껍질·돼지피부 양상)."
+    ]
+  },
+  {
+    "id": "u10_q08",
+    "chapter": "24장 내분비계",
+    "exam": "15년 모의",
+    "number": 12,
+    "topic": "쿠싱 증후군(고코르티솔혈증)",
+    "corrected": false,
+    "question": "혈액 중 ACTH 증가, 부신피질선종, 부신 과다증식, 부신 암종, 외인성 코르티코스테로이드 사용 등의 결과로 비만, 달덩이 얼굴, 안면 홍조, 혈압 상승, 성기능 이상 등을 초래하는 질환은?",
+    "choices": [
+      "애디슨 병",
+      "크롬친화성 세포종",
+      "콘 증후군",
+      "쿠싱 증후군",
+      "그레이브스 병"
+    ],
+    "answer": 4,
+    "trigger": "==ACTH↑ · 부신피질선종 · 외인성 스테로이드 + 비만·달덩이 얼굴·고혈압·성기능 이상== → **쿠싱 증후군**",
+    "explanation": "==쿠싱 증후군(부신피질기능항진증, 고코르티솔혈증)==은 외인성 스테로이드 투여(가장 흔함), ACTH 분비 뇌하수체샘종(내인성 최다 70%), 이소성 ACTH(소세포폐암), 부신선종/암종 등에 의해 코르티솔이 과다해져 ==중심성 비만, 달덩이 얼굴, 안면홍조, 고혈압, 골다공증, 성욕감퇴, 얇은 피부==가 나타납니다.\n• ① 애디슨병: 부신피질기능저하증(만성피로·체중감소·색소침착) / ② 크롬친화세포종: 부신수질 카테콜아민↑ / ③ 콘 증후군: 원발성 고알도스테론혈증(저칼륨혈증·근력저하).",
+    "conceptTitle": "부신 질환 4종 1초 감별표 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "병변 · 호르몬",
+        "핵심 임상 키워드"
+      ],
+      "rows": [
+        [
+          "쿠싱 증후군",
+          "부신피질 ==코르티솔 ↑==",
+          "==달덩이 얼굴==, 중심성 비만, ==골다공증==, 얇은 피부, 복부 보라색 줄무늬, 고혈압"
+        ],
+        [
+          "애디슨병",
+          "부신피질 ==코르티솔 ↓== (만성)",
+          "원발성 만성 부신파괴, 피로·체중↓·==입점막 갈색 색소침착=="
+        ],
+        [
+          "콘 증후군",
+          "부신피질 ==알도스테론 ↑==",
+          "고혈압 + ==저칼륨혈증==(근력저하·다뇨)"
+        ],
+        [
+          "크롬친화세포종",
+          "부신수질 ==카테콜아민 ↑==",
+          "==악성 고혈압, 두근거림(빈맥)==, 두통 (10% 법칙)"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q09",
+    "chapter": "24장 내분비계",
+    "exam": "66회",
+    "number": 15,
+    "topic": "제1형 당뇨병·케톤산혈증 원인",
+    "corrected": false,
+    "question": "제1형 당뇨병 환자에서 케톤산혈증이 나타나는 주요원인은?",
+    "choices": [
+      "체중증가",
+      "저포도당혈증",
+      "아디포넥틴 증가",
+      "과도한 인슐린 축적",
+      "지방과 단백질의 분해 촉진"
+    ],
+    "answer": 5,
+    "trigger": "==제1형 당뇨병 케톤산혈증(DKA) 주요원인== → **지방과 단백질의 분해 촉진** (인슐린 결핍)",
+    "explanation": "제1형 당뇨병에서는 인슐린 결핍으로 세포 내 포도당 유입이 차단되어 고혈당이 발생하고, 대신 ==지방과 단백질의 분해가 촉진==되어 간에서 케톤산이 대량 생성됨으로써 대사성 산증(케톤산혈증)과 아세톤 냄새 호흡이 유발됩니다.",
+    "conceptTitle": "케톤산혈증(DKA) 오답 선지 소거",
+    "conceptTable": null,
+    "conceptBullets": [
+      "① 체중증가(X) → ==체중감소== / ② 저포도당혈증(X) → ==고혈당증== / ④ 과도한 인슐린(X) → ==인슐린 절대 결핍==."
+    ]
+  },
+  {
+    "id": "u10_q10",
+    "chapter": "24장 내분비계",
+    "exam": "67회",
+    "number": 19,
+    "topic": "그레이브스병 사례 (TSH 수용체 항체)",
+    "corrected": false,
+    "question": "[19~20] 다음 사례를 읽고 각 문제에 적합한 답을 고르시오.\n45세 여자가 안구돌출, 복시(diplopia), 혈압 140/90 mmHg, 휴식 시 맥박수가 1분당 100회를 보였다. 목 앞쪽에 종괴가 있어 갑상샘종으로 추정되었다. 혈액검사 결과 전해질 농도, pH, 공복 시 혈당, 부갑상샘호르몬, 프로락틴 수치는 정상이었으나, T4 호르몬 농도가 정상치보다 높았으며, TSH의 수치가 낮았다. TSH 호르몬 수용체에 대한 항체는 양성이었다.\n\n위 질환의 병명은?",
+    "choices": [
+      "그레이브스병",
+      "쇼그렌증후군",
+      "뇌하수체샘종",
+      "전신홍반성루푸스",
+      "하시모토갑상샘염"
+    ],
+    "answer": 1,
+    "trigger": "==안구돌출·복시·빈맥·갑상샘종 + T4↑·TSH↓ + TSH 수용체 항체 양성== → **그레이브스병**",
+    "explanation": "안구돌출·복시·빈맥(100회/분)·갑상샘종과 함께 ==T4 상승, TSH 저하, TSH 수용체 자가항체 양성==은 ==그레이브스병==의 확진 소견입니다.\n• ② 쇼그렌증후군: 침샘·눈물샘 건조(4형) / ③ 뇌하수체샘종(TSH 분비형이면 TSH도 상승) / ④ SLE: 항핵항체(3형)·나비형 발진 / ⑤ 하시모토갑상샘염: 갑상선기능저하증(90%, T4↓·TSH↑, 아스카나지 세포).",
+    "conceptTitle": "그레이브스병 vs 하시모토갑상샘염 1초 대조",
+    "conceptTable": {
+      "headers": [
+        "항목",
+        "그레이브스병",
+        "하시모토갑상샘염"
+      ],
+      "rows": [
+        [
+          "기능 상태",
+          "==항진증== (T3·T4↑, TSH↓)",
+          "==저하증== (T3·T4↓, TSH↑)"
+        ],
+        [
+          "자가항체·기전",
+          "==TSH 수용체 자극 IgG== (제2형)",
+          "==갑상샘글로불린·TPO 항체== (Tc 세포 파괴)"
+        ],
+        [
+          "특징 소견",
+          "안구돌출, 복시, 정강뼈앞 점액부종",
+          "림프구 침윤, 여포 파괴, ==Askanazy 세포=="
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q11",
+    "chapter": "24장 내분비계",
+    "exam": "68회",
+    "number": 15,
+    "topic": "제2형 당뇨병 고혈당 기전",
+    "corrected": false,
+    "question": "제2형 당뇨에서 고혈당증을 일으키는 발병 기전은?",
+    "choices": [
+      "케톤산증",
+      "만성콩팥증후군",
+      "소르비톨의 생합성 감소",
+      "말초조직의 인슐린 저항성 증가",
+      "이자도관세포의 자가항체 생성"
+    ],
+    "answer": 4,
+    "trigger": "==제2형 당뇨병 고혈당 발병기전== → **말초조직의 인슐린 저항성 증가** (자유지방산·아디포카인·염증)",
+    "explanation": "==제2형 당뇨병==은 비만 등에 따른 자유지방산·아디포카인·만성염증으로 ==말초조직(근육·지방·간)의 인슐린 저항성이 증가==해 포도당 흡수가 줄고 간 포도당 생성이 늘어 고혈당이 발생합니다.\n• ① 케톤산증·⑤ 자가항체 생성은 제1형 당뇨 / ② 만성콩팥증후군은 당뇨 합병증 / ③ 당뇨에서는 소르비톨 생합성이 ==증가==해 세포 내 삼투압 손상을 유발합니다.",
+    "conceptTitle": "제2형 당뇨병 인슐린 저항성 핵심 3인자 (GNUP16)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==자유지방산(FFA) + 아디포카인 불균형 + 만성 염증== → 말초 인슐린 저항성↑ → 초기 보상성 고인슐린혈증 → 후기 β세포 기능부전(아밀린/아밀로이드 침착)."
+    ]
+  },
+  {
+    "id": "u10_q12",
+    "chapter": "24장 내분비계",
+    "exam": "69회",
+    "number": 15,
+    "topic": "당뇨병성 신증·토리경화증",
+    "corrected": false,
+    "question": "당뇨 진단을 받은 남성 환자가 단백뇨와 진행성 콩팥기능상실이 나타났다. 이때 콩팥에서 보이는 병리적 특징은?",
+    "choices": [
+      "초자변성증",
+      "토리경화증",
+      "다낭성변화",
+      "내측발돌기소실",
+      "아밀로이드침착"
+    ],
+    "answer": 2,
+    "trigger": "==당뇨병 + 단백뇨·진행성 콩팥기능상실== → **당뇨병성 토리경화증** (GBM 비후·혈관사이기질 과팽창·미세알부민뇨)",
+    "explanation": "==당뇨병성 토리경화증(사구체경화증)==은 1·2형 당뇨 모두에서 나타나는 대표적 미세혈관 합병증으로, ==토리바닥막(GBM) 비후와 혈관사이기질 과팽창(결절성 사구체경화증)==을 보이며 초기 미세알부민뇨에서 단백뇨·콩팥기능상실로 진행합니다.\n• ① 초자변성증: 안구 유리체 질환 / ③ 다낭성변화: 유전성 다낭콩팥병 / ④ 발돌기소실: 미세변화 토리병 / ⑤ 아밀로이드침착: 콩팥 아밀로이드증.",
+    "conceptTitle": "당뇨병 만성 미세혈관 합병증 3대 표적",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==콩팥==: 당뇨병성 ==토리경화증==(GBM 비후 → 미세알부민뇨 → 단백뇨·신부전).",
+      "==망막==: 당뇨병성 ==망막병증==(VEGF↑ → 혈관신생·유리체출혈·실명).",
+      "==신경==: 당뇨병성 ==신경병증==(미세혈관손상성 허혈 → 신경세포 손상)."
+    ]
+  },
+  {
+    "id": "u10_q13",
+    "chapter": "24장 내분비계",
+    "exam": "70회",
+    "number": 15,
+    "topic": "갑상선기능항진증·혈중 T3 증가",
+    "corrected": false,
+    "question": "다음 증상을 호소하는 37세의 여자에서 나타나는 내분비계 변화는?\n- 다습한 피부와 안구 돌출\n- 체온이 높고 땀 과다 분비\n- 빈맥과 과도한 가슴 두근거림\n- 수개월 동안의 신경쇠약과 현격한 체중 감소",
+    "choices": [
+      "프로락틴의 분비 증가",
+      "성장호르몬의 선천성 결함",
+      "부신피질자극호르몬의 분비 증가",
+      "혈청 갑상샘자극호르몬의 수치 증가",
+      "혈중 triiodothyronine(T3)의 수치 증가"
+    ],
+    "answer": 5,
+    "trigger": "==안구돌출 + 발한·열감 + 빈맥·두근거림 + 체중감소== → **갑상선기능항진증 = 혈중 T3(·T4) 증가, TSH 감소**",
+    "explanation": "다습한 피부, 안구돌출, 열감·발한, 빈맥·두근거림, 체중감소는 전형적인 ==갑상선기능항진증(그레이브스병)==입니다.\n• 내분비계 변화로 ==혈중 T3(triiodothyronine)와 T4 수치가 증가==하며, 음성 되먹임에 의해 ==혈청 TSH(갑상샘자극호르몬) 수치는 감소==합니다(④ 함정 주의!).",
+    "conceptTitle": "갑상선 검사 수치 함정 체크",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==항진증==: ==T3 ↑, T4 ↑, TSH ↓== (④ TSH 증가와 혼동 금지!).",
+      "==저하증==: ==T3 ↓, T4 ↓, TSH ↑==."
+    ]
+  },
+  {
+    "id": "u10_q14",
+    "chapter": "24장 내분비계",
+    "exam": "70회",
+    "number": 18,
+    "topic": "당뇨백내장·수정체 소르비톨 증가",
+    "corrected": false,
+    "question": "당뇨백내장 발생의 주된 기전은?",
+    "choices": [
+      "망막의 혈관신생",
+      "망막분리로 인한 출혈",
+      "망막동맥의 죽상경화증",
+      "수정체 내 소르비톨 증가",
+      "홍채 색소상피층의 글리코겐 증가"
+    ],
+    "answer": 4,
+    "trigger": "==당뇨백내장(수정체 혼탁) 주된 기전== → **알도오스 환원효소 → 수정체 내 소르비톨(sorbitol) 축적 → 삼투성 팽윤**",
+    "explanation": "만성 고혈당 상태에서 방수를 통해 수정체로 유입된 과잉 포도당이 ==알도오스 환원효소(aldose reductase, 폴리올 경로)==에 의해 ==소르비톨(sorbitol)==로 전환·축적됩니다.\n• 소르비톨은 세포막을 잘 통과하지 못하므로 ==수정체 내 삼투압이 높아져 수분·전해질이 유입되고 수정체가 팽윤·혼탁==해져 당뇨백내장이 발생합니다.\n• ① 망막의 혈관신생은 ==당뇨병망막병증==의 기전입니다.",
+    "conceptTitle": "당뇨병 안과 합병증 2종 1초 구분",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "핵심 기전",
+        "주요 물질"
+      ],
+      "rows": [
+        [
+          "당뇨백내장",
+          "폴리올 경로 활성 → ==수정체 삼투성 팽윤·혼탁==",
+          "==소르비톨(sorbitol)== (aldose reductase)"
+        ],
+        [
+          "당뇨병망막병증",
+          "망막 허혈 → ==신생혈관 형성(혈관신생)== → 출혈·박리·실명",
+          "==VEGF== 과다 발현"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q15",
+    "chapter": "24장 내분비계",
+    "exam": "71회",
+    "number": 14,
+    "topic": "당뇨병망막병증·혈관신생",
+    "corrected": false,
+    "question": "당뇨병망막병증의 주원인은?",
+    "choices": [
+      "세균감염",
+      "혈관신생",
+      "말초신경 손상",
+      "조직 내 심한 탈수",
+      "수정체 내 소르비톨 축적"
+    ],
+    "answer": 2,
+    "trigger": "==당뇨병망막병증(증식성) 주원인== → **저산소증 유도 VEGF → 혈관신생(neovascularization)**",
+    "explanation": "==당뇨병망막병증==(특히 실명으로 직결되는 증식성 망막병증)의 핵심 병태생리는 만성 미세혈관 폐쇄·저산소증으로 ==VEGF가 과다 발현되어 취약한 신생혈관이 생성(혈관신생)==되는 것입니다.\n• 신생혈관은 쉽게 터져 유리체출혈·망막박리·실명을 일으키며, ⑤ 수정체 내 소르비톨 축적은 ==당뇨백내장==의 원인입니다.",
+    "conceptTitle": "당뇨망막병증 비증식성 vs 증식성",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==비증식성(배경성)==: 미세동맥류, 소규모 출혈, 삼출물.",
+      "==증식성==: ==혈관신생(VEGF↑)== → 유리체출혈·망막박리·실명 (항-VEGF 주사 치료)."
+    ]
+  },
+  {
+    "id": "u10_q16",
+    "chapter": "24장 내분비계",
+    "exam": "71회",
+    "number": 15,
+    "topic": "내분비 호르몬-분비기관 매칭",
+    "corrected": false,
+    "question": "내분비 호르몬과 그 분비기관을 옳게 연결한 것은?",
+    "choices": [
+      "calcitonin - 갑상샘",
+      "erythropoietin - 골수",
+      "glucagon - 부갑상샘",
+      "atrial natriuretic peptide - 콩팥",
+      "antidiuretic hormone - 뇌하수체 전엽"
+    ],
+    "answer": 1,
+    "trigger": "==calcitonin - 갑상샘(C세포)== 정답! (EPO=콩팥, Glucagon=이자, ANP=심장, ADH=뇌하수체 후엽)",
+    "explanation": "==칼시토닌(calcitonin)==은 ==갑상샘== 여포곁세포(C세포)에서 분비되어 혈중 칼슘 농도를 낮춥니다.\n• ② erythropoietin(EPO): 골수(X) → ==콩팥== (골수에 작용하여 적혈구 생성 촉진).\n• ③ glucagon: 부갑상샘(X) → ==이자(α세포)==.\n• ④ ANP: 콩팥(X) → ==심장(심방)==.\n• ⑤ ADH(바소프레신): 뇌하수체 전엽(X) → ==뇌하수체 후엽==(시상하부 합성, 후엽 분비).",
+    "conceptTitle": "오답 4개 호르몬 진짜 분비기관 정리",
+    "conceptTable": {
+      "headers": [
+        "호르몬",
+        "오답 기관",
+        "진짜 분비기관"
+      ],
+      "rows": [
+        [
+          "calcitonin",
+          "-",
+          "==갑상샘== (정답)"
+        ],
+        [
+          "erythropoietin",
+          "골수",
+          "==콩팥=="
+        ],
+        [
+          "glucagon",
+          "부갑상샘",
+          "==이자 (α세포)=="
+        ],
+        [
+          "ANP",
+          "콩팥",
+          "==심장 (심방)=="
+        ],
+        [
+          "ADH",
+          "뇌하수체 전엽",
+          "==뇌하수체 후엽=="
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q17",
+    "chapter": "24장 내분비계",
+    "exam": "72회",
+    "number": 15,
+    "topic": "쿠싱증후군 임상증상·골다공증",
+    "corrected": false,
+    "question": "쿠싱증후군 환자에서 발생할 수 있는 증상은?",
+    "choices": [
+      "저혈압",
+      "골다공증",
+      "성욕 증가",
+      "체중 감소",
+      "피부각화증"
+    ],
+    "answer": 2,
+    "trigger": "==쿠싱증후군(고코르티솔혈증)== → **골다공증(뼈연화·골절)** · 고혈압 · 체중증가 · 성욕감퇴 · 얇은 피부",
+    "explanation": "과도한 코르티솔은 골형성 억제 및 파골세포 활성 촉진을 통해 ==골다공증(뼈연화증·척추 압박골절)==을 유발합니다.\n• ① 저혈압(X) → ==고혈압== / ③ 성욕 증가(X) → ==성욕 감퇴== / ④ 체중 감소(X) → ==체중 증가(중심성 비만)== / ⑤ 피부각화증(X) → ==얇은 피부(쉽게 멍듦·복부 보라색 줄무늬)==.",
+    "conceptTitle": "쿠싱증후군 필수 암기 증상 체크리스트",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==대사·외형==: 중심성 비만(체중↑), 달덩이 얼굴, 안면홍조, 고혈당(당불내성), 고혈압.",
+      "==피부·근골격==: ==얇은 피부==(멍·복부 줄무늬), 근육위축·사지쇠약, ==골다공증·골절==.",
+      "==생식·정신==: 성욕 감퇴, 월경불순, 다모증, 우울·불안."
+    ]
+  },
+  {
+    "id": "u10_q18",
+    "chapter": "24장 내분비계",
+    "exam": "73회",
+    "number": 16,
+    "topic": "당뇨병성 신경병증 병인",
+    "corrected": false,
+    "question": "당뇨병의 합병증으로 발생하는 신경병증의 병인이 될 수 있는 것은?",
+    "choices": [
+      "슈반세포 증식",
+      "역행성 축삭변성",
+      "신경세포내 대식세포 침윤",
+      "말초말이집단백질22(PMP22) 이상",
+      "미세혈관손상성 허혈로 유발되는 신경세포 손상"
+    ],
+    "answer": 5,
+    "trigger": "==당뇨병성 신경병증 병인== → **만성 고혈당 → 미세혈관손상성 허혈 → 신경세포 손상**",
+    "explanation": "만성 고혈당은 ==AGEs 형성, PKC 활성화, 산화적 스트레스·폴리올 경로 장애, 헥소사민 경로==를 통해 당뇨병성 미세혈관병을 일으키며, 신경에 혈액을 공급하는 ==미세혈관의 손상성 허혈로 신경세포가 손상==되어 당뇨병성 신경병증이 발생합니다.\n• ④ PMP22 이상은 유전성 말초신경병증인 ==샤르코-마리-투스병(CMT)==의 원인입니다.",
+    "conceptTitle": "당뇨병 만성합병증 4대 생화학 기전 (GNUP16)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "1) ==최종당화산물(AGEs)== 형성 → 혈관벽 교차결합·염증.",
+      "2) ==PKC(단백질인산화효소 C)== 활성화 → VEGF↑·혈관투과성↑.",
+      "3) ==폴리올 경로(소르비톨 축적) + 산화적 스트레스==.",
+      "4) ==헥소사민 경로==(과당-6-인산염 생성)."
+    ]
+  },
+  {
+    "id": "u10_q19",
+    "chapter": "24장 내분비계",
+    "exam": "73회",
+    "number": 19,
+    "topic": "쿠싱증후군 사례 (CRH↓·코티솔↑)",
+    "corrected": false,
+    "question": "[19~20] 다음 사례를 읽고 각 문제에 적합한 답을 고르시오.\n비만과 무월경 기왕력이 있는 45세 여자가 최근 3개월 동안 지속적 근육 쇠약을 호소하였다. 혈액검사 결과 코르티코트로핀분비 호르몬(corticotropin-releasing hormone) 수치 감소와 코티솔(cortisol) 수치 증가가 나타났으며, 덱사메타손(dexamethasone) 투여로도 이 두 호르몬의 수치가 개선되지 않았다.\n\n이 환자의 질환명은?",
+    "choices": [
+      "애디슨병(Addison's disease)",
+      "쿠싱증후군(Cushing's syndrome)",
+      "크롬친화세포종(pheochromocytoma)",
+      "고알도스테론혈증(hyperaldosteronism)",
+      "워터하우스-프리데릭센증후군(Waterhouse-Friderichsen syndrome)"
+    ],
+    "answer": 2,
+    "trigger": "==비만·무월경·근육쇠약 + 코티솔↑·CRH↓ + 덱사메타손 억제 실패== → **쿠싱증후군**",
+    "explanation": "비만·무월경·근육쇠약과 함께 ==혈중 코티솔 증가(음성 되먹임으로 시상하부 CRH 감소)== 및 ==덱사메타손 억제시험 실패==는 자율적 고코르티솔혈증인 ==쿠싱증후군==의 전형적 진단 소견입니다.\n• ⑤ 워터하우스-프리데릭센증후군: 원발성 급성 부신피질기능저하증(수막구균 패혈증 등에 의한 양측 부신출혈경색).",
+    "conceptTitle": "부신피질기능저하증 2종 (만성 vs 급성)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==애디슨병==: 원발성 ==만성== 부신피질기능저하증(자가면역 부신 파괴).",
+      "==워터하우스-프리데릭센증후군==: 원발성 ==급성== 부신피질기능저하증(부신출혈경색)."
+    ]
+  },
+  {
+    "id": "u10_q20",
+    "chapter": "24장 내분비계",
+    "exam": "73회",
+    "number": 20,
+    "topic": "쿠싱증후군 내인성 일차 원인·뇌하수체샘종",
+    "corrected": false,
+    "question": "[19~20 사례 연계] 이 질환을 일으킨 일차적 원인이 될 수 있는 것은?",
+    "choices": [
+      "뇌하수체샘종(pituitary adenoma)",
+      "부신수질종양(adrenal medulla neoplasia)",
+      "부신피질부전(adrenocortical insufficiency)",
+      "알도스테론-생산샘종(aldosterone-producing adenoma)",
+      "제2형 다발내분비샘종증(multiple endocrine neoplasia, type 2)"
+    ],
+    "answer": 1,
+    "trigger": "==내인성 쿠싱증후군 최다 원인(약 70%)== → **ACTH 분비 뇌하수체샘종(쿠싱병)**",
+    "explanation": "쿠싱증후군 전체에서 가장 흔한 원인은 외인성 스테로이드 투여이며, ==내인성 쿠싱증후군의 약 70%를 차지하는 가장 흔한 원인==은 ==ACTH 분비 뇌하수체샘종(쿠싱병)==입니다.\n• ② 부신수질종양 → 크롬친화세포종 / ③ 부신피질부전 → 애디슨병 / ④ 알도스테론-생산샘종 → 원발성 고알도스테론혈증(콘 증후군).",
+    "conceptTitle": "쿠싱증후군 4대 원인 비율",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==외인성(전체 최다)==: 글루코코르티코이드 약물 장기 투여.",
+      "==내인성 최다(약 70%)==: ==ACTH 분비 뇌하수체샘종== (쿠싱병).",
+      "==기타 내인성==: 부신피질선종/암종(ACTH 비의존), ==이소성 ACTH 분비 종양(소세포폐암 등)==."
+    ]
+  },
+  {
+    "id": "u10_q21",
+    "chapter": "24장 내분비계",
+    "exam": "75회",
+    "number": 17,
+    "topic": "소세포폐암·이소성 ACTH 분비",
+    "corrected": false,
+    "question": "소세포폐암으로 진단받은 환자에서 고혈압, 부종, 달덩이 같은 얼굴, 복부 줄무늬, 멍자국 등이 관찰되었다. 이러한 증상의 원인 진단을 위해 사용할 수 있는 지표 물질은?",
+    "choices": [
+      "멜라닌",
+      "세로토닌",
+      "상피성장인자",
+      "부갑상샘호르몬",
+      "부신피질자극호르몬"
+    ],
+    "answer": 5,
+    "trigger": "==소세포폐암 + 쿠싱증후군(달덩이 얼굴·복부 줄무늬·멍)== → **이소성 부신피질자극호르몬(ACTH)** 분비",
+    "explanation": "==소세포폐암==은 대표적인 부종양증후군 유발 종양으로, 종양세포가 ==부신피질자극호르몬(ACTH)을 이소성으로 과다 분비==해 부신피질을 자극함으로써 고혈압·달덩이 얼굴·복부 줄무늬·멍자국 등 ==쿠싱증후군==을 일으킵니다.\n• 이소성 ACTH 분비 주요 종양: ==소세포허파암종==, 카르시노이드, 갑상샘속질암종, 섬세포종양.",
+    "conceptTitle": "폐암 부종양증후군 호르몬 매칭",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==소세포폐암==: ==ACTH==(쿠싱증후군), ==ADH==(SIADH·저나트륨혈증).",
+      "==편평세포폐암==: ==PTHrP==(고칼슘혈증)."
+    ]
+  },
+  {
+    "id": "u10_q22",
+    "chapter": "24장 내분비계",
+    "exam": "75회",
+    "number": 19,
+    "topic": "스테로이드 유발 골다공증·파골세포 활성",
+    "corrected": false,
+    "question": "[19~20] 다음 사례를 읽고 각 문제에 적합한 답을 고르시오.\n심한 허리 통증으로 당질코르티코이드(glucocorticoid)와 비스테로이드소염약(NSAID)을 장기 복용하고 있던 60대 여자가 넘어져서 척추가 골절되었다. 이중에너지 방사선흡수법 검사 결과 골밀도 감소가 확인되었고, 혈액 검사 결과 칼슘과 인의 농도는 정상이었다.\n\n위 환자에서 골밀도 감소의 병태생리기전은?",
+    "choices": [
+      "요산염 결정 침착",
+      "골모세포 활성 증가",
+      "연골세포 활성 증가",
+      "파골세포 활성 증가",
+      "층판뼈의 모자이크양상 재형성"
+    ],
+    "answer": 4,
+    "trigger": "==당질코르티코이드 장기 복용 + 골밀도 감소·척추 골절(Ca·P 정상)== → **골모세포 억제 + 파골세포 활성 증가**",
+    "explanation": "당질코르티코이드(스테로이드)를 장기 복용하면 ==골모세포(뼈형성)의 활성·생존은 억제==되고 ==파골세포(뼈흡수)의 활성이 증가==하여 뼈흡수가 뼈형성을 초과하므로 골밀도 감소(골다공증)와 척추 골절이 발생합니다(혈중 Ca²⁺·P는 정상).\n• ① 통풍 / ⑤ 파제트병(Paget disease)의 특징적 소견입니다.",
+    "conceptTitle": "골대사 질환 병리 키워드 3종 비교",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==골다공증(스테로이드·폐경)==: ==파골세포 활성↑ / 골모세포↓==, 혈청 Ca·P·ALP 정상.",
+      "==통풍==: 관절 내 ==요산염 결정== 침착.",
+      "==파제트병==: ==층판뼈의 모자이크 양상== 재형성, ALP 급증."
+    ]
+  },
+  {
+    "id": "u10_q23",
+    "chapter": "24장 내분비계",
+    "exam": "75회",
+    "number": 20,
+    "topic": "당질코르티코이드 중단 후 변화",
+    "corrected": false,
+    "question": "[19~20 사례 연계] 골절 후 환자는 의사 지시에 따라 당질코르티코이드 복용을 중단하였다. 예상되는 변화는?",
+    "choices": [
+      "면역기능 약화",
+      "염증반응 감소",
+      "고혈압 위험 증가",
+      "고혈당 위험 증가",
+      "골다공증 위험 감소"
+    ],
+    "answer": 5,
+    "trigger": "==당질코르티코이드 복용 중단== → **스테로이드 부작용(골다공증·고혈압·고혈당·면역억제) 위험 감소**",
+    "explanation": "당질코르티코이드(스테로이드)는 ==면역억제, 항염증, 고혈압, 고혈당(당불내성), 골다공증==을 유발합니다. 따라서 복용을 중단하면 ①~④와 반대 방향의 변화가 나타나며 ==골다공증 위험이 감소==합니다.",
+    "conceptTitle": "당질코르티코이드 장기 복용 vs 중단 효과",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==장기 복용 시==: 면역기능 약화, 염증반응 감소, 고혈압↑, 고혈당↑, 골다공증↑.",
+      "==복용 중단 시==: 위 부작용이 완화되어 ==골다공증 위험 감소== (단, 부신억제 방지를 위해 점진 감량 필요)."
+    ]
+  },
+  {
+    "id": "u10_q24",
+    "chapter": "24장 내분비계",
+    "exam": "76회",
+    "number": 14,
+    "topic": "그레이브스병 진단 지표·갑상샘호르몬",
+    "corrected": false,
+    "question": "다음 증상의 원인 진단을 위해 사용할 수 있는 지표물질은?\n• 열불내성(heat intolerance)\n• 안구돌출(exophthalmos)\n• 정강뼈앞점액부종(pretibial myxedema)",
+    "choices": [
+      "성장호르몬",
+      "갑상샘호르몬",
+      "부갑상샘호르몬",
+      "생식샘자극호르몬",
+      "부신피질자극호르몬"
+    ],
+    "answer": 2,
+    "trigger": "==열불내성 + 안구돌출 + 정강뼈앞점액부종== → **그레이브스병 = 갑상샘호르몬(T3·T4↑, TSH↓)**",
+    "explanation": "==열불내성(더위를 못 참음), 안구돌출, 정강뼈앞점액부종==은 그레이브스병(갑상샘기능항진증)의 3대 핵심 증상이며, 진단을 위해 혈청 ==갑상샘호르몬(T3·T4 증가)==과 TSH(감소)를 측정합니다.",
+    "conceptTitle": "그레이브스병 기출 키워드 총정리",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==증상==: 열불내성·발한, 빈맥·심계항진, 체중감소, ==안구돌출·복시==, ==정강뼈앞점액부종==.",
+      "==검사==: ==T3·T4 ↑, TSH ↓, TSH 수용체 항체(+)==."
+    ]
+  },
+  {
+    "id": "u10_q25",
+    "chapter": "24장 내분비계",
+    "exam": "76회",
+    "number": 15,
+    "topic": "크롬친화세포종(Pheochromocytoma)",
+    "corrected": false,
+    "question": "부신수질에서 카테콜아민의 분비를 증가시켜 두근거림과 악성 혈압상승이 특징인 내분비 질환은?",
+    "choices": [
+      "쿠싱병",
+      "애디슨병",
+      "콘증후군",
+      "쿠싱현상",
+      "크롬친화세포종"
+    ],
+    "answer": 5,
+    "trigger": "==부신수질 + 카테콜아민 과다분비 + 두근거림·악성 고혈압== → **크롬친화세포종** (10% 법칙)",
+    "explanation": "==크롬친화세포종(갈색세포종, pheochromocytoma)==은 부신수질의 크롬친화세포에서 기원한 종양으로 ==카테콜아민(에피네프린·노르에피네프린)을 과다 분비==해 환자의 90%에서 발작성·악성 고혈압과 심계항진(두근거림)·두통·발한을 일으킵니다.",
+    "conceptTitle": "크롬친화세포종 10% 법칙 (GNUP16)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==10% 양측성== · ==10% 악성== · ==10% 부신외 발생== · ==10% 고혈압과 무관==(90%는 고혈압 동반)."
+    ]
+  },
+  {
+    "id": "u10_q26",
+    "chapter": "24장 내분비계",
+    "exam": "77회",
+    "number": 19,
+    "topic": "제1형 당뇨 DKA 사례 (지방 이화작용)",
+    "corrected": false,
+    "question": "[19~20] 다음 사례를 읽고 각 문제에 대한 적합한 답을 고르시오.\n1형당뇨병이 있는 18세 남자가 응급실로 실려 왔다. 환자는 호흡이 가쁘고, 심박수는 분당 112회였다. 환자는 헛소리를 하고, 숨 쉴 때 과일향이 났다. 혈액 검사 결과 케톤체 반응이 양성이었고, HbA1c의 수치가 8%였다(HbA1c 정상범위 4~6%).\n\n이 환자의 질환은?",
+    "choices": [
+      "요중 포도당 감소",
+      "단백질 합성 증가",
+      "아디포넥틴 증가",
+      "전해질 손실 감소",
+      "지방 이화작용 증가"
+    ],
+    "answer": 5,
+    "trigger": "==1형당뇨 + 과일향(아세톤) 호흡 + 케톤체 양성(DKA)== → **지방 이화작용 증가**",
+    "explanation": "1형 당뇨병 환자에서 빈호흡·빈맥·의식저하·==과일향(아세톤) 호흡·케톤체 양성==은 ==당뇨병성 케톤산증(DKA)==이며, 인슐린 부족으로 ==지방 이화작용(산화)이 증가==해 케톤산이 대량 생성됩니다.\n• ① 요중 포도당 ==증가==(당뇨·삼투성 이뇨) / ② 단백질 ==이화(분해) 증가== / ④ 삼투성 이뇨로 전해질 손실 ==증가==.\n※ 원본 기출 PDF에 문두가 ‘이 환자의 질환은?’으로 인쇄되어 있으나 선지는 DKA의 병태생리 변화를 묻고 있어 원문 그대로 수록했습니다.",
+    "conceptTitle": "급성 당뇨 합병증 3종 비교",
+    "conceptTable": {
+      "headers": [
+        "합병증",
+        "호발 유형",
+        "핵심 감별점"
+      ],
+      "rows": [
+        [
+          "당뇨병성 케톤산증(DKA)",
+          "==제1형 당뇨==",
+          "==지방 이화↑, 케톤체(+), 아세톤(과일향) 호흡==, 급성 대사성 산증"
+        ],
+        [
+          "고삼투성 비케톤성 증후군(HHS)",
+          "==고령 제2형 당뇨==",
+          "서서히 진행, 심한 탈수·고혈당, ==케톤·아세톤 호흡 없음=="
+        ],
+        [
+          "저혈당",
+          "인슐린 과다(1형)",
+          "혈당 ≤50 mg/dL, 식은땀·떨림·의식저하"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u10_q27",
+    "chapter": "24장 내분비계",
+    "exam": "77회",
+    "number": 20,
+    "topic": "당화혈색소(HbA1c) 해석",
+    "corrected": false,
+    "question": "[19~20 사례 연계] 이 환자의 혈중 HbA1c 검사 결과에 대한 해석으로 옳은 것은?",
+    "choices": [
+      "관절염을 앓고 있음",
+      "혈압이 조절되지 않음",
+      "빈혈이 개선되지 않음",
+      "터너증후군을 앓고 있음",
+      "최근 2~3개월 동안 고혈당이 지속됨"
+    ],
+    "answer": 5,
+    "trigger": "==HbA1c(당화혈색소) 8% (정상 4~6%, 당뇨 진단 ≥6.5%)== → **최근 2~3개월 동안 고혈당 지속**",
+    "explanation": "==HbA1c(당화혈색소)==는 적혈구 수명(약 120일) 동안 혈중 포도당이 혈색소에 비효소적으로 결합한 비율을 반영하므로, 8%로 상승한 것은 ==최근 2~3개월 동안 평균 혈당이 높게(고혈당) 지속==되었음을 의미합니다.",
+    "conceptTitle": "당뇨병 4대 진단 기준 (국시 단골)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==공복혈당== ≥ 126 mg/dL / ==무작위혈당== ≥ 200 mg/dL (+ 증상).",
+      "==경구포도당내성검사(75 g, 2시간 후)== ≥ 200 mg/dL / ==HbA1c== ≥ 6.5%."
+    ]
+  }
+]
+</script>
+
+<script id="unit-unseen" type="application/json">
+[
+  {
+    "id": "u10_unseen_1",
+    "title": "갑상샘암 최다 유형 & 부갑상샘 기능이상 (24장)",
+    "detail": "• ==갑상샘암==: ==유두암종(papillary carcinoma)==이 가장 흔하며 예후 양호.\n• ==부갑상샘기능항진증==: ==고칼슘혈증==, 골다공증·뼈통증, 콩팥결석증, 우울·쇠약.\n• ==부갑상샘기능저하증==: ==저칼슘혈증, 고인산혈증==, 신경근 흥분(테타니), 정서불안."
+  },
+  {
+    "id": "u10_unseen_2",
+    "title": "하시모토 갑상샘염 & 크레틴병 (24장)",
+    "detail": "• ==하시모토 갑상샘염==: 중년 여성 호발, ==갑상샘기능저하증의 90%==. 갑상샘글로불린 자가항체 + ==Tc 세포 매개 파괴==, 병리 소견 ==Askanazy 세포(호산성 과형성)==.\n• ==크레틴병==: 영아·소아 갑상샘기능저하증 → ==뇌발달 장애·정신지체·성장 지연==."
+  },
+  {
+    "id": "u10_unseen_3",
+    "title": "뇌하수체샘종(프로락틴샘종) & 유방암 소엽성 상피내암 (23~24장)",
+    "detail": "• ==뇌하수체 전엽 양성종양==: 시야 장애(양측두 반맹)·두통 + 과다호르몬증후군(==고프로락틴혈증==: 무월경·유즙분비·불임 / 거인증·말단비대증 / 쿠싱병).\n• ==유방 소엽성 상피내암(LCIS)==: 종양억제 부착단백질 ==E-카드헤린(E-cadherin) 소실== → 비접착 양상."
+  }
+]
+</script>
+
+<script>
+(function() {
+  const meta = JSON.parse(document.getElementById('unit-meta').textContent);
+  const questions = JSON.parse(document.getElementById('unit-questions').textContent);
+  const unseenItems = JSON.parse(document.getElementById('unit-unseen').textContent);
+
+  document.getElementById('unit-kicker-text').textContent = `${meta.subject} · ${String(meta.order).padStart(2, '0')}단원`;
+  document.getElementById('unit-subtitle-badge').textContent = meta.subtitle;
+  document.getElementById('unit-title').textContent = meta.title;
+
+  const STORAGE_KEY = meta.storagePrefix;
+  let state = {
+    answers: {},
+    struck: {},
+    starred: {},
+    unseenDone: {},
+    filter: 'all',
+    chapter: 'all',
+    allExpOpen: false,
+    theme: 'light'
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('theme-toggle-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Inline highlighter: ==keyword== -> amber mark, **bold** -> accent bold
+  function formatRich(str) {
+    let s = escapeHtml(str);
+    s = s.replace(/==([^=]+)==/g, '<mark class="kw-mark">$1</mark>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="kw-bold">$1</strong>');
+    return s;
+  }
+
+  function renderChapters() {
+    const chapters = [];
+    questions.forEach(q => {
+      if (q.chapter && chapters.indexOf(q.chapter) === -1) chapters.push(q.chapter);
+    });
+    const bar = document.getElementById('chapter-bar');
+    if (chapters.length <= 1) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.innerHTML =
+      `<button type="button" class="ch-chip ${state.chapter === 'all' ? 'active' : ''}" data-chapter="all">전 소단원 (${questions.length})</button>` +
+      chapters.map(ch => {
+        const cnt = questions.filter(q => q.chapter === ch).length;
+        return `<button type="button" class="ch-chip ${state.chapter === ch ? 'active' : ''}" data-chapter="${escapeHtml(ch)}">${escapeHtml(ch)} (${cnt})</button>`;
+      }).join('');
+  }
+
+  function renderStats() {
+    const total = questions.length;
+    let solved = 0, correct = 0, wrong = 0, starred = 0;
+    questions.forEach(q => {
+      const a = state.answers[q.id];
+      if (a) {
+        solved++;
+        if (a === q.answer) correct++;
+        else wrong++;
+      }
+      if (state.starred[q.id]) starred++;
+    });
+    const acc = solved ? Math.round((correct / solved) * 100) : 0;
+    document.getElementById('progress-fill').style.width = (total ? (solved / total) * 100 : 0) + '%';
+    document.getElementById('stat-solved').textContent = solved + '/' + total;
+    document.getElementById('stat-acc').textContent = acc + '%';
+    document.getElementById('stat-wrong').textContent = String(wrong);
+    document.getElementById('stat-star').textContent = String(starred);
+
+    document.querySelectorAll('#filter-chips .chip').forEach(c => {
+      const f = c.getAttribute('data-filter');
+      c.classList.toggle('active', f === state.filter);
+      if (f === 'all') c.textContent = `전체 (${total})`;
+      if (f === 'unsolved') c.textContent = `미풀이 (${total - solved})`;
+      if (f === 'wrong') c.textContent = `오답 (${wrong})`;
+      if (f === 'starred') c.textContent = `★ 북마크 (${starred})`;
+    });
+  }
+
+  function buildConceptHtml(q) {
+    let html = '';
+    if (q.conceptTable && q.conceptTable.headers && q.conceptTable.rows) {
+      html += '<table class="mini-table"><thead><tr>';
+      q.conceptTable.headers.forEach(h => { html += `<th>${formatRich(h)}</th>`; });
+      html += '</tr></thead><tbody>';
+      q.conceptTable.rows.forEach(row => {
+        html += '<tr>';
+        row.forEach(cell => { html += `<td>${formatRich(cell)}</td>`; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (q.conceptBullets && q.conceptBullets.length) {
+      html += '<ul>';
+      q.conceptBullets.forEach(b => { html += `<li>${formatRich(b)}</li>`; });
+      html += '</ul>';
+    }
+    return html;
+  }
+
+  const circleNums = ['①', '②', '③', '④', '⑤'];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-list');
+    const filtered = questions.filter(q => {
+      if (state.chapter !== 'all' && q.chapter !== state.chapter) return false;
+      const a = state.answers[q.id];
+      if (state.filter === 'unsolved') return !a;
+      if (state.filter === 'wrong') return a && a !== q.answer;
+      if (state.filter === 'starred') return !!state.starred[q.id];
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = `<div class="empty-state">현재 조건에 해당하는 문제가 없습니다.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(q => {
+      const idx = questions.indexOf(q) + 1;
+      const userAns = state.answers[q.id];
+      const isSolved = !!userAns;
+      const isCorrect = isSolved && userAns === q.answer;
+      const cardClass = isSolved ? (isCorrect ? 'q-card state-ok' : 'q-card state-err') : 'q-card';
+      const struckMap = state.struck[q.id] || {};
+      const expOpen = isSolved || state.allExpOpen;
+
+      const choicesHtml = q.choices.map((ch, i) => {
+        const num = i + 1;
+        let cls = 'choice-btn';
+        if (struckMap[num]) cls += ' struck';
+        if (isSolved) {
+          if (num === q.answer) cls += ' correct';
+          else if (num === userAns && userAns !== q.answer) cls += ' wrong';
+        }
+        return `
+          <div class="choice-row">
+            <button type="button" class="${cls}" data-action="choose" data-qid="${q.id}" data-num="${num}">
+              <span class="choice-idx">${circleNums[i]}</span>
+              <span>${escapeHtml(ch)}</span>
+            </button>
+            <button type="button" class="strike-btn ${struckMap[num] ? 'active' : ''}" data-action="strike" data-qid="${q.id}" data-num="${num}" title="소거선">×</button>
+          </div>
+        `;
+      }).join('');
+
+      const caseHtml = q.caseData ? `
+        <div class="case-box">
+          <div class="case-label">공통 지문</div>
+          <div>${escapeHtml(q.caseData)}</div>
+        </div>
+      ` : '';
+
+      const triggerHtml = q.trigger ? `
+        <div class="trigger-bar">
+          <span class="trigger-label">⚡ 정답 직결</span>
+          <span>${formatRich(q.trigger)}</span>
+        </div>
+      ` : '';
+
+      const correctedBadge = q.corrected ? `<span class="q-corrected">수정사항 반영</span>` : '';
+      const correctionNote = q.correctionNote ? `<div class="correction-note">※ 수정사항 반영: ${escapeHtml(q.correctionNote)}</div>` : '';
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="q-num">Q${idx}</span>
+              <span class="q-exam">${escapeHtml(q.exam)} · ${q.number}번</span>
+              ${q.chapter ? `<span class="q-tag">${escapeHtml(q.chapter)}</span>` : ''}
+              <span class="q-tag">${escapeHtml(q.topic)}</span>
+              ${correctedBadge}
+            </div>
+            <button type="button" class="star-btn ${state.starred[q.id] ? 'starred' : ''}" data-action="star" data-qid="${q.id}" title="북마크">
+              ${state.starred[q.id] ? '★' : '☆'}
+            </button>
+          </div>
+          ${caseHtml}
+          <p class="q-stem">${escapeHtml(q.question)}</p>
+          <div class="choices">${choicesHtml}</div>
+          <div class="exp-wrap ${expOpen ? 'open' : ''}" id="exp-${q.id}">
+            ${triggerHtml}
+            <div class="exp-box">
+              <div class="exp-head">
+                <span class="ans-badge">정답 ${circleNums[q.answer - 1]} ${escapeHtml(q.choices[q.answer - 1])}</span>
+                ${isSolved ? `<span>${isCorrect ? '✅ 정답' : '❌ 오답'}</span>` : ''}
+              </div>
+              <p class="exp-body">${formatRich(q.explanation)}</p>
+              ${correctionNote}
+            </div>
+            ${q.conceptTitle ? `
+            <div class="concept-card">
+              <button type="button" class="concept-toggle" data-action="toggle-concept" data-qid="${q.id}">
+                <span>📌 이 문제 핵심 정리 — ${escapeHtml(q.conceptTitle)}</span>
+                <span class="concept-arrow">${isSolved ? '▲ 접기' : '▼ 펼치기'}</span>
+              </button>
+              <div class="concept-body ${isSolved ? 'open' : ''}" id="concept-${q.id}">
+                ${buildConceptHtml(q)}
+              </div>
+            </div>` : ''}
+          </div>
+          <div class="q-footer">
+            ${isSolved ? `<button type="button" class="mini-btn" data-action="reset-one" data-qid="${q.id}">이 문제 다시 풀기</button>` : `<button type="button" class="mini-btn" data-action="peek-exp" data-qid="${q.id}">해설 보기</button>`}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderUnseen() {
+    const wrap = document.getElementById('unseen-wrap');
+    if (!unseenItems || !unseenItems.length) {
+      wrap.style.display = 'none';
+      return;
+    }
+    const body = document.getElementById('unseen-body');
+    body.innerHTML = unseenItems.map(item => {
+      const done = !!state.unseenDone[item.id];
+      return `
+        <label class="check-item ${done ? 'done' : ''}">
+          <input type="checkbox" data-unseen-id="${item.id}" ${done ? 'checked' : ''} />
+          <div>
+            <strong>${formatRich(item.title)}</strong>
+            <div style="white-space:pre-line;margin-top:4px;color:var(--text-muted);">${formatRich(item.detail)}</div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('quiz-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const qid = btn.getAttribute('data-qid');
+
+    if (action === 'choose') {
+      state.answers[qid] = Number(btn.getAttribute('data-num'));
+      saveState(); renderStats(); renderQuiz();
+    } else if (action === 'strike') {
+      const num = Number(btn.getAttribute('data-num'));
+      if (!state.struck[qid]) state.struck[qid] = {};
+      state.struck[qid][num] = !state.struck[qid][num];
+      saveState(); renderQuiz();
+    } else if (action === 'star') {
+      state.starred[qid] = !state.starred[qid];
+      saveState(); renderStats(); renderQuiz();
+      showToast(state.starred[qid] ? '★ 북마크에 추가했습니다.' : '북마크를 해제했습니다.');
+    } else if (action === 'toggle-concept') {
+      const box = document.getElementById('concept-' + qid);
+      if (box) {
+        const opened = box.classList.toggle('open');
+        const arrow = btn.querySelector('.concept-arrow');
+        if (arrow) arrow.textContent = opened ? '▲ 접기' : '▼ 펼치기';
+      }
+    } else if (action === 'peek-exp') {
+      const exp = document.getElementById('exp-' + qid);
+      if (exp) exp.classList.toggle('open');
+    } else if (action === 'reset-one') {
+      delete state.answers[qid];
+      delete state.struck[qid];
+      saveState(); renderStats(); renderQuiz();
+    }
+  });
+
+  document.getElementById('filter-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.filter = chip.getAttribute('data-filter');
+    saveState(); renderStats(); renderQuiz();
+  });
+
+  document.getElementById('chapter-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.ch-chip');
+    if (!chip) return;
+    state.chapter = chip.getAttribute('data-chapter');
+    saveState(); renderChapters(); renderQuiz();
+  });
+
+  document.getElementById('retry-wrong-btn').addEventListener('click', () => {
+    let count = 0;
+    questions.forEach(q => {
+      if (state.answers[q.id] && state.answers[q.id] !== q.answer) {
+        delete state.answers[q.id];
+        delete state.struck[q.id];
+        count++;
+      }
+    });
+    if (!count) { showToast('현재 오답 문제가 없습니다.'); return; }
+    state.filter = 'unsolved';
+    saveState(); renderStats(); renderQuiz();
+    showToast(`오답 ${count}문항을 다시 풀 수 있게 초기화했습니다.`);
+  });
+
+  document.getElementById('toggle-all-exp-btn').addEventListener('click', (e) => {
+    state.allExpOpen = !state.allExpOpen;
+    e.target.textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+    saveState(); renderQuiz();
+  });
+
+  document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); saveState();
+  });
+
+  document.getElementById('ql-close-btn').addEventListener('click', () => {
+    document.getElementById('ql-banner').classList.add('hidden');
+  });
+
+  const resetModal = document.getElementById('reset-modal');
+  document.getElementById('reset-btn').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('modal-cancel-btn').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+    state.answers = {}; state.struck = {}; state.filter = 'all';
+    saveState(); renderStats(); renderQuiz();
+    resetModal.classList.remove('open');
+    showToast('풀이 기록을 초기화했습니다.');
+  });
+
+  document.getElementById('unseen-toggle-btn').addEventListener('click', () => {
+    const body = document.getElementById('unseen-body');
+    const opened = body.classList.toggle('open');
+    document.getElementById('unseen-arrow').textContent = opened ? '▲ 접기' : '▼ 펼치기';
+  });
+  document.getElementById('unseen-body').addEventListener('change', (e) => {
+    const id = e.target.getAttribute('data-unseen-id');
+    if (!id) return;
+    state.unseenDone[id] = e.target.checked;
+    saveState(); renderUnseen();
+  });
+
+  // Apple Pencil Scratchpad
+  const canvas = document.getElementById('pad-canvas');
+  const ctx = canvas.getContext('2d');
+  const padToolbar = document.getElementById('pad-toolbar');
+  const padToggleBtn = document.getElementById('pad-toggle-btn');
+  let padActive = false, drawing = false, penColor = '#1f242c', penSize = 2.4, erasing = false;
+  let strokes = [], currentStroke = null;
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawStrokes();
+  }
+  function redrawStrokes() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    strokes.forEach(st => {
+      if (st.points.length < 2) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = st.size;
+      ctx.globalCompositeOperation = st.erasing ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = st.erasing ? 'rgba(0,0,0,1)' : st.color;
+      ctx.beginPath();
+      ctx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function setPadActive(on) {
+    padActive = on;
+    canvas.classList.toggle('active', on);
+    padToolbar.classList.toggle('active', on);
+    padToggleBtn.classList.toggle('active', on);
+    if (on) resizeCanvas();
+  }
+  padToggleBtn.addEventListener('click', () => setPadActive(!padActive));
+  document.getElementById('pad-done-btn').addEventListener('click', () => setPadActive(false));
+  document.getElementById('pad-clear-btn').addEventListener('click', () => { strokes = []; redrawStrokes(); });
+  document.getElementById('pad-undo-btn').addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
+  document.getElementById('pad-eraser-btn').addEventListener('click', (e) => {
+    erasing = !erasing; e.target.classList.toggle('active', erasing);
+  });
+  padToolbar.addEventListener('click', (e) => {
+    const dot = e.target.closest('.pen-dot');
+    if (!dot) return;
+    erasing = false;
+    document.getElementById('pad-eraser-btn').classList.remove('active');
+    padToolbar.querySelectorAll('.pen-dot').forEach(d => d.classList.remove('selected'));
+    dot.classList.add('selected');
+    penColor = dot.getAttribute('data-color');
+    penSize = Number(dot.getAttribute('data-size'));
+  });
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!padActive) return;
+    drawing = true; canvas.setPointerCapture(e.pointerId);
+    currentStroke = { color: penColor, size: erasing ? 18 : penSize, erasing, points: [{ x: e.clientX, y: e.clientY }] };
+    strokes.push(currentStroke);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !currentStroke) return;
+    currentStroke.points.push({ x: e.clientX, y: e.clientY });
+    redrawStrokes();
+  });
+  canvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
+  window.addEventListener('resize', () => { if (padActive) resizeCanvas(); });
+
+  loadState();
+  applyTheme();
+  document.getElementById('toggle-all-exp-btn').textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+  renderChapters();
+  renderStats();
+  renderQuiz();
+  renderUnseen();
+})();
+</script>
+</body>
+</html>

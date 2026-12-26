@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>병태생리학 11단원 - 피부 · 뼈 · 관절 질환</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --surface-tint: #eef3f9;
+    --text: #1f242c;
+    --text-muted: #5b6472;
+    --border: #e3e0d8;
+    --accent: #2c4c7c;
+    --accent-soft: #e7eef8;
+    --ok: #1f6f54;
+    --ok-bg: #eaf6f1;
+    --ok-border: #9bd3be;
+    --err: #b83232;
+    --err-bg: #fdf0f0;
+    --err-border: #eab3b3;
+    --warn: #9a5708;
+    --warn-bg: #fef7e6;
+    --warn-border: #f0d399;
+    --mark-bg: #fff0a8;
+    --mark-text: #1c1912;
+    --star: #d98200;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(24, 34, 52, 0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #15181e;
+    --surface: #1e232c;
+    --surface-soft: #252b36;
+    --surface-tint: #223044;
+    --text: #edf0f5;
+    --text-muted: #9aa4b4;
+    --border: #303744;
+    --accent: #6ea0e6;
+    --accent-soft: #213046;
+    --ok: #4cc397;
+    --ok-bg: #183028;
+    --ok-border: #2a5b4a;
+    --err: #f07676;
+    --err-bg: #361e20;
+    --err-border: #683338;
+    --warn: #f2be6b;
+    --warn-bg: #352a19;
+    --warn-border: #664f2b;
+    --mark-bg: #665115;
+    --mark-text: #fff7d6;
+    --star: #f5b335;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.62; font-size: 16px; overflow-x: hidden;
+  }
+
+  .ql-banner {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); color: var(--warn);
+    padding: 9px 16px; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ql-banner.hidden { display: none; }
+  .ql-close {
+    background: transparent; border: 1px solid var(--warn-border); color: var(--warn);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .topbar-inner { max-width: 920px; margin: 0 auto; padding: 12px 16px 10px; }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .title-block { min-width: 0; }
+  .unit-kicker {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .sub-badge {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  h1 { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .stats-row {
+    margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .progress-track { flex: 1; min-width: 120px; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+  .stat-pill { font-weight: 700; color: var(--text); }
+  .stat-ok { color: var(--ok); }
+  .stat-err { color: var(--err); }
+
+  .filter-bar {
+    max-width: 920px; margin: 14px auto 0; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Chapter sub-filter */
+  .chapter-bar {
+    max-width: 920px; margin: 10px auto 0; padding: 0 16px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .ch-chip {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .ch-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  main {
+    max-width: 920px; margin: 14px auto 90px; padding: 0 16px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .empty-state {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 36px 20px; text-align: center; color: var(--text-muted);
+  }
+
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .q-card.state-ok { border-left: 4px solid var(--ok); }
+  .q-card.state-err { border-left: 4px solid var(--err); }
+
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .q-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .q-num { font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 7px; }
+  .q-exam { font-size: 12.5px; font-weight: 700; color: var(--text-muted); background: var(--surface-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 7px; }
+  .q-tag { font-size: 12px; color: var(--text-muted); padding: 2px 7px; border-radius: 7px; background: var(--surface-soft); }
+  .q-corrected {
+    font-size: 11.5px; font-weight: 700; color: var(--warn);
+    background: var(--warn-bg); border: 1px solid var(--warn-border); padding: 2px 8px; border-radius: 7px;
+  }
+  .star-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 9px; font-size: 14px; cursor: pointer; line-height: 1.2;
+  }
+  .star-btn.starred { color: var(--star); border-color: var(--warn-border); background: var(--warn-bg); }
+
+  .case-box {
+    background: var(--surface-soft); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 14.5px;
+  }
+  .case-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .q-stem { font-size: 16.5px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-row { display: flex; align-items: stretch; gap: 6px; }
+  .choice-btn {
+    flex: 1; text-align: left; border: 1.5px solid var(--border); background: var(--surface-soft);
+    color: var(--text); border-radius: 11px; padding: 11px 14px; font-size: 15px; line-height: 1.45;
+    cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .choice-btn:hover { border-color: var(--accent); }
+  .choice-idx { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+  .choice-btn.struck { opacity: 0.45; text-decoration: line-through; }
+  .choice-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+  .choice-btn.correct .choice-idx { color: var(--ok); }
+  .choice-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
+  .choice-btn.wrong .choice-idx { color: var(--err); }
+  .strike-btn {
+    width: 34px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .strike-btn.active { background: var(--border); color: var(--text); }
+
+  /* Explanation + Trigger Keyword Bar */
+  .exp-wrap { margin-top: 14px; display: none; flex-direction: column; gap: 10px; }
+  .exp-wrap.open { display: flex; }
+
+  .trigger-bar {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    border-radius: 11px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .trigger-label {
+    background: var(--warn);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .kw-mark {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+  }
+  .kw-bold {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .exp-box {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 13px 15px; font-size: 14.5px;
+  }
+  .exp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-weight: 800; font-size: 14px;
+  }
+  .ans-badge { color: var(--ok); }
+  .exp-body { margin: 0; white-space: pre-line; line-height: 1.72; }
+  .correction-note {
+    margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border);
+    color: var(--warn); font-size: 13px; font-weight: 600;
+  }
+
+  .concept-card { background: var(--surface-tint); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+  .concept-toggle {
+    width: 100%; border: none; background: transparent; color: var(--accent);
+    padding: 11px 15px; font-size: 14px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .concept-body { padding: 0 15px 14px; font-size: 14px; display: none; }
+  .concept-body.open { display: block; }
+  .concept-body ul { margin: 6px 0 0; padding-left: 18px; }
+  .concept-body li { margin-bottom: 4px; }
+  .mini-table {
+    width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
+    background: var(--surface); border-radius: 8px; overflow: hidden;
+  }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  .mini-table th { background: var(--surface-soft); font-weight: 700; color: var(--accent); }
+  .q-footer { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+
+  .unseen-wrap { max-width: 920px; margin: -60px auto 80px; padding: 0 16px; }
+  .unseen-card { background: var(--surface); border: 1.5px solid var(--accent); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .unseen-head {
+    width: 100%; border: none; background: var(--accent-soft); color: var(--accent);
+    padding: 14px 18px; font-size: 15px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .unseen-body { padding: 16px 18px; display: none; flex-direction: column; gap: 12px; }
+  .unseen-body.open { display: flex; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); font-size: 14px;
+  }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+  .check-item.done { opacity: 0.6; }
+
+  #pad-canvas { position: fixed; inset: 0; z-index: 60; pointer-events: none; touch-action: none; display: none; }
+  #pad-canvas.active { display: block; pointer-events: auto; cursor: crosshair; }
+  .pad-toolbar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+    padding: 7px 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    display: none; align-items: center; gap: 8px;
+  }
+  .pad-toolbar.active { display: flex; }
+  .pen-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .pen-dot.selected { border-color: var(--text); transform: scale(1.12); }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .pad-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80; background: rgba(15, 20, 30, 0.5);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 380px; width: 100%; padding: 20px; }
+  .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-primary { background: var(--err); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .toast {
+    position: fixed; bottom: 24px; right: 20px; z-index: 90;
+    background: #1f242c; color: #fff; padding: 10px 15px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 0.95; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 17px; }
+    .q-card { padding: 15px; }
+    .q-stem { font-size: 15.5px; }
+    .choice-btn { font-size: 14.5px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ql-banner" class="ql-banner">
+  <span>💡 아이패드 파일 앱 미리보기(Quick Look)에서는 저장·필기가 제한될 수 있습니다. 공유 버튼 → <strong>Safari에서 열기</strong>로 사용해 주세요.</span>
+  <button type="button" class="ql-close" id="ql-close-btn">닫기</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <div class="title-block">
+        <div class="unit-kicker">
+          <span id="unit-kicker-text">병태생리학</span>
+          <span class="sub-badge" id="unit-subtitle-badge"></span>
+        </div>
+        <h1 id="unit-title"></h1>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn" href="index.html" style="text-decoration:none;">🏠 홈</a>
+        <button type="button" class="icon-btn" id="pad-toggle-btn">✏️ 필기</button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn">🌙</button>
+        <button type="button" class="icon-btn" id="reset-btn">↺ 초기화</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <span>풀이 <span class="stat-pill" id="stat-solved">0/0</span></span>
+      <span>정답률 <span class="stat-pill stat-ok" id="stat-acc">0%</span></span>
+      <span>오답 <span class="stat-pill stat-err" id="stat-wrong">0</span></span>
+      <span>★ <span class="stat-pill" id="stat-star">0</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-chips" id="filter-chips">
+    <button type="button" class="chip active" data-filter="all">전체</button>
+    <button type="button" class="chip" data-filter="unsolved">미풀이</button>
+    <button type="button" class="chip" data-filter="wrong">오답</button>
+    <button type="button" class="chip" data-filter="starred">★ 북마크</button>
+  </div>
+  <div class="sub-actions">
+    <button type="button" class="mini-btn" id="retry-wrong-btn">오답만 다시 풀기</button>
+    <button type="button" class="mini-btn" id="toggle-all-exp-btn">해설 전체 펼치기</button>
+  </div>
+</div>
+
+<div class="chapter-bar" id="chapter-bar"></div>
+
+<main id="quiz-list"></main>
+
+<section class="unseen-wrap" id="unseen-wrap">
+  <div class="unseen-card">
+    <button type="button" class="unseen-head" id="unseen-toggle-btn">
+      <span>🎯 78회 대비 미출제 핵심 1분 체크 (요약집 3종 기반)</span>
+      <span id="unseen-arrow">▼ 펼치기</span>
+    </button>
+    <div class="unseen-body" id="unseen-body"></div>
+  </div>
+</section>
+
+<canvas id="pad-canvas"></canvas>
+<div class="pad-toolbar" id="pad-toolbar">
+  <button type="button" class="pen-dot selected" data-color="#1f242c" data-size="2.4" style="background:#1f242c;" title="검정펜"></button>
+  <button type="button" class="pen-dot" data-color="#2c4c7c" data-size="2.4" style="background:#2c4c7c;" title="파랑펜"></button>
+  <button type="button" class="pen-dot" data-color="#c92a2a" data-size="2.4" style="background:#c92a2a;" title="빨강펜"></button>
+  <button type="button" class="pen-dot" data-color="rgba(255, 212, 59, 0.45)" data-size="14" style="background:#ffd43b;" title="형광펜"></button>
+  <button type="button" class="pad-btn" id="pad-eraser-btn">지우개</button>
+  <button type="button" class="pad-btn" id="pad-undo-btn">되돌리기</button>
+  <button type="button" class="pad-btn" id="pad-clear-btn">모두 지우기</button>
+  <button type="button" class="pad-btn active" id="pad-done-btn">완료</button>
+</div>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <h3>풀이 기록을 초기화할까요?</h3>
+    <p>선택한 답안과 소거선 표시가 초기화됩니다. (★ 북마크와 1분 체크 기록은 유지됩니다.)</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="modal-cancel-btn">취소</button>
+      <button type="button" class="btn-primary" id="modal-confirm-btn">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="unit-meta" type="application/json">
+{
+  "id": "patho_u11",
+  "order": 11,
+  "subject": "병태생리학",
+  "title": "피부 · 뼈 · 관절 질환",
+  "subtitle": "범문 9판 25~26장 · 기출 17문항",
+  "storagePrefix": "patho_u11_v1"
+}
+</script>
+
+<script id="unit-questions" type="application/json">
+[
+  {
+    "id": "u11_q01",
+    "chapter": "25장 피부",
+    "exam": "14년 모의",
+    "number": 8,
+    "topic": "건선(Psoriasis) 병인·T림프구",
+    "corrected": false,
+    "question": "20대에 흔히 나타나며 무릎, 팔꿈치, 둔부 등의 상처에서 은백색의 인설 및 각질증상이 나타나는 피부질환에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "모반 개수 및 크기가 증가하고 비대칭적으로 성장한다.",
+      "T 림프구 유입과 동시에 발진이 생긴다.",
+      "IgE 과민반응과 연관이 있다.",
+      "Virus에 의해 발생한다.",
+      "비만세포의 탈과립이 나타난다."
+    ],
+    "answer": 2,
+    "trigger": "==무릎·팔꿈치·둔부 + 은백색 인설·각질증식(건선)== → **표피로 T림프구(Th1·Th17) 유입·발진** (제4형 세포매개 자가면역)",
+    "explanation": "20대에 호발하고 무릎·팔꿈치·둔부 등 외상 부위(==쾨브너 현상==)에 경계 뚜렷한 홍반과 ==은백색 인설(비늘)==이 나타나는 질환은 ==건선(psoriasis)==입니다.\n• 건선은 비감염성 자가면역 피부질환으로, 감작된 ==T림프구(Th1, Th17, CD8+)가 표피로 침윤==하여 사이토카인(TNF-α, IL-17, IFN-γ)을 분비함으로써 각질형성세포의 과다증식을 유발합니다.\n• ① 흑색종(ABCDE 규칙) / ③ 아토피·두드러기(제1형 IgE) / ④ 사마귀(HPV)·물사마귀(폭스바이러스) / ⑤ 두드러기(비만세포 탈과립).",
+    "conceptTitle": "피부질환 6종 핵심 기전 1초 비교 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "핵심 기전 · 원인",
+        "특징 소견"
+      ],
+      "rows": [
+        [
+          "건선",
+          "==T세포(Th1·Th17) 표피 침윤==, HLA-Cw*0602",
+          "무릎·팔꿈치 ==은백색 비늘==, 인설 제거 시 점상출혈, 쾨브너 현상"
+        ],
+        [
+          "두드러기·아토피",
+          "==IgE 매개 제1형 과민반응==, 비만세포 탈과립",
+          "가려운 팽진·발적, 진피 부종"
+        ],
+        [
+          "접촉피부염",
+          "==T세포 제4형 과민반응==, 랑게르한스세포",
+          "초기 습진·수포·가려움"
+        ],
+        [
+          "천포창",
+          "==데스모글레인-3(desmoglein 3) 자가항체==",
+          "표피 세포사이부착(데스모좀) 해리 → 물집"
+        ],
+        [
+          "흑색종",
+          "UV 노출, 멜라닌세포 악성종양",
+          "==ABCDE==(비대칭·불규칙 경계·색 다양·≥6 mm)"
+        ],
+        [
+          "사마귀 / 물사마귀",
+          "바이러스 감염(==HPV== / ==폭스바이러스==)",
+          "감염성 피부질환 (세균성=농가진)"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u11_q02",
+    "chapter": "25장 피부",
+    "exam": "68회",
+    "number": 17,
+    "topic": "건선(Psoriasis) 정의",
+    "corrected": false,
+    "question": "피부에 큰 홍반과 각질이 생기며 표피의 지속적 증식이 나타나는 피부만성질환은?",
+    "choices": [
+      "건선",
+      "경계성 홍반",
+      "천포창",
+      "접촉성 피부염",
+      "물집표피박리"
+    ],
+    "answer": 1,
+    "trigger": "==큰 홍반 + 각질(은백색 인설) + 표피 지속적 과다증식== → **건선(psoriasis)**",
+    "explanation": "==건선==은 경계가 분명한 홍반성 판 위에 ==은백색 각질(인설)==이 덮이고 각질형성세포의 ==지속적인 표피 과다증식==이 특징인 만성 염증성 자가면역 피부질환입니다.\n• ③ 천포창: 데스모좀(데스모글레인-3) 자가항체에 의한 수포성 질환 / ④ 접촉성 피부염: 자극·알레르기성 습진 / ⑤ 물집표피박리: 유전성 표피-진피 경계부 단백질 변이.",
+    "conceptTitle": "건선 악화 약물 & 호전 치료 (국시정리)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==악화 인자==: 피부 외상(쾨브너 현상), 감염, 건조·차가운 환경, 스트레스, 약물(==NSAIDs, 리튬, β-차단제==).",
+      "==치료==: 국소 스테로이드, TNF-α·IL-17 억제제 등."
+    ]
+  },
+  {
+    "id": "u11_q03",
+    "chapter": "25장 피부",
+    "exam": "70회",
+    "number": 17,
+    "topic": "건선 발병기전·T림프구 침윤",
+    "corrected": false,
+    "question": "젊은 남자에서 경계가 뚜렷한 홍반성 반점이 무릎과 팔꿈치에 나타나고 각질 증식과 은백색의 비늘판이 동반되었다. 이 질환의 발병 기전은?",
+    "choices": [
+      "바닥막층 증식",
+      "모반의 수 증가",
+      "피지샘세포의 수 감소",
+      "비만세포의 활성 억제",
+      "T림프구의 표피 침윤"
+    ],
+    "answer": 5,
+    "trigger": "==무릎·팔꿈치 경계 뚜렷한 홍반 + 각질 증식 + 은백색 비늘판(건선)== → **T림프구의 표피 침윤**",
+    "explanation": "건선 병변에서는 감작된 ==CD4+ Th1·Th17 세포와 CD8+ 세포독성 T림프구가 표피로 침윤==해 사이토카인과 성장인자(TNF-α, IL-17, IFN-γ)를 분비함으로써 각질형성세포의 과다증식과 은백색 인설을 유발합니다.",
+    "conceptTitle": "건선 기출 5회 출제 패턴 정리",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==14년 모의·68회·70회·76회·77회== 모두 건선이 출제되었으며, 핵심 정답 키워드는 ==은백색 비늘판 + T림프구(Th1·Th17) 표피 침윤 + HLA-Cw*0602==입니다."
+    ]
+  },
+  {
+    "id": "u11_q04",
+    "chapter": "25장 피부",
+    "exam": "73회",
+    "number": 17,
+    "topic": "보통여드름(Acne vulgaris)",
+    "corrected": false,
+    "question": "보통여드름(acne vulgaris)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "피지샘이 막히면 악화된다.",
+      "멜라닌색소량에 비례하여 발생한다.",
+      "원인균은 Cryptococcus neoformans 이다.",
+      "에스트로겐 과다로 피지샘의 비대가 나타난다.",
+      "개방면포(open comedo)는 염증으로 진행된 상태이다."
+    ],
+    "answer": 1,
+    "trigger": "==보통여드름(acne vulgaris)== → **피지샘(모낭) 폐쇄 시 악화** (안드로겐↑ · P. acnes)",
+    "explanation": "==보통여드름==은 각질과 과다 분비된 피지가 모낭·==피지샘을 막아 폐쇄될 때 유도되거나 악화==됩니다.\n• ② 멜라닌 색소량과는 무관합니다.\n• ③ 원인균은 ==Propionibacterium acnes(Cutibacterium acnes)==입니다(*Cryptococcus neoformans*는 전신성 진균증 원인균).\n• ④ 에스트로겐(X) → ==안드로겐(남성호르몬)== 과다로 피지샘 비대·피지 과다 생성.\n• ⑤ 개방면포(블랙헤드)는 비염증성 병변이며, ==폐쇄면포(화이트헤드)==가 염증성 병변의 전구병변입니다.",
+    "conceptTitle": "보통여드름 4대 병태생리 기전",
+    "conceptTable": null,
+    "conceptBullets": [
+      "1) ==안드로겐== 자극 → 피지샘 비대 및 피지 과다 생성.",
+      "2) 모낭 입구 과각질화 → ==피지샘 폐쇄==(개방/폐쇄 면포 형성).",
+      "3) 모낭 내 ==P. acnes== 증식 → 염증성 사이토카인 활성화 → 구진·농포."
+    ]
+  },
+  {
+    "id": "u11_q05",
+    "chapter": "25장 피부",
+    "exam": "76회",
+    "number": 18,
+    "topic": "건선 병소·Th1/Th17 세포 침투",
+    "corrected": false,
+    "question": "건선의 병소에서 관찰되는 특징은?",
+    "choices": [
+      "병변 부위로의 TH1, TH17세포 침투",
+      "안드로겐 영향으로 인한 피지샘 비대",
+      "요산결정 침착으로 유발된 염증 반응",
+      "사람유두종바이러스에 의한 편평세포 증식",
+      "표피와 점막상피의 세포사이부착을 해리시키는 자가항체 활성화"
+    ],
+    "answer": 1,
+    "trigger": "==건선 병소 특징== → **병변 부위로의 Th1, Th17 세포 침투** (CD8+ T세포 동반)",
+    "explanation": "건선 병소에서는 ==감작된 CD4+ Th1·Th17 세포와 활성 CD8+ T세포가 표피로 침투==해 각질형성세포 증식을 자극합니다.\n• ② 보통여드름 / ③ 통풍 / ④ 사마귀(HPV) / ⑤ ==천포창==(데스모글레인-3 자가항체).",
+    "conceptTitle": "오답 선지 4개 피부·대사 질환 매칭",
+    "conceptTable": null,
+    "conceptBullets": [
+      "② 안드로겐·피지샘 비대 → ==보통여드름== / ③ 요산결정 → ==통풍==.",
+      "④ HPV 편평세포 증식 → ==사마귀== / ⑤ 세포사이부착 해리 자가항체 → ==천포창==."
+    ]
+  },
+  {
+    "id": "u11_q06",
+    "chapter": "25장 피부",
+    "exam": "77회",
+    "number": 17,
+    "topic": "건선·HLA-Cw*0602 & 표피 T세포 침윤",
+    "corrected": false,
+    "question": "HLA-Cw*0602 대립유전자를 지닌 사람에서 무릎과 팔꿈치에 경계가 뚜렷한 홍반이 나타나고 피부 표면에 은백색의 비늘판이 보였다. 이 임상 소견의 주된 원인은?",
+    "choices": [
+      "멜라닌세포 수 증가",
+      "비만세포 활성 억제",
+      "피지샘세포 수 감소",
+      "표피로의 T세포 침윤",
+      "각질형성세포 증식 억제"
+    ],
+    "answer": 4,
+    "trigger": "==HLA-Cw*0602 + 무릎·팔꿈치 홍반·은백색 비늘판(건선)== → **표피로의 T세포 침윤** (각질형성세포 과다증식)",
+    "explanation": "==HLA-Cw*0602==는 건선과 가장 강하게 연관된 MHC 대립유전자(발병 환자의 약 2/3 보유)입니다. 유전·환경 요인이 결합해 ==표피로 T세포(Th1, Th17, CD8+)가 침윤==하고, IL-2·IFN-γ·TNF-α·IL-17을 분비하여 ==각질형성세포의 증식을 촉진==(⑤ 억제 X)합니다.",
+    "conceptTitle": "건선 유전·면역 핵심 키워드",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==유전==: ==HLA-Cw*0602== (동형접합 시 위험 2.5배↑).",
+      "==면역==: ==표피로 T세포(Th1·Th17·CD8+) 침윤== → TNF-α·IL-17·IFN-γ → 각질형성세포 과다증식."
+    ]
+  },
+  {
+    "id": "u11_q07",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "14년 모의",
+    "number": 6,
+    "topic": "통풍(Gout) 병인·핵산 이화 증가",
+    "corrected": false,
+    "question": "50대 남성이 엄지발가락에 발열과 통증을 호소하고 있다. 증상은 아침에 더 심하며, 검사 결과 요산수치가 높은 것으로 나타났다. 이와 관련된 병인은 무엇인가?",
+    "choices": [
+      "세포교체 증가로 인한 핵산 이화 증가",
+      "급성 인대 염증",
+      "윤활막과 염증세포가 매개",
+      "파누스 형성에 의한 연골 침범 및 뼈 부식",
+      "엡스타인 바 바이러스 감염"
+    ],
+    "answer": 1,
+    "trigger": "==50대 남성 + 엄지발가락 발열·통증 + 고요산혈증(통풍)== → **퓨린/핵산 이화 증가(세포교체↑) 또는 신장 요산 배설 감소**",
+    "explanation": "엄지발가락 중족지절관절의 급성 발열·통증과 고요산혈증은 전형적인 ==통풍(gout)==입니다. 요산은 퓨린(핵산) 이화과정의 최종 산물로, ==세포교체 증가(백혈병·림프종·항암치료 등)로 인한 핵산 이화 증가==, 퓨린 과잉생산, 퓨린 염기회수(salvage) 경로 감소, 신장 요산 배설 감소가 원인입니다.\n• ③·④·⑤는 ==류마티스 관절염==의 병인·병리입니다.",
+    "conceptTitle": "통풍(고요산혈증) 4대 발생 기전 (GNUP16)",
+    "conceptTable": null,
+    "conceptBullets": [
+      "1) ==퓨린 과잉생산== / 2) ==세포교체 증가 → 핵산 이화 증가==(백혈병·림프종·항암치료 후).",
+      "3) ==퓨린 염기 회수(salvage) 경로 감소== / 4) ==신장의 요산 배설 감소==(알코올·이뇨제·탈수·신기능 저하)."
+    ]
+  },
+  {
+    "id": "u11_q08",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "15년 1차 모의",
+    "number": 10,
+    "topic": "통풍(Gout) 임상 특성·결석 통풍",
+    "corrected": false,
+    "question": "환자의 90%가 엄지발가락 관절의 통증의 발적상태인 발 통풍을 경험하는 질환의 특성은?",
+    "choices": [
+      "퓨린 염기회수 증가",
+      "신장의 요산배출 증가",
+      "퓨린의 생산 감소",
+      "무증상 저요산혈증",
+      "결석 통풍의 생성"
+    ],
+    "answer": 5,
+    "trigger": "==엄지발가락 발 통풍(고요산혈증)== → **관절·콩팥에 요산염 결정 축적 → 결석 통풍(통풍결절·요산결석) 생성**",
+    "explanation": "통풍은 고요산혈증이 지속되면서 관절 주위 연조직에 ==통풍결절(tophi)==이 생기고 콩팥에 요산결정이 침착해 ==요산결석(결석 통풍)==을 형성하는 질환입니다.\n• ① 퓨린 염기회수 ==감소== / ② 신장 요산배출 ==감소== / ③ 퓨린 생산 ==증가== / ④ 무증상 ==고요산혈증==이 통풍의 특징이므로 ①~④는 모두 반대 설명입니다.",
+    "conceptTitle": "통풍 4단계 임상 경과",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==무증상 고요산혈증== → ==급성 통풍관절염==(엄지발가락 호발, 요산염 결정 포식 → IL-1 분비) → ==간헐기== → ==만성 결절성 통풍(결석 통풍·콩팥손상)==."
+    ]
+  },
+  {
+    "id": "u11_q09",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "15년 1차 모의",
+    "number": 14,
+    "topic": "류마티스 관절염 병인",
+    "corrected": false,
+    "question": "류마티스 관절염의 병인을 가장 잘 설명한 것은?",
+    "choices": [
+      "자가 면역질환에 의한 전신성 염증 질환",
+      "단위 부하의 증가로 인한 연골세포파괴",
+      "작은 관절들을 침범하는 퇴행성 염증질환",
+      "모든 관절들을 침범하는 만성염증질환",
+      "여러 장기에 손실을 유발하는 질환"
+    ],
+    "answer": 1,
+    "trigger": "==류마티스 관절염(RA) 병인== → **자가면역반응(RF·항-CCP 항체·T세포)에 의한 전신성 만성 염증 질환**",
+    "explanation": "==류마티스 관절염(RA)==은 알려지지 않은 자기항원에 대한 ==자가면역반응에 의해 발생하는 전신성 만성 염증성 질환==으로, 윤활막 염증과 판누스 형성을 통해 대칭성 다발관절염을 일으키며 심장·폐·피부 등 관절 외 장기에도 침범합니다.\n• ② 단위 부하 증가로 인한 연골세포 파괴·③ 퇴행성 질환은 ==골관절염(뼈관절염)==의 특징입니다.",
+    "conceptTitle": "류마티스 관절염(RA) vs 골관절염(OA) 1초 대조 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "구분",
+        "류마티스 관절염 (RA)",
+        "골관절염 (OA)"
+      ],
+      "rows": [
+        [
+          "성격",
+          "==염증성== · 전신성 자가면역질환",
+          "==비염증성== · 퇴행성 관절질환"
+        ],
+        [
+          "호발·대칭",
+          "30~40대 여성, ==대칭성==(손가락 근위부·손목·무릎)",
+          "노인·비만, ==비대칭성==(무릎·고관절·손가락 끝마디)"
+        ],
+        [
+          "통증 시간",
+          "==아침 강직·통증== (활동 시 호전)",
+          "==저녁 통증== (활동 시 악화, ==휴식 시 완화==)"
+        ],
+        [
+          "병리 특징",
+          "==판누스(pannus)== 형성 → 연골 파괴·뼈성강직, ==RF·항-CCP 항체==",
+          "==관절연골 진행성 분해·연골밑뼈 비후==, ==헤베르덴 결절=="
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u11_q10",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "15년 2차 모의",
+    "number": 15,
+    "topic": "원발성 골다공증 발생기전",
+    "corrected": false,
+    "question": "원발성 골다공증의 발생기전으로 가장 옳은 것은?",
+    "choices": [
+      "뼈모세포(osteoblast)의 activity의 증가",
+      "뼈 미네랄화 증가",
+      "식이성 비타민 D 섭취부족 및 햇빛 노출의 부족",
+      "유골(osteoid)의 미네랄화 손상",
+      "파골세포(osteoclast)의 activity의 증가"
+    ],
+    "answer": 5,
+    "trigger": "==원발성 골다공증(특히 폐경 후 1형)== → **에스트로겐↓ → IL-1·IL-6·TNF-α↑ → 파골세포(osteoclast) 활성 증가**",
+    "explanation": "==원발성 골다공증==은 뼈 합성의 감소(노인성 2형: 뼈모세포 기능↓) 또는 뼈 파괴의 증가(폐경 후 1형: 에스트로겐 감소로 ==파골세포 활성 증가==)로 뼈질량이 감소하는 대사성 골질환입니다.\n• ① 뼈모세포 활성은 ==감소== / ③·④ 유골의 미네랄화 손상(비타민 D 부족)은 ==구루병(소아) · 골연화증(성인)==의 기전입니다.",
+    "conceptTitle": "원발성 골다공증 제1형(폐경후) vs 제2형(노인성) (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "유형",
+        "핵심 기전",
+        "병리 변화"
+      ],
+      "rows": [
+        [
+          "제1형 (폐경 후)",
+          "에스트로겐↓ → IL-1·IL-6·TNF-α↑ → ==파골세포 활성 증가==",
+          "==뼈지주 사이 연결 파괴== (척추 압박골절)"
+        ],
+        [
+          "제2형 (노인성)",
+          "==뼈모세포 기능 감소== + 신장 ==1α-hydroxylase 활성 감소==(활성 비타민D↓)",
+          "==뼈지주 두께 감소== (70세 이후)"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u11_q11",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "66회",
+    "number": 16,
+    "topic": "폐경 후 골다공증·파골세포 기능 증가",
+    "corrected": false,
+    "question": "폐경 후 여성이 얼음판에서 미끄러져 고관절에 금이 갔다. 검사결과 골량 감소가 확인되었는데, 혈중 Ca, P 농도는 정상이었다. 골량 감소의 원인으로 추정되는 것은?",
+    "choices": [
+      "골 미네랄화 증가",
+      "에스트로겐 수치 증가",
+      "소장의 Ca 흡수 증가",
+      "조골세포 기능 증가",
+      "파골세포 기능 증가"
+    ],
+    "answer": 5,
+    "trigger": "==폐경 후 여성 + 고관절 골절 + 골량 감소(혈중 Ca·P 정상)== → **에스트로겐↓ → 파골세포 기능 증가**",
+    "explanation": "폐경 후 여성에서는 ==에스트로겐 수치가 감소==하면서 사이토카인(IL-1, IL-6, TNF-α) 분비가 증가해 ==파골세포(뼈파괴세포)의 기능이 항진==되고, 뼈흡수가 뼈형성을 초과하여 골량이 감소합니다(골다공증에서는 혈청 Ca·P 농도가 정상 유지됨).",
+    "conceptTitle": "골다공증 검사 특징 & 치료 포인트",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==혈액검사==: 골다공증은 혈중 ==Ca, P, ALP가 정상== (구루병·골연화증은 Ca/P↓, 파제트병은 ALP↑↑).",
+      "==치료==: 칼슘·비타민D, ==비스포스포네이트==(파골세포 뼈흡수 억제), 에스트로겐(유방암·자궁내막암 위험↑ 주의)."
+    ]
+  },
+  {
+    "id": "u11_q12",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "67회",
+    "number": 16,
+    "topic": "통풍 원인·콩팥 요산 배설 감소",
+    "corrected": false,
+    "question": "발가락 통증 심각한 남성이 있다. 이 질환의 원인으로 알맞은 것은?",
+    "choices": [
+      "콩팥 요산 배설 감소",
+      "면역복합체의 침착",
+      "갑상샘의 부적절한 자극",
+      "부신피질의 종양",
+      "고혈압"
+    ],
+    "answer": 1,
+    "trigger": "==성인 남성 발가락 심각한 통증(통풍)== → **콩팥 요산 배설 감소** (고요산혈증 → 요산결정 침착)",
+    "explanation": "성인 남성에서 엄지발가락 관절의 극심한 통증을 일으키는 ==통풍==은 혈중 요산 농도 상승(고요산혈증)에 의해 발생하며, 주된 원인은 ==콩팥을 통한 요산 배설 감소==(알코올·이뇨제·탈수·신기능 저하 등) 또는 퓨린 과잉생산·핵산 이화 증가입니다.",
+    "conceptTitle": "통풍 유발 약물·생활인자 & 치료제",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==유발 인자==: 알코올(ATP 분해↑·요산 배설↓), 탈수, 이뇨제(티아지드·고리), 백혈병·항암치료.",
+      "==치료제==: 급성기 ==NSAIDs, 콜히친(colchicine)== / 만성기 요산생성억제 ==알로푸리놀(allopurinol)==."
+    ]
+  },
+  {
+    "id": "u11_q13",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "68회",
+    "number": 16,
+    "topic": "류마티스 관절염·판누스 형성",
+    "corrected": false,
+    "question": "류마티스 관절염에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "비염증성 질환이다.",
+      "60세 이상 남성에게 주로 발생한다.",
+      "무릎관절과 고관절에 국한한다.",
+      "비만이 위험인자이다.",
+      "판누스를 형성하여 관절연골이 파괴된다."
+    ],
+    "answer": 5,
+    "trigger": "==류마티스 관절염(RA)== → **증식성 윤활막인 판누스(pannus) 형성 → 관절연골 파괴·뼈 부식**",
+    "explanation": "==류마티스 관절염==은 염증세포와 섬유모세포가 증식한 육아조직인 ==판누스(pannus)를 형성하여 관절연골을 침범·파괴하고 뼈를 부식==시킵니다.\n• ① 비염증성(X) → ==전신성 만성 염증질환==(비염증성은 골관절염).\n• ② 60세 이상 남성(X) → ==30~40대 여성==에서 호발(여 > 남).\n• ③ 무릎·고관절 국한(X) → 손가락 근위부·손목·팔꿈치·무릎·발목 등 ==대칭성 다발 침범==.\n• ④ 비만은 주로 ==골관절염==의 위험인자입니다.",
+    "conceptTitle": "류마티스 관절염 병리 진행 단계",
+    "conceptTable": null,
+    "conceptBullets": [
+      "윤활막 부종·면역세포(형질세포·림프구·대식세포) 축적 → ==판누스(증식성 활막) 형성== → 연골 침범·뼈 부식 → ==섬유관절강직 → 뼈성강직==."
+    ]
+  },
+  {
+    "id": "u11_q14",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "69회",
+    "number": 16,
+    "topic": "노인성 골다공증·신장 1α-hydroxylase 감소",
+    "corrected": false,
+    "question": "원발성 골다공증인 노인성 골다공증의 원인은 무엇인가?",
+    "choices": [
+      "뼈의 재흡수 감소",
+      "칼슘의 흡수 증가",
+      "뼈모세포의 활성 증가",
+      "에스트로겐 증가",
+      "신장의 1-α hydroxylase 감소"
+    ],
+    "answer": 5,
+    "trigger": "==노인성 골다공증(원발성 제2형)== → **뼈모세포 기능 감소 + 신장 1α-hydroxylase 활성 감소(활성 비타민D↓)**",
+    "explanation": "==노인성 골다공증(제2형)==은 노화에 따라 ==뼈모세포(osteoblast) 기능이 저하==되고 ==신장의 1α-hydroxylase 활성이 감소==해 활성형 비타민 D(calcitriol) 생성과 장내 칼슘 흡수가 줄어들면서 발생합니다.\n• ① 뼈의 재흡수 ==증가== / ② 칼슘 흡수 ==감소== / ③ 뼈모세포 활성 ==감소== / ④ 에스트로겐 ==감소==.",
+    "conceptTitle": "노인성 골다공증 핵심 2대 기전",
+    "conceptTable": null,
+    "conceptBullets": [
+      "1) ==뼈모세포(osteoblast) 기능 감소== (뼈 형성 저하 → 뼈지주 두께 감소).",
+      "2) ==신장 1α-hydroxylase 활성 감소== → 활성 비타민 D 생성↓ → 소장 칼슘 흡수↓."
+    ]
+  },
+  {
+    "id": "u11_q15",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "71회",
+    "number": 16,
+    "topic": "골연화증·뼈의 불충분한 무기질화",
+    "corrected": false,
+    "question": "다음의 상태 또는 증상을 유발하는 원인은?\n• 정상보다 두꺼운 유골층\n• 근육 약화와 광범위한 통증\n• 두께 감소\n• 빈번한 대퇴부의 단순골절",
+    "choices": [
+      "뼈와 골수의 세균 감염",
+      "뼈의 불충분한 무기질화",
+      "요산(uric acid)의 과다생성",
+      "뼈파괴세포에 의한 뼈흡수 장애",
+      "판누스(pannus) 형성을 수반하는 활막염"
+    ],
+    "answer": 2,
+    "trigger": "==두꺼운 유골층 + 근육 약화·광범위 통증 + 대퇴부 단순골절(골연화증)== → **뼈의 불충분한 무기질화(비타민D·Ca·P 결핍)**",
+    "explanation": "성인에서 새로 형성된 뼈기질(유골)에 칼슘·인의 침착(석회화)이 일어나지 않아 ==정상보다 두꺼운 유골층, 광범위한 뼈통증·근육약화, 골절==이 생기는 질환은 ==골연화증(osteomalacia)==이며, 핵심 원인은 ==뼈의 불충분한 무기질화==입니다(성장판이 열려있는 소아에서는 ==구루병==).\n• ① 만성 골수염 / ③ 통풍 / ④ ==뼈석화증(뼈대리석증)== / ⑤ 류마티스 관절염.",
+    "conceptTitle": "대사성 골질환 4종 병인 1초 비교 (GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "핵심 병인"
+      ],
+      "rows": [
+        [
+          "골다공증",
+          "==뼈질량 감소== (뼈합성↓ 또는 뼈파괴↑; 무기질화 자체는 정상)"
+        ],
+        [
+          "골연화증 / 구루병",
+          "==뼈·연골의 불충분한 무기질화(미네랄화 장애)== (비타민 D·Ca·P 부족)"
+        ],
+        [
+          "뼈석화증 (대리석증)",
+          "==뼈파괴세포(파골세포)에 의한 뼈흡수 장애== (뼈가 돌처럼 단단·취약)"
+        ],
+        [
+          "파제트병",
+          "==과도한 뼈재형성== (파골↑→골모↑, 층판뼈 모자이크 양상)"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u11_q16",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "72회",
+    "number": 16,
+    "topic": "골관절염(OA)·헤베르덴 결절",
+    "corrected": false,
+    "question": "70대 비만(BMI=34) 환자가 아침 기상 시 관절이 뻣뻣하고 활동을 하면 무릎과 손가락 관절의 통증이 심해지지만 휴식을 하면 가라앉는다고 하였다. 검사 결과 관절 내 염증지표인자는 확인되지 않았으며 손가락관절에서 헤베르덴결절(Heberden's node)이 관찰되었다. 이 환자에서 관절의 기능저하와 통증을 유발하는 주된 원인은?",
+    "choices": [
+      "림프성결절의 비대",
+      "뼈성강직(bony ankylosis)",
+      "판누스에 의한 관절연골파괴",
+      "관절연골의 진행성분해와 연골밑뼈 비후",
+      "항시트룰린화펩티드 항체 생성의 활성화"
+    ],
+    "answer": 4,
+    "trigger": "==고령·비만 + 활동 시 악화·휴식 시 완화 + 비염증성 + 헤베르덴 결절(골관절염)== → **관절연골의 진행성 분해와 연골밑뼈 비후**",
+    "explanation": "고령·비만, ==활동 시 통증 악화 및 휴식 시 완화==, 염증지표 음성(비염증성), 끝마디 손가락관절의 ==헤베르덴 결절(Heberden's node)==은 전형적인 ==골관절염(뼈관절염, OA)==입니다.\n• 골관절염의 핵심 병태생리는 연골세포 손상과 프로테오글리간 감소로 인한 ==관절연골의 진행성 분해 및 연골밑뼈의 비후(골극/뼈곁돌기 형성)==입니다.\n• ①·②·③·⑤는 모두 ==류마티스 관절염(RA)==의 소견입니다.",
+    "conceptTitle": "골관절염(OA) 손가락 결절 2종",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==헤베르덴 결절(Heberden's node)==: 손가락 ==끝마디(원위지절간관절, DIP)== 골극(여성 호발).",
+      "==부샤르 결절(Bouchard's node)==: 손가락 ==가운데마디(근위지절간관절, PIP)== 골극."
+    ]
+  },
+  {
+    "id": "u11_q17",
+    "chapter": "26장 뼈·관절·물렁조직종양",
+    "exam": "74회",
+    "number": 16,
+    "topic": "자가면역만성관절염(RA)·판누스 형성",
+    "corrected": false,
+    "question": "윤활막염을 유발하는 자가면역만성관절염의 특징적 병리 소견은?",
+    "choices": [
+      "판누스 형성",
+      "골증식체 생성",
+      "연골탄력의 증가",
+      "콩팥속질이나 세뇨관의 결절 발생",
+      "염기 이화과정 결과물의 축적"
+    ],
+    "answer": 1,
+    "trigger": "==윤활막염 유발 자가면역 만성관절염(류마티스 관절염)== → **판누스(pannus) 형성**",
+    "explanation": "==류마티스 관절염==은 윤활막염을 유발하는 대표적인 자가면역 만성관절염으로, 증식성 활막조직인 ==판누스(pannus) 형성==이 가장 특징적인 병리 소견입니다.\n• ② 골증식체(뼈곁돌기) 생성 → ==골관절염== / ③ 연골탄력은 ==감소·파괴== / ④·⑤ 퓨린 염기 이화산물(요산) 축적·콩팥 결절 → ==통풍==.",
+    "conceptTitle": "관절염 3종 병리 한 줄 매칭",
+    "conceptTable": null,
+    "conceptBullets": [
+      "==류마티스 관절염== → ==판누스(pannus) 형성== + 뼈성강직.",
+      "==골관절염== → ==관절연골 분해 + 연골밑뼈 비후(골증식체·헤베르덴 결절)==.",
+      "==통풍== → ==요산염 결정 침착==(엄지발가락·통풍결절·콩팥결석)."
+    ]
+  }
+]
+</script>
+
+<script id="unit-unseen" type="application/json">
+[
+  {
+    "id": "u11_unseen_1",
+    "title": "천포창(Pemphigus) & 편평태선 & 농가진 (25장)",
+    "detail": "• ==천포창==: 표피·점막상피 세포사이부착(데스모좀) 구성성분인 ==데스모글레인-3(desmoglein 3)에 대한 자가항체== → 세포사이 부착 해리·수포.\n• ==편평태선==: 진피-표피 경계면에 ==띠 형태의 염증세포 침윤==.\n• ==농가진(고름딱지)==: 표재성 세균감염(포도알균, β-용혈성 사슬알균)."
+  },
+  {
+    "id": "u11_unseen_2",
+    "title": "악성 흑색종 ABCDE 규칙 (25장)",
+    "detail": "• ==멜라닌 유래 악성 신생물==, 자외선(UV) 노출과 밀접, 모반 개수↑·비대칭 성장 시 위험↑.\n• ==ABCDE 규칙==: ==A==symmetry(비대칭), ==B==order(불규칙 경계), ==C==olor(색 다양), ==D==iameter(지름 ≥6 mm), ==E==volving(변화)."
+  },
+  {
+    "id": "u11_unseen_3",
+    "title": "파제트병(Paget disease) & 뼈석화증 (26장)",
+    "detail": "• ==파제트병==: 과도한 뼈재형성(파골세포↑ → 뼈재흡수↑ → 뼈모세포↑) → ==층판뼈의 모자이크 양상==, 혈청 ALP↑↑.\n• ==뼈석화증(뼈대리석증)==: ==뼈파괴세포(파골세포)에 의한 뼈흡수 장애==로 골수강 폐쇄·빈혈·골절."
+  }
+]
+</script>
+
+<script>
+(function() {
+  const meta = JSON.parse(document.getElementById('unit-meta').textContent);
+  const questions = JSON.parse(document.getElementById('unit-questions').textContent);
+  const unseenItems = JSON.parse(document.getElementById('unit-unseen').textContent);
+
+  document.getElementById('unit-kicker-text').textContent = `${meta.subject} · ${String(meta.order).padStart(2, '0')}단원`;
+  document.getElementById('unit-subtitle-badge').textContent = meta.subtitle;
+  document.getElementById('unit-title').textContent = meta.title;
+
+  const STORAGE_KEY = meta.storagePrefix;
+  let state = {
+    answers: {},
+    struck: {},
+    starred: {},
+    unseenDone: {},
+    filter: 'all',
+    chapter: 'all',
+    allExpOpen: false,
+    theme: 'light'
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('theme-toggle-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Inline highlighter: ==keyword== -> amber mark, **bold** -> accent bold
+  function formatRich(str) {
+    let s = escapeHtml(str);
+    s = s.replace(/==([^=]+)==/g, '<mark class="kw-mark">$1</mark>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="kw-bold">$1</strong>');
+    return s;
+  }
+
+  function renderChapters() {
+    const chapters = [];
+    questions.forEach(q => {
+      if (q.chapter && chapters.indexOf(q.chapter) === -1) chapters.push(q.chapter);
+    });
+    const bar = document.getElementById('chapter-bar');
+    if (chapters.length <= 1) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.innerHTML =
+      `<button type="button" class="ch-chip ${state.chapter === 'all' ? 'active' : ''}" data-chapter="all">전 소단원 (${questions.length})</button>` +
+      chapters.map(ch => {
+        const cnt = questions.filter(q => q.chapter === ch).length;
+        return `<button type="button" class="ch-chip ${state.chapter === ch ? 'active' : ''}" data-chapter="${escapeHtml(ch)}">${escapeHtml(ch)} (${cnt})</button>`;
+      }).join('');
+  }
+
+  function renderStats() {
+    const total = questions.length;
+    let solved = 0, correct = 0, wrong = 0, starred = 0;
+    questions.forEach(q => {
+      const a = state.answers[q.id];
+      if (a) {
+        solved++;
+        if (a === q.answer) correct++;
+        else wrong++;
+      }
+      if (state.starred[q.id]) starred++;
+    });
+    const acc = solved ? Math.round((correct / solved) * 100) : 0;
+    document.getElementById('progress-fill').style.width = (total ? (solved / total) * 100 : 0) + '%';
+    document.getElementById('stat-solved').textContent = solved + '/' + total;
+    document.getElementById('stat-acc').textContent = acc + '%';
+    document.getElementById('stat-wrong').textContent = String(wrong);
+    document.getElementById('stat-star').textContent = String(starred);
+
+    document.querySelectorAll('#filter-chips .chip').forEach(c => {
+      const f = c.getAttribute('data-filter');
+      c.classList.toggle('active', f === state.filter);
+      if (f === 'all') c.textContent = `전체 (${total})`;
+      if (f === 'unsolved') c.textContent = `미풀이 (${total - solved})`;
+      if (f === 'wrong') c.textContent = `오답 (${wrong})`;
+      if (f === 'starred') c.textContent = `★ 북마크 (${starred})`;
+    });
+  }
+
+  function buildConceptHtml(q) {
+    let html = '';
+    if (q.conceptTable && q.conceptTable.headers && q.conceptTable.rows) {
+      html += '<table class="mini-table"><thead><tr>';
+      q.conceptTable.headers.forEach(h => { html += `<th>${formatRich(h)}</th>`; });
+      html += '</tr></thead><tbody>';
+      q.conceptTable.rows.forEach(row => {
+        html += '<tr>';
+        row.forEach(cell => { html += `<td>${formatRich(cell)}</td>`; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (q.conceptBullets && q.conceptBullets.length) {
+      html += '<ul>';
+      q.conceptBullets.forEach(b => { html += `<li>${formatRich(b)}</li>`; });
+      html += '</ul>';
+    }
+    return html;
+  }
+
+  const circleNums = ['①', '②', '③', '④', '⑤'];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-list');
+    const filtered = questions.filter(q => {
+      if (state.chapter !== 'all' && q.chapter !== state.chapter) return false;
+      const a = state.answers[q.id];
+      if (state.filter === 'unsolved') return !a;
+      if (state.filter === 'wrong') return a && a !== q.answer;
+      if (state.filter === 'starred') return !!state.starred[q.id];
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = `<div class="empty-state">현재 조건에 해당하는 문제가 없습니다.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(q => {
+      const idx = questions.indexOf(q) + 1;
+      const userAns = state.answers[q.id];
+      const isSolved = !!userAns;
+      const isCorrect = isSolved && userAns === q.answer;
+      const cardClass = isSolved ? (isCorrect ? 'q-card state-ok' : 'q-card state-err') : 'q-card';
+      const struckMap = state.struck[q.id] || {};
+      const expOpen = isSolved || state.allExpOpen;
+
+      const choicesHtml = q.choices.map((ch, i) => {
+        const num = i + 1;
+        let cls = 'choice-btn';
+        if (struckMap[num]) cls += ' struck';
+        if (isSolved) {
+          if (num === q.answer) cls += ' correct';
+          else if (num === userAns && userAns !== q.answer) cls += ' wrong';
+        }
+        return `
+          <div class="choice-row">
+            <button type="button" class="${cls}" data-action="choose" data-qid="${q.id}" data-num="${num}">
+              <span class="choice-idx">${circleNums[i]}</span>
+              <span>${escapeHtml(ch)}</span>
+            </button>
+            <button type="button" class="strike-btn ${struckMap[num] ? 'active' : ''}" data-action="strike" data-qid="${q.id}" data-num="${num}" title="소거선">×</button>
+          </div>
+        `;
+      }).join('');
+
+      const caseHtml = q.caseData ? `
+        <div class="case-box">
+          <div class="case-label">공통 지문</div>
+          <div>${escapeHtml(q.caseData)}</div>
+        </div>
+      ` : '';
+
+      const triggerHtml = q.trigger ? `
+        <div class="trigger-bar">
+          <span class="trigger-label">⚡ 정답 직결</span>
+          <span>${formatRich(q.trigger)}</span>
+        </div>
+      ` : '';
+
+      const correctedBadge = q.corrected ? `<span class="q-corrected">수정사항 반영</span>` : '';
+      const correctionNote = q.correctionNote ? `<div class="correction-note">※ 수정사항 반영: ${escapeHtml(q.correctionNote)}</div>` : '';
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="q-num">Q${idx}</span>
+              <span class="q-exam">${escapeHtml(q.exam)} · ${q.number}번</span>
+              ${q.chapter ? `<span class="q-tag">${escapeHtml(q.chapter)}</span>` : ''}
+              <span class="q-tag">${escapeHtml(q.topic)}</span>
+              ${correctedBadge}
+            </div>
+            <button type="button" class="star-btn ${state.starred[q.id] ? 'starred' : ''}" data-action="star" data-qid="${q.id}" title="북마크">
+              ${state.starred[q.id] ? '★' : '☆'}
+            </button>
+          </div>
+          ${caseHtml}
+          <p class="q-stem">${escapeHtml(q.question)}</p>
+          <div class="choices">${choicesHtml}</div>
+          <div class="exp-wrap ${expOpen ? 'open' : ''}" id="exp-${q.id}">
+            ${triggerHtml}
+            <div class="exp-box">
+              <div class="exp-head">
+                <span class="ans-badge">정답 ${circleNums[q.answer - 1]} ${escapeHtml(q.choices[q.answer - 1])}</span>
+                ${isSolved ? `<span>${isCorrect ? '✅ 정답' : '❌ 오답'}</span>` : ''}
+              </div>
+              <p class="exp-body">${formatRich(q.explanation)}</p>
+              ${correctionNote}
+            </div>
+            ${q.conceptTitle ? `
+            <div class="concept-card">
+              <button type="button" class="concept-toggle" data-action="toggle-concept" data-qid="${q.id}">
+                <span>📌 이 문제 핵심 정리 — ${escapeHtml(q.conceptTitle)}</span>
+                <span class="concept-arrow">${isSolved ? '▲ 접기' : '▼ 펼치기'}</span>
+              </button>
+              <div class="concept-body ${isSolved ? 'open' : ''}" id="concept-${q.id}">
+                ${buildConceptHtml(q)}
+              </div>
+            </div>` : ''}
+          </div>
+          <div class="q-footer">
+            ${isSolved ? `<button type="button" class="mini-btn" data-action="reset-one" data-qid="${q.id}">이 문제 다시 풀기</button>` : `<button type="button" class="mini-btn" data-action="peek-exp" data-qid="${q.id}">해설 보기</button>`}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderUnseen() {
+    const wrap = document.getElementById('unseen-wrap');
+    if (!unseenItems || !unseenItems.length) {
+      wrap.style.display = 'none';
+      return;
+    }
+    const body = document.getElementById('unseen-body');
+    body.innerHTML = unseenItems.map(item => {
+      const done = !!state.unseenDone[item.id];
+      return `
+        <label class="check-item ${done ? 'done' : ''}">
+          <input type="checkbox" data-unseen-id="${item.id}" ${done ? 'checked' : ''} />
+          <div>
+            <strong>${formatRich(item.title)}</strong>
+            <div style="white-space:pre-line;margin-top:4px;color:var(--text-muted);">${formatRich(item.detail)}</div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('quiz-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const qid = btn.getAttribute('data-qid');
+
+    if (action === 'choose') {
+      state.answers[qid] = Number(btn.getAttribute('data-num'));
+      saveState(); renderStats(); renderQuiz();
+    } else if (action === 'strike') {
+      const num = Number(btn.getAttribute('data-num'));
+      if (!state.struck[qid]) state.struck[qid] = {};
+      state.struck[qid][num] = !state.struck[qid][num];
+      saveState(); renderQuiz();
+    } else if (action === 'star') {
+      state.starred[qid] = !state.starred[qid];
+      saveState(); renderStats(); renderQuiz();
+      showToast(state.starred[qid] ? '★ 북마크에 추가했습니다.' : '북마크를 해제했습니다.');
+    } else if (action === 'toggle-concept') {
+      const box = document.getElementById('concept-' + qid);
+      if (box) {
+        const opened = box.classList.toggle('open');
+        const arrow = btn.querySelector('.concept-arrow');
+        if (arrow) arrow.textContent = opened ? '▲ 접기' : '▼ 펼치기';
+      }
+    } else if (action === 'peek-exp') {
+      const exp = document.getElementById('exp-' + qid);
+      if (exp) exp.classList.toggle('open');
+    } else if (action === 'reset-one') {
+      delete state.answers[qid];
+      delete state.struck[qid];
+      saveState(); renderStats(); renderQuiz();
+    }
+  });
+
+  document.getElementById('filter-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.filter = chip.getAttribute('data-filter');
+    saveState(); renderStats(); renderQuiz();
+  });
+
+  document.getElementById('chapter-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.ch-chip');
+    if (!chip) return;
+    state.chapter = chip.getAttribute('data-chapter');
+    saveState(); renderChapters(); renderQuiz();
+  });
+
+  document.getElementById('retry-wrong-btn').addEventListener('click', () => {
+    let count = 0;
+    questions.forEach(q => {
+      if (state.answers[q.id] && state.answers[q.id] !== q.answer) {
+        delete state.answers[q.id];
+        delete state.struck[q.id];
+        count++;
+      }
+    });
+    if (!count) { showToast('현재 오답 문제가 없습니다.'); return; }
+    state.filter = 'unsolved';
+    saveState(); renderStats(); renderQuiz();
+    showToast(`오답 ${count}문항을 다시 풀 수 있게 초기화했습니다.`);
+  });
+
+  document.getElementById('toggle-all-exp-btn').addEventListener('click', (e) => {
+    state.allExpOpen = !state.allExpOpen;
+    e.target.textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+    saveState(); renderQuiz();
+  });
+
+  document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); saveState();
+  });
+
+  document.getElementById('ql-close-btn').addEventListener('click', () => {
+    document.getElementById('ql-banner').classList.add('hidden');
+  });
+
+  const resetModal = document.getElementById('reset-modal');
+  document.getElementById('reset-btn').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('modal-cancel-btn').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+    state.answers = {}; state.struck = {}; state.filter = 'all';
+    saveState(); renderStats(); renderQuiz();
+    resetModal.classList.remove('open');
+    showToast('풀이 기록을 초기화했습니다.');
+  });
+
+  document.getElementById('unseen-toggle-btn').addEventListener('click', () => {
+    const body = document.getElementById('unseen-body');
+    const opened = body.classList.toggle('open');
+    document.getElementById('unseen-arrow').textContent = opened ? '▲ 접기' : '▼ 펼치기';
+  });
+  document.getElementById('unseen-body').addEventListener('change', (e) => {
+    const id = e.target.getAttribute('data-unseen-id');
+    if (!id) return;
+    state.unseenDone[id] = e.target.checked;
+    saveState(); renderUnseen();
+  });
+
+  // Apple Pencil Scratchpad
+  const canvas = document.getElementById('pad-canvas');
+  const ctx = canvas.getContext('2d');
+  const padToolbar = document.getElementById('pad-toolbar');
+  const padToggleBtn = document.getElementById('pad-toggle-btn');
+  let padActive = false, drawing = false, penColor = '#1f242c', penSize = 2.4, erasing = false;
+  let strokes = [], currentStroke = null;
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawStrokes();
+  }
+  function redrawStrokes() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    strokes.forEach(st => {
+      if (st.points.length < 2) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = st.size;
+      ctx.globalCompositeOperation = st.erasing ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = st.erasing ? 'rgba(0,0,0,1)' : st.color;
+      ctx.beginPath();
+      ctx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function setPadActive(on) {
+    padActive = on;
+    canvas.classList.toggle('active', on);
+    padToolbar.classList.toggle('active', on);
+    padToggleBtn.classList.toggle('active', on);
+    if (on) resizeCanvas();
+  }
+  padToggleBtn.addEventListener('click', () => setPadActive(!padActive));
+  document.getElementById('pad-done-btn').addEventListener('click', () => setPadActive(false));
+  document.getElementById('pad-clear-btn').addEventListener('click', () => { strokes = []; redrawStrokes(); });
+  document.getElementById('pad-undo-btn').addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
+  document.getElementById('pad-eraser-btn').addEventListener('click', (e) => {
+    erasing = !erasing; e.target.classList.toggle('active', erasing);
+  });
+  padToolbar.addEventListener('click', (e) => {
+    const dot = e.target.closest('.pen-dot');
+    if (!dot) return;
+    erasing = false;
+    document.getElementById('pad-eraser-btn').classList.remove('active');
+    padToolbar.querySelectorAll('.pen-dot').forEach(d => d.classList.remove('selected'));
+    dot.classList.add('selected');
+    penColor = dot.getAttribute('data-color');
+    penSize = Number(dot.getAttribute('data-size'));
+  });
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!padActive) return;
+    drawing = true; canvas.setPointerCapture(e.pointerId);
+    currentStroke = { color: penColor, size: erasing ? 18 : penSize, erasing, points: [{ x: e.clientX, y: e.clientY }] };
+    strokes.push(currentStroke);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !currentStroke) return;
+    currentStroke.points.push({ x: e.clientX, y: e.clientY });
+    redrawStrokes();
+  });
+  canvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
+  window.addEventListener('resize', () => { if (padActive) resizeCanvas(); });
+
+  loadState();
+  applyTheme();
+  document.getElementById('toggle-all-exp-btn').textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+  renderChapters();
+  renderStats();
+  renderQuiz();
+  renderUnseen();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>병태생리학 05단원 - 백혈구·림프절 · 적혈구·출혈질환</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --surface-tint: #eef3f9;
+    --text: #1f242c;
+    --text-muted: #5b6472;
+    --border: #e3e0d8;
+    --accent: #2c4c7c;
+    --accent-soft: #e7eef8;
+    --ok: #1f6f54;
+    --ok-bg: #eaf6f1;
+    --ok-border: #9bd3be;
+    --err: #b83232;
+    --err-bg: #fdf0f0;
+    --err-border: #eab3b3;
+    --warn: #9a5708;
+    --warn-bg: #fef7e6;
+    --warn-border: #f0d399;
+    --mark-bg: #fff0a8;
+    --mark-text: #1c1912;
+    --star: #d98200;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(24, 34, 52, 0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #15181e;
+    --surface: #1e232c;
+    --surface-soft: #252b36;
+    --surface-tint: #223044;
+    --text: #edf0f5;
+    --text-muted: #9aa4b4;
+    --border: #303744;
+    --accent: #6ea0e6;
+    --accent-soft: #213046;
+    --ok: #4cc397;
+    --ok-bg: #183028;
+    --ok-border: #2a5b4a;
+    --err: #f07676;
+    --err-bg: #361e20;
+    --err-border: #683338;
+    --warn: #f2be6b;
+    --warn-bg: #352a19;
+    --warn-border: #664f2b;
+    --mark-bg: #665115;
+    --mark-text: #fff7d6;
+    --star: #f5b335;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.62; font-size: 16px; overflow-x: hidden;
+  }
+
+  .ql-banner {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); color: var(--warn);
+    padding: 9px 16px; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ql-banner.hidden { display: none; }
+  .ql-close {
+    background: transparent; border: 1px solid var(--warn-border); color: var(--warn);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .topbar-inner { max-width: 920px; margin: 0 auto; padding: 12px 16px 10px; }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .title-block { min-width: 0; }
+  .unit-kicker {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .sub-badge {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  h1 { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .stats-row {
+    margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .progress-track { flex: 1; min-width: 120px; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+  .stat-pill { font-weight: 700; color: var(--text); }
+  .stat-ok { color: var(--ok); }
+  .stat-err { color: var(--err); }
+
+  .filter-bar {
+    max-width: 920px; margin: 14px auto 0; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Chapter sub-filter */
+  .chapter-bar {
+    max-width: 920px; margin: 10px auto 0; padding: 0 16px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .ch-chip {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .ch-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  main {
+    max-width: 920px; margin: 14px auto 90px; padding: 0 16px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .empty-state {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 36px 20px; text-align: center; color: var(--text-muted);
+  }
+
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .q-card.state-ok { border-left: 4px solid var(--ok); }
+  .q-card.state-err { border-left: 4px solid var(--err); }
+
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .q-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .q-num { font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 7px; }
+  .q-exam { font-size: 12.5px; font-weight: 700; color: var(--text-muted); background: var(--surface-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 7px; }
+  .q-tag { font-size: 12px; color: var(--text-muted); padding: 2px 7px; border-radius: 7px; background: var(--surface-soft); }
+  .q-corrected {
+    font-size: 11.5px; font-weight: 700; color: var(--warn);
+    background: var(--warn-bg); border: 1px solid var(--warn-border); padding: 2px 8px; border-radius: 7px;
+  }
+  .star-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 9px; font-size: 14px; cursor: pointer; line-height: 1.2;
+  }
+  .star-btn.starred { color: var(--star); border-color: var(--warn-border); background: var(--warn-bg); }
+
+  .case-box {
+    background: var(--surface-soft); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 14.5px;
+  }
+  .case-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .q-stem { font-size: 16.5px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-row { display: flex; align-items: stretch; gap: 6px; }
+  .choice-btn {
+    flex: 1; text-align: left; border: 1.5px solid var(--border); background: var(--surface-soft);
+    color: var(--text); border-radius: 11px; padding: 11px 14px; font-size: 15px; line-height: 1.45;
+    cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .choice-btn:hover { border-color: var(--accent); }
+  .choice-idx { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+  .choice-btn.struck { opacity: 0.45; text-decoration: line-through; }
+  .choice-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+  .choice-btn.correct .choice-idx { color: var(--ok); }
+  .choice-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
+  .choice-btn.wrong .choice-idx { color: var(--err); }
+  .strike-btn {
+    width: 34px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .strike-btn.active { background: var(--border); color: var(--text); }
+
+  /* Explanation + Trigger Keyword Bar */
+  .exp-wrap { margin-top: 14px; display: none; flex-direction: column; gap: 10px; }
+  .exp-wrap.open { display: flex; }
+
+  .trigger-bar {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    border-radius: 11px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .trigger-label {
+    background: var(--warn);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .kw-mark {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+  }
+  .kw-bold {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .exp-box {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 13px 15px; font-size: 14.5px;
+  }
+  .exp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-weight: 800; font-size: 14px;
+  }
+  .ans-badge { color: var(--ok); }
+  .exp-body { margin: 0; white-space: pre-line; line-height: 1.72; }
+  .correction-note {
+    margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border);
+    color: var(--warn); font-size: 13px; font-weight: 600;
+  }
+
+  .concept-card { background: var(--surface-tint); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+  .concept-toggle {
+    width: 100%; border: none; background: transparent; color: var(--accent);
+    padding: 11px 15px; font-size: 14px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .concept-body { padding: 0 15px 14px; font-size: 14px; display: none; }
+  .concept-body.open { display: block; }
+  .concept-body ul { margin: 6px 0 0; padding-left: 18px; }
+  .concept-body li { margin-bottom: 4px; }
+  .mini-table {
+    width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
+    background: var(--surface); border-radius: 8px; overflow: hidden;
+  }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  .mini-table th { background: var(--surface-soft); font-weight: 700; color: var(--accent); }
+  .q-footer { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+
+  .unseen-wrap { max-width: 920px; margin: -60px auto 80px; padding: 0 16px; }
+  .unseen-card { background: var(--surface); border: 1.5px solid var(--accent); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .unseen-head {
+    width: 100%; border: none; background: var(--accent-soft); color: var(--accent);
+    padding: 14px 18px; font-size: 15px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .unseen-body { padding: 16px 18px; display: none; flex-direction: column; gap: 12px; }
+  .unseen-body.open { display: flex; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); font-size: 14px;
+  }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+  .check-item.done { opacity: 0.6; }
+
+  #pad-canvas { position: fixed; inset: 0; z-index: 60; pointer-events: none; touch-action: none; display: none; }
+  #pad-canvas.active { display: block; pointer-events: auto; cursor: crosshair; }
+  .pad-toolbar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+    padding: 7px 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    display: none; align-items: center; gap: 8px;
+  }
+  .pad-toolbar.active { display: flex; }
+  .pen-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .pen-dot.selected { border-color: var(--text); transform: scale(1.12); }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .pad-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80; background: rgba(15, 20, 30, 0.5);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 380px; width: 100%; padding: 20px; }
+  .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-primary { background: var(--err); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .toast {
+    position: fixed; bottom: 24px; right: 20px; z-index: 90;
+    background: #1f242c; color: #fff; padding: 10px 15px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 0.95; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 17px; }
+    .q-card { padding: 15px; }
+    .q-stem { font-size: 15.5px; }
+    .choice-btn { font-size: 14.5px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ql-banner" class="ql-banner">
+  <span>💡 아이패드 파일 앱 미리보기(Quick Look)에서는 저장·필기가 제한될 수 있습니다. 공유 버튼 → <strong>Safari에서 열기</strong>로 사용해 주세요.</span>
+  <button type="button" class="ql-close" id="ql-close-btn">닫기</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <div class="title-block">
+        <div class="unit-kicker">
+          <span id="unit-kicker-text">병태생리학</span>
+          <span class="sub-badge" id="unit-subtitle-badge"></span>
+        </div>
+        <h1 id="unit-title"></h1>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn" href="index.html" style="text-decoration:none;">🏠 홈</a>
+        <button type="button" class="icon-btn" id="pad-toggle-btn">✏️ 필기</button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn">🌙</button>
+        <button type="button" class="icon-btn" id="reset-btn">↺ 초기화</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <span>풀이 <span class="stat-pill" id="stat-solved">0/0</span></span>
+      <span>정답률 <span class="stat-pill stat-ok" id="stat-acc">0%</span></span>
+      <span>오답 <span class="stat-pill stat-err" id="stat-wrong">0</span></span>
+      <span>★ <span class="stat-pill" id="stat-star">0</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-chips" id="filter-chips">
+    <button type="button" class="chip active" data-filter="all">전체</button>
+    <button type="button" class="chip" data-filter="unsolved">미풀이</button>
+    <button type="button" class="chip" data-filter="wrong">오답</button>
+    <button type="button" class="chip" data-filter="starred">★ 북마크</button>
+  </div>
+  <div class="sub-actions">
+    <button type="button" class="mini-btn" id="retry-wrong-btn">오답만 다시 풀기</button>
+    <button type="button" class="mini-btn" id="toggle-all-exp-btn">해설 전체 펼치기</button>
+  </div>
+</div>
+
+<div class="chapter-bar" id="chapter-bar"></div>
+
+<main id="quiz-list"></main>
+
+<section class="unseen-wrap" id="unseen-wrap">
+  <div class="unseen-card">
+    <button type="button" class="unseen-head" id="unseen-toggle-btn">
+      <span>🎯 78회 대비 미출제 핵심 1분 체크 (요약집 3종 기반)</span>
+      <span id="unseen-arrow">▼ 펼치기</span>
+    </button>
+    <div class="unseen-body" id="unseen-body"></div>
+  </div>
+</section>
+
+<canvas id="pad-canvas"></canvas>
+<div class="pad-toolbar" id="pad-toolbar">
+  <button type="button" class="pen-dot selected" data-color="#1f242c" data-size="2.4" style="background:#1f242c;" title="검정펜"></button>
+  <button type="button" class="pen-dot" data-color="#2c4c7c" data-size="2.4" style="background:#2c4c7c;" title="파랑펜"></button>
+  <button type="button" class="pen-dot" data-color="#c92a2a" data-size="2.4" style="background:#c92a2a;" title="빨강펜"></button>
+  <button type="button" class="pen-dot" data-color="rgba(255, 212, 59, 0.45)" data-size="14" style="background:#ffd43b;" title="형광펜"></button>
+  <button type="button" class="pad-btn" id="pad-eraser-btn">지우개</button>
+  <button type="button" class="pad-btn" id="pad-undo-btn">되돌리기</button>
+  <button type="button" class="pad-btn" id="pad-clear-btn">모두 지우기</button>
+  <button type="button" class="pad-btn active" id="pad-done-btn">완료</button>
+</div>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <h3>풀이 기록을 초기화할까요?</h3>
+    <p>선택한 답안과 소거선 표시가 초기화됩니다. (★ 북마크와 1분 체크 기록은 유지됩니다.)</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="modal-cancel-btn">취소</button>
+      <button type="button" class="btn-primary" id="modal-confirm-btn">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="unit-meta" type="application/json">
+{
+  "id": "patho_u05",
+  "order": 5,
+  "subject": "병태생리학",
+  "title": "백혈구·림프절 · 적혈구·출혈질환",
+  "subtitle": "범문 9판 13~14장 · 기출 25문항 (수정사항 1건 반영)",
+  "storagePrefix": "patho_u05_v1"
+}
+</script>
+
+<script id="unit-questions" type="application/json">
+[
+  {
+    "id": "u05_q01",
+    "chapter": "13장 백혈구·림프절",
+    "exam": "15년 1차 모의",
+    "number": 2,
+    "topic": "만성 골수성 백혈병(CML)",
+    "corrected": false,
+    "question": "50대에서 60대가 많이 발병하고 말초과립구가 증가되어 있어 필라델피아 염색체가 발견되고 비정상적인 타이로신 키나아제가 활성화되어 있는 질병은?",
+    "choices": [
+      "만성 골수성 백혈병",
+      "급성 골수성 백혈병",
+      "급성 림프구성 백혈병",
+      "급성 단핵구성 백혈병",
+      "만성 림프구성 백혈병"
+    ],
+    "answer": 1,
+    "trigger": "==필라델피아 염색체 t(9;22)== + ==비정상 타이로신 키나아제(BCR-ABL)== + ==말초과립구 증가== → **만성 골수성 백혈병(CML)**",
+    "explanation": "==만성 골수성 백혈병(CML)==은 9번과 22번 염색체 간 상호전위인 ==필라델피아 염색체 t(9;22)==로 인해 ==BCR-ABL 융합유전자==가 형성되고, 지속적인 ==타이로신 키나아제(tyrosine kinase)== 활성으로 말초혈액에 과립구 계열이 현저히 증가하는 골수증식성 질환입니다.\n• 치료 표적제: ==Imatinib==(BCR-ABL 티로신키나아제 억제제).",
+    "conceptTitle": "백혈병 4대 유형 1초 비교 (키워드84 · 기출)",
+    "conceptTable": {
+      "headers": [
+        "유형",
+        "호발 연령",
+        "정답 직결 키워드"
+      ],
+      "rows": [
+        [
+          "CML (만성 골수성)",
+          "성인 (50~60대)",
+          "==필라델피아 염색체 t(9;22)==, ==BCR-ABL 티로신키나제==, 성숙·전단계 과립구↑"
+        ],
+        [
+          "AML (급성 골수성)",
+          "성인 (60세↑ 최대)",
+          "==골수모세포 ≥20%==, ==Auer rod·MPO(+)==, 범혈구감소증"
+        ],
+        [
+          "ALL (급성 림프구성)",
+          "==소아 (2~4세 80%)== ",
+          "미성숙 B/T 림프모구 ≥20%, ==CNS 침윤·종괴효과==, 급격 진행"
+        ],
+        [
+          "CLL (만성 림프구성)",
+          "노인 (서구 최다)",
+          "성숙 B세포 축적, ==Smudge cell==, 무증상·매우 서서히 진행"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u05_q02",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "14년 모의",
+    "number": 11,
+    "topic": "철결핍성 빈혈 적혈구 형태",
+    "corrected": false,
+    "question": "철결핍성 빈혈에 동반되는 적혈구의 특징을 가장 잘 설명한 것은?",
+    "choices": [
+      "저색소성, 소적혈구",
+      "정상색소성, 거대적혈구",
+      "정상색소성, 가시적혈구",
+      "타원형, 낫적혈구",
+      "정상색소성, 정상적혈구"
+    ],
+    "answer": 1,
+    "trigger": "==철결핍성 빈혈== → 헤모글로빈 합성 부족 → **저색소성, 소적혈구 (microcytic, hypochromic)**",
+    "explanation": "==철결핍성 빈혈==은 철분 부족으로 헤모글로빈(Hb) 합성이 저하되어 적혈구가 작고 창백해지는 ==저색소성, 소적혈구(hypochromic, microcytic)== 빈혈입니다.\n• ② **정상색소성, 거대적혈구**: ==비타민 B₁₂·엽산 결핍==(거대적아구성 빈혈).\n• ⑤ **정상색소성, 정상적혈구**: ==재생불량성 빈혈, 용혈성 빈혈, 만성콩팥병(EPO↓) 빈혈==.",
+    "conceptTitle": "적혈구 형태별 빈혈 3대 분류 (기출 요약)",
+    "conceptTable": {
+      "headers": [
+        "형태 분류",
+        "대표 빈혈",
+        "핵심 기전"
+      ],
+      "rows": [
+        [
+          "저색소성 · 소적혈구",
+          "==철결핍성 빈혈==, 지중해빈혈",
+          "헤모글로빈(Hb) 합성 장애"
+        ],
+        [
+          "정상색소성 · 대적혈구",
+          "==악성빈혈(Vit B₁₂↓)==, ==엽산 결핍==",
+          "적혈구 내 ==DNA 합성 억제== (성숙 장애)"
+        ],
+        [
+          "정상색소성 · 정상적혈구",
+          "==재생불량성==, ==용혈성==, ==만성콩팥병(EPO↓)==",
+          "골수 생성 저하 또는 적혈구 파괴 증가"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u05_q03",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "15년 모의",
+    "number": 18,
+    "topic": "악성빈혈·내인성 인자 자가항체",
+    "corrected": false,
+    "question": "흡수불량에 의한 거대세포성 빈혈로 대부분 자가면역성 위염의 합병증으로 나타나는 악성빈혈 환자가 가지고 있는 자가항체는?",
+    "choices": [
+      "위산 자가항체",
+      "내인성 인자 자가항체",
+      "주세포 자가항체",
+      "H. pylori 자가항체",
+      "가스트린 자가항체"
+    ],
+    "answer": 2,
+    "trigger": "==자가면역성 위염 + 거대세포성 빈혈(악성빈혈)== → **내인성 인자(IF) 자가항체** (& 위 벽세포 자가항체)",
+    "explanation": "==악성빈혈(pernicious anemia)==은 자가면역성 위축성 위염의 합병증으로, 위 ==벽세포(parietal cell)== 또는 벽세포가 분비하는 ==내인성 인자(intrinsic factor, IF)에 대한 자가항체==가 생성되어 회장(ileum)에서 ==비타민 B₁₂ 흡수 장애==가 발생합니다.",
+    "conceptTitle": "악성빈혈 발병 연쇄 암기 (국시 초빈출)",
+    "conceptBullets": [
+      "**연쇄 기전**: 자가면역성 위염 → ==위 벽세포== 파괴 / ==내인성 인자(IF) 자가항체== → ==Vit B₁₂ 흡수 장애== → DNA 합성 억제 → ==거대적아구성 빈혈(악성빈혈)==.",
+      "**신경증상 감별**: 엽산 결핍과 달리 Vit B₁₂ 결핍은 ==감각이상·손발마비·걸음장애== 등 신경증상 동반!"
+    ]
+  },
+  {
+    "id": "u05_q04",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "15년 모의",
+    "number": 3,
+    "topic": "악성빈혈·위 벽세포",
+    "corrected": false,
+    "question": "자가면역 위축 위염 악성 빈혈 환자에 있어서 세포 독성을 가질 수 있는 항체가 존재할 가능성이 가장 높은 타겟 세포는?",
+    "choices": [
+      "위의 벽세포",
+      "간세포",
+      "식도세포",
+      "위의 주세포",
+      "소장세포"
+    ],
+    "answer": 1,
+    "trigger": "==자가면역 위축 위염 + 악성빈혈 항체 타겟 세포== → **위의 벽세포(parietal cell)**",
+    "explanation": "자가면역성 위축성 위염은 위의 체부·기저부에 국한된 만성 염증으로, 비타민 B₁₂ 흡수에 필수적인 ==내인성 인자(IF)==를 생성하는 ==위의 벽세포(parietal cell)==를 공격하는 자가항체(및 CD4⁺ T세포)에 의해 발생합니다.\n• ④ **주세포(chief cell)**는 펩시노겐을 분비하는 세포로, 악성빈혈의 표적이 아닙니다.",
+    "conceptTitle": "위 점막 세포별 분비물질 1초 확인",
+    "conceptBullets": [
+      "**벽세포 (Parietal cell)**: ==위산(HCl) + 내인성 인자(IF)== 분비 → 자가면역위염·악성빈혈 표적!",
+      "**주세포 (Chief cell)**: 펩시노겐(Pepsinogen) 분비 / **G세포**: 가스트린(Gastrin) 분비."
+    ]
+  },
+  {
+    "id": "u05_q05",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "15년 모의",
+    "number": 4,
+    "topic": "악성빈혈·비타민 B12",
+    "corrected": false,
+    "question": "거대세포성 빈혈인 악성빈혈을 야기하는 흡수장애는?",
+    "choices": [
+      "vit C",
+      "vit D",
+      "vit A",
+      "vit K",
+      "vit B12"
+    ],
+    "answer": 5,
+    "trigger": "==거대세포성 빈혈 + 악성빈혈== → **비타민 B₁₂ (cyanocobalamin) 흡수장애**",
+    "explanation": "==악성빈혈==은 내인성 인자(IF) 결핍으로 인한 ==비타민 B₁₂(cyanocobalamin) 흡수장애==로 적혈구 DNA 합성이 억제되어 발생하는 거대적아구성(거대세포성) 빈혈입니다.",
+    "conceptTitle": "거대적아구성 빈혈 2대 원인 비교",
+    "conceptBullets": [
+      "**비타민 B₁₂ 결핍(악성빈혈)**: 위절제·자가면역위염(IF 부족) → ==신경증상(손발마비·감각이상) 동반==.",
+      "**엽산(Folate) 결핍**: 알코올중독·영양부족·임신 → 혈액소견은 동일하나 ==신경증상 없음==."
+    ]
+  },
+  {
+    "id": "u05_q06",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "15년 2차 모의",
+    "number": 3,
+    "topic": "혈우병 B·비타민 K",
+    "corrected": false,
+    "question": "응고인자 IX 결핍인 성-연관 유전 출혈질환인 혈우병 B는 다음 어느 비타민의 양에 가장 의존적인가?",
+    "choices": [
+      "비타민 A",
+      "비타민 C",
+      "비타민 D",
+      "비타민 E",
+      "비타민 K"
+    ],
+    "answer": 5,
+    "trigger": "==응고인자 IX (II, VII, IX, X)== + ==혈우병 B== → **비타민 K** 의존성 응고인자",
+    "explanation": "==비타민 K==는 간에서 ==혈액응고인자 II, VII, IX, X==의 γ-카르복실화(활성화)에 필수적인 지용성 비타민입니다. 혈우병 B에서 결핍되는 ==응고인자 IX==는 비타민 K 의존성 응고인자입니다.\n• **혈우병 A**: 응고인자 **VIII** 결핍 / **혈우병 B**: 응고인자 **IX** 결핍(둘 다 X-연관 열성 유전, aPTT 연장).",
+    "conceptTitle": "비타민 K 의존성 응고인자 & 혈우병 비교 (기출)",
+    "conceptBullets": [
+      "**비타민 K 의존성 응고인자**: ==II, VII, IX, X== (암기: 1972 → 10, 9, 7, 2) + 단백질 C, S.",
+      "**혈우병 A vs B**: A = ==Factor VIII== 결핍(80%) / B = ==Factor IX== 결핍(크리스마스병), 모두 ==X-연관 열성==."
+    ]
+  },
+  {
+    "id": "u05_q07",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "15년 2차 모의",
+    "number": 17,
+    "topic": "약물유발 자가면역 용혈빈혈(FcR)",
+    "corrected": true,
+    "question": "페니실린, 키니딘, 알파메틸도파 등의 약물은 자가면역 용혈성 빈혈(Autoimmune Hemolytic Anemia)을 일으킨다. 그 기전과 가장 연관이 깊은 단백질은?",
+    "choices": [
+      "C3b",
+      "FcR",
+      "G6PD",
+      "Cold hemolysin",
+      "CD55"
+    ],
+    "answer": 2,
+    "trigger": "==페니실린·키니딘·알파메틸도파== + ==자가면역 용혈성 빈혈(AIHA)== → **FcR** (★수정사항 정정!)",
+    "explanation": "※ **[공식 수정사항 반영 — 26.08.02 / 26.10.12]** 기존 기출 PDF 정답 `③ G6PD`에서 ==② FcR==로 정정되었습니다.\n• ==페니실린, 키니딘, 알파메틸도파==는 적혈구 막에 결합하여 항체(IgG) 생성을 유도하고, 지라 등의 대식세포에 있는 ==Fc 수용체(FcR)==를 매개로 옵소닌화·탐식이 일어나 ==자가면역 용혈성 빈혈==을 유발합니다.\n• ③ **G6PD** 결핍은 항말라리아제(프리마퀸)·설폰아마이드 등 산화성 약물에 의한 비면역성 용혈빈혈 / ⑤ **CD55** 결핍은 발작성 야간 혈색소뇨증(PNH).",
+    "conceptTitle": "약물·효소·막단백 관련 용혈성 빈혈 3종 비교",
+    "conceptTable": {
+      "headers": [
+        "단백질·인자",
+        "관련 질환·기전"
+      ],
+      "rows": [
+        [
+          "FcR (IgG 매개)",
+          "==페니실린·키니딘·알파메틸도파== → 적혈구 결합 항체 → ==FcR 매개 자가면역 용혈성 빈혈=="
+        ],
+        [
+          "G6PD 결핍",
+          "NADPH 생성 저하 → 산화 스트레스(프리마퀸·설폰아마이드 등) 시 용혈"
+        ],
+        [
+          "CD55 / CD59 결핍",
+          "==발작성 야간 혈색소뇨증(PNH)== — 보체 제어단백 결핍으로 혈관내 용혈"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u05_q08",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "66회",
+    "number": 9,
+    "topic": "철결핍성 빈혈 주요원인",
+    "corrected": false,
+    "question": "다음 중 철결핍성빈혈의 주요원인으로 옳은 것은?",
+    "choices": [
+      "엽산부족",
+      "비타민 B12 부족",
+      "만성출혈성위염",
+      "HbS 부족",
+      "인산염 탈탄산수소효소 결핍"
+    ],
+    "answer": 3,
+    "trigger": "==철결핍성 빈혈 주요원인== → ==만성 실혈== → **만성출혈성위염**(위장관 출혈·월경과다)",
+    "explanation": "성인에서 ==철결핍성 빈혈==의 가장 흔한 원인은 ==만성 위장관 출혈==(만성출혈성위염, 소화성궤양, 대장암 등)과 여성의 ==월경과다==입니다.\n• ①② 엽산·Vit B₁₂ 부족 → ==거대적아구성 빈혈== / ④ HbS 생성(증가) → ==낫적혈구 빈혈== / ⑤ G6PD 결핍 → ==용혈성 빈혈==.",
+    "conceptTitle": "철결핍성 빈혈 3대 원인 & 특이 증상 (기출 해설)",
+    "conceptBullets": [
+      "**원인**: 1) ==만성 실혈==(위장관 출혈·월경과다), 2) 요구량 증가(임산부·성장기 소아), 3) 섭취·흡수 장애.",
+      "**특이 증상**: ==스푼형 손톱(koilonychia)==, ==이식증(pica: 흙·전분·얼음 섭취)==, 점막 창백, 저색소·소적혈구."
+    ]
+  },
+  {
+    "id": "u05_q09",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "67회",
+    "number": 2,
+    "topic": "악성빈혈 자가항체 표적",
+    "corrected": false,
+    "question": "자가면역질환인 악성빈혈에서 자가항체의 표적은?",
+    "choices": [
+      "위산",
+      "벽세포",
+      "비타민 B12",
+      "헤모글로빈",
+      "철 분자"
+    ],
+    "answer": 2,
+    "trigger": "==자가면역질환 악성빈혈 자가항체 표적== → **위 벽세포(parietal cell)**",
+    "explanation": "==악성빈혈==에서는 자가면역 항체가 내인성 인자(IF)를 분비하는 ==위 벽세포(parietal cell)==를 파괴(또는 IF에 직접 결합)하여 비타민 B₁₂가 회장에서 흡수되지 못하게 만듭니다.\n• 15년 모의·67회·68회·76회까지 무려 4회 이상 반복 출제된 최다 빈출 주제입니다.",
+    "conceptTitle": "악성빈혈(Vit B12 결핍) 핵심 체크",
+    "conceptBullets": [
+      "**표적**: ==위 벽세포== & ==내인성 인자(IF)== → Vit B₁₂ 흡수 부위(==회장 말단==) 흡수 불가.",
+      "**결과**: 엽산 대사 이상 → ==DNA 합성 장애== → 거대적아구성 빈혈 + 신경증상."
+    ]
+  },
+  {
+    "id": "u05_q10",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "67회",
+    "number": 6,
+    "topic": "파종혈관내응고(DIC)",
+    "corrected": false,
+    "question": "미세혈관 섬유소 혈전 침착으로 발생하여 광범위 허혈성 변화로 혈소판·혈액응고인자 감소, 출혈 경향 증가를 일으키는 주로 외상·패혈증의 2차성 합병증으로 발생하는 질환은?",
+    "choices": [
+      "혈우병",
+      "용혈요독증후군",
+      "파종혈관내응고",
+      "혈소판감소자색반",
+      "글란츠만 혈소판 기능 저하증"
+    ],
+    "answer": 3,
+    "trigger": "==미세혈관 섬유소 혈전 + 응고인자·혈소판 소모 → 출혈== + ==외상·패혈증·산과합병증== → **파종혈관내응고(DIC)**",
+    "explanation": "==파종혈관내응고(DIC)==는 패혈증, 중증 외상, 산과 합병증, 악성종양 등에 의해 전신 응고기전이 과도하게 활성화되어 미세혈관에 수많은 ==섬유소 혈전==이 형성되고, 이로 인해 ==응고인자와 혈소판이 모두 소모(소모성 응고병증)==되어 역설적으로 ==광범위한 출혈==이 일어나는 질환입니다.\n• ② **용혈요독증후군(HUS)**: 소아 장출혈성 대장균(EHEC) 감염 후 신장 미세혈관 손상 + 용혈성 빈혈 + 급성 신부전.",
+    "conceptTitle": "출혈질환 5종 1초 비교 (기출 해설)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "핵심 기전·키워드"
+      ],
+      "rows": [
+        [
+          "파종혈관내응고 (DIC)",
+          "외상·패혈증·산과합병증 → ==미세혈관 혈전 + 응고인자·혈소판 소모 → 출혈=="
+        ],
+        [
+          "혈우병 A / B",
+          "X-연관 유전, 응고인자 ==VIII(A) / IX(B)== 결핍 → 관절·연조직 출혈, aPTT 연장"
+        ],
+        [
+          "면역저혈소판자색반 (ITP)",
+          "혈소판·거대핵세포 항원에 대한 ==자가항체== → 혈소판 감소"
+        ],
+        [
+          "용혈요독증후군 (HUS)",
+          "소아 ==대장균(EHEC)== 장염 후 신장 내피 손상 → 용혈빈혈·혈소판감소·신부전"
+        ],
+        [
+          "글란츠만 혈소판기능저하증",
+          "==GpIIb-IIIa 결핍== → 혈소판 ==응집== 장애"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u05_q11",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "67회",
+    "number": 7,
+    "topic": "일차 지혈·혈소판 마개",
+    "corrected": false,
+    "question": "혈관손상 시 혈관벽에서 마개를 형성하여 출혈을 최소화하며, 혈관수축 물질을 유리하여 혈관 손상 부위를 막는 데 중요한 것은?",
+    "choices": [
+      "혈소판",
+      "림프구",
+      "대식세포",
+      "적혈구",
+      "자연살해세포"
+    ],
+    "answer": 1,
+    "trigger": "==혈관벽 마개(일차 지혈) 형성== + ==혈관수축 물질 유리== → **혈소판**",
+    "explanation": "혈관벽이 손상되어 내피밑층(콜라겐)이 노출되면 ==혈소판==이 vWF–GpIb/IX 결합을 통해 부착(adhesion)한 뒤 활성화되어 ADP, 세로토닌(혈관수축 물질), TXA₂ 등을 분비하고, GpIIb/IIIa–피브리노겐 결합으로 ==혈소판 응집(aggregation) 및 혈소판 마개==를 형성해 출혈을 막습니다.",
+    "conceptTitle": "혈소판 일차 지혈 3단계 & 관련 유전질환",
+    "conceptBullets": [
+      "**1. 부착(Adhesion)**: 내피밑 콜라겐 – ==vWF== – 혈소판 ==GpIb== (결핍 시: ==폰빌레브란트병== / ==베르나르-술리에 증후군==).",
+      "**2. 활성화·분비**: ==ADP, 세로토닌(혈관수축), TXA₂== 유리.",
+      "**3. 응집(Aggregation)**: ==GpIIb/IIIa== – 피브리노겐 결합 (결핍 시: ==글란츠만 혈소판기능저하증==)."
+    ]
+  },
+  {
+    "id": "u05_q12",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "68회",
+    "number": 8,
+    "topic": "비타민 B12 결핍 빈혈",
+    "corrected": false,
+    "question": "위장 벽세포 파괴, 위점막 위축, 위 절제술에 의해 내인성인자 결핍으로 유발되는 비정상적인 적혈구가 생성되는 빈혈은?",
+    "choices": [
+      "지중해성 빈혈",
+      "철결핍성 빈혈",
+      "낫적혈구 빈혈",
+      "재생불량성 빈혈",
+      "비타민 B12 결핍 빈혈"
+    ],
+    "answer": 5,
+    "trigger": "==위 벽세포 파괴·위점막 위축·위 절제술== + ==내인성인자(IF) 결핍== → **비타민 B₁₂ 결핍 빈혈(악성빈혈)**",
+    "explanation": "위장 벽세포 파괴, 위점막 위축(자가면역 위염), 또는 위 절제술로 인해 ==내인성 인자(IF)가 결핍==되면 회장에서 비타민 B₁₂ 흡수가 차단되어 ==비타민 B₁₂ 결핍 빈혈(악성빈혈, 거대적아구성 빈혈)==이 발생합니다.",
+    "conceptTitle": "위 절제술 후 발생 가능한 2가지 빈혈 구분",
+    "conceptBullets": [
+      "**내인성 인자(IF) 결핍** → ==비타민 B₁₂ 결핍(거대적아구성) 빈혈== (경구 흡수 불가 → ==근육주사== 치료, 76회 6번!).",
+      "**위산 감소 + 출혈** → 철 흡수 저하로 인한 철결핍성 빈혈 동반 가능."
+    ]
+  },
+  {
+    "id": "u05_q13",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "69회",
+    "number": 7,
+    "topic": "재생불량성 빈혈",
+    "corrected": false,
+    "question": "다능성 골수기능이상으로 골수세포 부전에 야기, 골수세포 감소와 범혈구감소증을 특징으로 하는 것은?",
+    "choices": [
+      "낫적혈구 빈혈증",
+      "철결핍성 빈혈",
+      "지중해성 빈혈",
+      "재생불량성 빈혈",
+      "만성질환빈혈"
+    ],
+    "answer": 4,
+    "trigger": "==다능성 골수기능이상·골수세포 감소== + ==범혈구감소증== → **재생불량성 빈혈**",
+    "explanation": "==재생불량성 빈혈(aplastic anemia)==은 방사선, 화학물질(벤젠), 약물(항암제·클로람페니콜), 바이러스, 자가면역 등에 의해 ==다능성 조혈줄기세포(골수)가 억제·손상==되어 골수세포 감소(저세포성 골수)와 함께 적혈구·백혈구·혈소판이 모두 감소하는 ==범혈구감소증(pancytopenia)==이 나타나는 질환입니다.",
+    "conceptTitle": "범혈구감소증 감별 2종 (키워드84 핵심!)",
+    "conceptBullets": [
+      "**재생불량성 빈혈**: 골수가 텅 빔(==저세포성·지방 대체==) + 범혈구감소증 (69회·74회).",
+      "**급성 골수성 백혈병(AML)**: 골수에 ==미성숙 골수모세포(≥20%) 과다 축적== + 정상 조혈 억제로 범혈구감소증 (77회)."
+    ]
+  },
+  {
+    "id": "u05_q14",
+    "chapter": "13장 백혈구·림프절",
+    "exam": "69회",
+    "number": 8,
+    "topic": "만성 골수성 백혈병(CML)",
+    "corrected": false,
+    "question": "50~60대에 발생빈도가 높고 말초과립구가 현저히 증가되며 필라델피아 염색체가 관찰되는 질환은?",
+    "choices": [
+      "만성 골수성 백혈병",
+      "만성 림프구성 백혈병",
+      "급성 골수성 백혈병",
+      "급성 단핵구성 백혈병",
+      "급성 림프모세포성 백혈병"
+    ],
+    "answer": 1,
+    "trigger": "==말초과립구 현저히 증가== + ==필라델피아 염색체== → **만성 골수성 백혈병(CML)**",
+    "explanation": "==필라델피아 염색체 t(9;22)(q34;q11)==에 의한 ==BCR-ABL 융합유전자==와 말초 과립구 계열의 현저한 증가, 비장비대(간지라비대)가 특징인 질환은 ==만성 골수성 백혈병(CML)==입니다.\n• 15년 1차 모의·69회 8번·75회 6번까지 3회 반복 출제되었습니다.",
+    "conceptTitle": "CML 핵심 키워드 3종 세트",
+    "conceptBullets": [
+      "**유전자**: ==필라델피아 염색체 t(9;22)== → ==BCR-ABL 티로신키나제== 지속 활성화.",
+      "**임상**: 50~60대 성인, ==백혈구(과립구) 현저 증가==, 피로·체중감소, ==심한 지라비대(복부팽만)==."
+    ]
+  },
+  {
+    "id": "u05_q15",
+    "chapter": "13장 백혈구·림프절",
+    "exam": "72회",
+    "number": 3,
+    "topic": "버킷림프종·t(8;14) MYC",
+    "corrected": false,
+    "question": "버킷림프종의 발암 기전에서 t(8;14) 염색체 전위의 직접적인 결과는?",
+    "choices": [
+      "DNA 메틸화(methylation)의 변화",
+      "끝분절효소(telomerase)의 발현 증가",
+      "전암유전자(protooncogene)의 발현 증가",
+      "삼뉴클레오티드(trinucleotide)의 반복확장",
+      "종양억제유전자(tumor suppressor gene)의 불활성화"
+    ],
+    "answer": 3,
+    "trigger": "==버킷림프종 t(8;14)== → 8번 ==MYC 전암유전자==가 14번 IgH 촉진자 옆으로 전위 → **전암유전자 발현 증가**",
+    "explanation": "==버킷림프종(Burkitt lymphoma)==은 EBV·HIV 감염과 연관된 성숙 B세포 림프종으로, 8번 염색체의 ==MYC 전암유전자(proto-oncogene)==가 14번 염색체의 면역글로불린 중쇄(IgH) 유전자 옆으로 전위되는 ==t(8;14)==에 의해 ==MYC 전암유전자 발현이 과도하게 증가==하여 발생합니다.",
+    "conceptTitle": "림프종·백혈병 대표 염색체 전위 3종 (키워드84)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "전위 / 유전자",
+        "핵심 기전"
+      ],
+      "rows": [
+        [
+          "버킷림프종",
+          "==t(8;14) · MYC==",
+          "==전암유전자(MYC) 발현 증가== (EBV·HIV 연관)"
+        ],
+        [
+          "소포림프종",
+          "==t(14;18) · BCL2==",
+          "==BCL2 과발현== → 세포자멸사(apoptosis) 억제"
+        ],
+        [
+          "만성골수성백혈병(CML)",
+          "==t(9;22) · BCR-ABL==",
+          "필라델피아 염색체 → ==티로신키나제 지속 활성=="
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u05_q16",
+    "chapter": "13장 백혈구·림프절",
+    "exam": "72회",
+    "number": 7,
+    "topic": "호지킨림프종·리드-슈테른베르그",
+    "corrected": false,
+    "question": "야간 발한과 경부 림프절 비대로 내원한 환자의 림프절 조직 검사에서 리드-슈테른베르그 세포(Reed-Sternberg cell)가 관찰되었다. 이 질환은?",
+    "choices": [
+      "소포림프종",
+      "버킷림프종",
+      "호지킨림프종",
+      "소림프구림프종",
+      "역형성큰세포림프종"
+    ],
+    "answer": 3,
+    "trigger": "==리드-슈테른베르그 세포(Reed-Sternberg cell)== + ==경부 림프절 비대·야간발한== → **호지킨림프종**",
+    "explanation": "==리드-슈테른베르그 세포(Reed-Sternberg cell)==는 거대한 핵인과 대칭적인 이중 핵(올빼미 눈 모양)을 가진 거대 종양세포로, ==호지킨림프종(Hodgkin lymphoma)==의 진단적 특징입니다.\n• 호지킨림프종은 주로 젊은 성인·청소년에서 단일 경부 림프절에서 시작해 ==인접 림프절로 순차적 전파==되며, B증상(발열·야간발한·체중감소)을 보입니다.",
+    "conceptTitle": "호지킨 vs 비호지킨 림프종 1초 비교 (키워드84)",
+    "conceptBullets": [
+      "**호지킨림프종**: ==Reed-Sternberg 세포(+)==, 단일 림프절 → 인접 림프절로 ==순차적 전파==, 림프절 외 침범 드묾.",
+      "**비호지킨림프종**: RS 세포(-), 여러 림프절 동시·비연속 침범, ==림프절 외 침범 흔함==(소포·미만성큰B세포·버킷 등)."
+    ]
+  },
+  {
+    "id": "u05_q17",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "73회",
+    "number": 5,
+    "topic": "글란츠만 혈소판기능저하증",
+    "corrected": false,
+    "question": "혈소판 응집에 관여하는 GpIIb-IIIa의 결핍으로 인해 출혈이 발생하는 유전질환은?",
+    "choices": [
+      "혈우병 A(hemophilia A)",
+      "폰빌레브란트병(von Willebrand disease)",
+      "그레이혈소판증후군(gray platelet syndrome)",
+      "베르나르-술리에증후군(Bernard-Soulier syndrome)",
+      "글란츠만혈소판기능저하증(Glanzmann thrombasthenia)"
+    ],
+    "answer": 5,
+    "trigger": "==혈소판 응집(aggregation) + GpIIb-IIIa 결핍== → **글란츠만 혈소판기능저하증**",
+    "explanation": "==글란츠만 혈소판기능저하증(Glanzmann thrombasthenia)==은 피브리노겐과 결합해 ==혈소판 응집==을 매개하는 수용체 ==GpIIb-IIIa 결핍==으로 발생하는 유전성 출혈질환입니다.\n• ④ **베르나르-술리에 증후군**: vWF 수용체 ==GpIb 결핍== → 혈소판 ==부착== 장애 + 거대혈소판.\n• ② **폰빌레브란트병**: ==vWF== 결핍 / ③ **그레이혈소판증후군**: 혈소판 ==알파(α) 과립== 결핍.",
+    "conceptTitle": "유전성 혈소판 기능장애 4종 암기 (기출 해설)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "결핍 인자",
+        "장애 단계"
+      ],
+      "rows": [
+        [
+          "글란츠만 혈소판기능저하증",
+          "==GpIIb-IIIa==",
+          "혈소판 ==응집(aggregation)== 장애"
+        ],
+        [
+          "베르나르-술리에 증후군",
+          "==GpIb==",
+          "혈소판 ==부착(adhesion)== 장애 (거대혈소판)"
+        ],
+        [
+          "폰빌레브란트병 (vWD)",
+          "==vWF==",
+          "혈소판 부착 장애 + Factor VIII 안정화 저하"
+        ],
+        [
+          "그레이혈소판증후군",
+          "혈소판 ==α-과립==",
+          "vWF·피브리노겐·PF4·PDGF 분비 결핍"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u05_q18",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "73회",
+    "number": 6,
+    "topic": "만성콩팥병 빈혈·EPO 감소",
+    "corrected": false,
+    "question": "만성콩팥병을 앓고 있는 49세 남자가 쉽게 피로감을 느끼고 안색이 창백하여 혈액 검사를 받았는데 적혈구용적률이 30%이었고 적혈구의 모양과 색은 정상이었다. 이 환자에서 빈혈이 발생한 원인은?",
+    "choices": [
+      "엽산 결핍",
+      "비타민 A 결핍",
+      "헤모글로빈 S 합성 증가",
+      "거대적혈구모세포 생성 과다",
+      "에리트로포이에틴 생성 감소"
+    ],
+    "answer": 5,
+    "trigger": "==만성콩팥병== + ==정상색소·정상적혈구 빈혈== → **에리트로포이에틴(EPO) 생성 감소**",
+    "explanation": "적혈구 생성을 촉진하는 호르몬인 ==에리트로포이에틴(EPO)==은 주로 ==콩팥(신장)==에서 분비됩니다. 따라서 ==만성콩팥병==으로 신장 실질이 손상되면 ==EPO 생성이 감소==하여 적혈구 모양과 색은 정상이면서 수만 줄어드는 ==정상색소성·정상적혈구 빈혈==이 발생합니다.\n• ①④ 엽산 결핍·거대적혈구모세포 → 크기가 큰 거대적혈구 / ③ HbS → 낫모양 적혈구.",
+    "conceptTitle": "콩팥과 빈혈(EPO) 핵심 연결",
+    "conceptBullets": [
+      "**생리**: 혈액 저산소 상태 → 콩팥에서 ==에리트로포이에틴(EPO)== 분비 → 골수 적혈구 생성 촉진 (76회 5번!).",
+      "**병리**: ==만성콩팥병(신부전)== → EPO 분비↓ → 정상색소·정상적혈구 빈혈 (치료: ==적혈구형성자극제 ESA== 투여)."
+    ]
+  },
+  {
+    "id": "u05_q19",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "73회",
+    "number": 7,
+    "topic": "파종혈관내응고(DIC)",
+    "corrected": false,
+    "question": "산과 합병증(obstetric complication), 심한 외상(trauma)과 연관성이 높으며 과도한 응고 활성화로 인하여 미세혈관 혈전과 출혈이 일어나는 것은?",
+    "choices": [
+      "폰빌레브란트병(von Willebrand disease)",
+      "델타저장조병(delta storage pool disease)",
+      "파종혈관내응고(disseminated intravascular coagulation)",
+      "면역저혈소판자색반(immune thrombocytopenic purpura)",
+      "헤파린유발저혈소판증(heparin-induced thrombocytopenia)"
+    ],
+    "answer": 3,
+    "trigger": "==산과 합병증·심한 외상== + ==과도한 응고 활성화 → 미세혈관 혈전 + 출혈== → **파종혈관내응고(DIC)**",
+    "explanation": "==파종혈관내응고(DIC)==는 ==산과 합병증(태반조기박리·양수색전증 등), 심한 외상, 패혈증, 암== 등으로 조직인자가 혈류로 다량 유입되어 전신 응고가 과활성화되면서 미세혈관 혈전과 응고인자·혈소판 고갈에 의한 출혈이 동시에 나타나는 질환입니다.\n• ② **델타저장조병**: 혈소판 ==δ(치밀) 과립== 결핍(ADP·Ca²⁺·세로토닌 분비 장애).\n• ⑤ **헤파린유발저혈소판증(HIT)**: 헤파린–PF4 복합체에 대한 자가항체로 혈소판 감소 및 혈전 유발.",
+    "conceptTitle": "DIC 4대 유발 원인 암기",
+    "conceptBullets": [
+      "**4대 원인**: 1) ==산과 합병증==(가장 흔함), 2) ==패혈증(감염)==, 3) ==심한 외상·화상==, 4) ==악성종양(급성전골수구백혈병 등)==."
+    ]
+  },
+  {
+    "id": "u05_q20",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "74회",
+    "number": 6,
+    "topic": "재생불량빈혈",
+    "corrected": false,
+    "question": "화학물질 또는 물리적 요인에 의해 골수 기능이 억제되어 범혈구감소증이 나타나는 것은?",
+    "choices": [
+      "낫적혈구병",
+      "지중해빈혈",
+      "철결핍빈혈",
+      "면역용혈빈혈",
+      "재생불량빈혈"
+    ],
+    "answer": 5,
+    "trigger": "==화학물질·물리적 요인(방사선) → 골수 기능 억제== + ==범혈구감소증== → **재생불량빈혈**",
+    "explanation": "==재생불량빈혈(aplastic anemia)==은 독소(벤젠)·약물·방사선 등 화학적·물리적 요인이나 바이러스·유전적 결함으로 ==골수 조혈기능이 억제(세포수 감소, hypocellularity)==되어 적혈구·백혈구·혈소판이 모두 감소하는 ==범혈구감소증==이 발생하는 질환입니다.",
+    "conceptTitle": "재생불량빈혈 주요 유발 인자 (범문 9판)",
+    "conceptBullets": [
+      "**후천성**: ==방사선==, ==벤젠 등 화학독소==, 항암제·클로람페니콜·NSAIDs, 바이러스(간염 등), 특발성(자가면역).",
+      "**선천성**: ==판코니 빈혈(Fanconi anemia)== — DNA 수선 결함."
+    ]
+  },
+  {
+    "id": "u05_q21",
+    "chapter": "13장 백혈구·림프절",
+    "exam": "75회",
+    "number": 6,
+    "topic": "만성골수성백혈병(CML)",
+    "corrected": false,
+    "question": "골수에서 현저한 호중구성 백혈구의 증가를 나타내며, BCR-ABL 티로신키나제 활성의 증가가 특징인 질환은?",
+    "choices": [
+      "급성골수성백혈병(AML)",
+      "만성골수성백혈병(CML)",
+      "만성림프구백혈병(CLL)",
+      "급성림프모구백혈병(ALL)",
+      "골수형성이상증후군(MDS)"
+    ],
+    "answer": 2,
+    "trigger": "==현저한 호중구성 백혈구(과립구) 증가== + ==BCR-ABL 티로신키나제 활성 증가== → **만성골수성백혈병(CML)**",
+    "explanation": "==만성골수성백혈병(CML)==은 t(9;22) 필라델피아 염색체에 의해 ==BCR-ABL 티로신키나제==가 지속적으로 활성화되어 골수와 혈액에서 ==호중구 계열(과립구) 백혈구가 현저히 증가==하는 질환입니다.",
+    "conceptTitle": "CML 핵심 진단 지표",
+    "conceptBullets": [
+      "**유전학적 지표**: ==t(9;22) 필라델피아 염색체== → ==BCR-ABL 융합유전자==.",
+      "**혈액학적 특징**: 백혈구(호중구·호염구) 현저 증가(종종 >100,000/μL), 만성기 모세포 <10%."
+    ]
+  },
+  {
+    "id": "u05_q22",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "76회",
+    "number": 5,
+    "topic": "저산소·에리트로포이에틴(EPO)",
+    "corrected": false,
+    "question": "혈액의 저산소 상태에 반응하여 콩팥에서 분비되는 물질은?",
+    "choices": [
+      "코티솔(cortisol)",
+      "안지오텐신(angiotensin)",
+      "알도스테론(aldosterone)",
+      "에리트로포이에틴(erythropoietin)",
+      "안지오텐시노겐(angiotensinogen)"
+    ],
+    "answer": 4,
+    "trigger": "==혈액 저산소 상태== + ==콩팥에서 분비== → **에리트로포이에틴(EPO)**",
+    "explanation": "빈혈이나 저산소혈증으로 조직 산소분압이 낮아지면 ==콩팥(신장)==에서 ==에리트로포이에틴(erythropoietin, EPO)== 분비가 촉진되어 골수 내 적혈구 전구세포 증식 및 보상성 적혈구 생성(말초 그물적혈구증)을 유도합니다.\n• ① 코티솔·③ 알도스테론: 부신피질 / ⑤ 안지오텐시노겐: 간.",
+    "conceptTitle": "용혈빈혈 · 저산소 시 보상반응 3단계 (기출 해설)",
+    "conceptBullets": [
+      "**1단계**: 낮은 조직 산소분압 → 콩팥 ==EPO 생성 촉진==.",
+      "**2단계**: 골수 적혈구 전구세포 증식 → 말초혈액 ==그물적혈구(reticulocyte) 증가==.",
+      "**3단계**: 용혈 시 적혈구 파괴 산물 축적 → ==비포합 빌리루빈↑(황달)==, ==헤모시데린 침착(혈철소증)==."
+    ]
+  },
+  {
+    "id": "u05_q23",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "76회",
+    "number": 6,
+    "topic": "위전절제 후 악성빈혈 치료",
+    "corrected": false,
+    "question": "다음의 특징을 가진 빈혈 환자에 대한 적절한 치료법은?\n• 증상: 피로감, 감각이상, 손발마비, 전신쇠약, 창백\n• 과거병력: 위암으로 2년 전에 근치전체위절제(radical total gastrectomy) 시행\n• 혈액학적 검사: 비정상적으로 거대한 모양의 적혈구 관찰, 혈청 트랜스페린 농도 정상",
+    "choices": [
+      "아스코르브산 경구 투여",
+      "콜레칼시페롤 경구 투여",
+      "시아노코발라민 근육주사",
+      "적혈구형성자극제 피하주사",
+      "철수크로스(iron sucrose) 정맥주사"
+    ],
+    "answer": 3,
+    "trigger": "==전체위절제술(IF 결핍) + 거대 적혈구 + 감각이상·손발마비== → **시아노코발라민(Vit B₁₂) 근육주사**",
+    "explanation": "전체위절제술 후 위 벽세포 소실로 내인성 인자(IF)가 없어 ==비타민 B₁₂(시아노코발라민) 결핍성 거대적아구성 빈혈==이 발생한 사례입니다(트랜스페린 정상으로 철결핍 배제, ==감각이상·손발마비==로 엽산 결핍과 감별!).\n• 내인성 인자가 없어 경구 흡수가 불가능하므로 ==시아노코발라민 근육주사==(비경구 투여)가 정답입니다.",
+    "conceptTitle": "빈혈 치료제 매칭 1초 정리",
+    "conceptBullets": [
+      "**위전절제·악성빈혈 (Vit B₁₂↓)**: ==시아노코발라민 근육주사== (IF 없어 경구 흡수 X).",
+      "**만성콩팥병 빈혈 (EPO↓)**: ==적혈구형성자극제(ESA) 피하주사==.",
+      "**철결핍성 빈혈**: 경구 철분제 또는 ==철수크로스 정맥주사==."
+    ]
+  },
+  {
+    "id": "u05_q24",
+    "chapter": "14장 적혈구·출혈질환",
+    "exam": "77회",
+    "number": 6,
+    "topic": "낫적혈구빈혈(HbS)",
+    "corrected": false,
+    "question": "β-글로빈 유전자의 점돌연변이에 의해 헤모글로빈 S(HbS)가 만들어져 적혈구의 뒤틀림과 용혈이 유발되는 질환은?",
+    "choices": [
+      "악성빈혈",
+      "지중해빈혈",
+      "낫적혈구빈혈",
+      "면역용혈빈혈",
+      "골수무형성빈혈"
+    ],
+    "answer": 3,
+    "trigger": "==β-글로빈 점돌연변이(6번 글루탐산→발린) → HbS== + ==적혈구 뒤틀림·용혈== → **낫적혈구빈혈**",
+    "explanation": "==낫적혈구빈혈(sickle cell anemia)==은 β-글로빈 유전자의 6번 코돈 점돌연변이(글루탐산 → 발린 치환)로 비정상 헤모글로빈인 ==HbS==가 생성되어, 저산소 상태에서 중합체를 형성해 적혈구가 낫 모양으로 뒤틀리고 미세혈관 폐색과 ==용혈==을 일으키는 상염색체 열성 질환입니다.\n• ② **지중해빈혈**: α 또는 β-글로빈 사슬의 **합성량 감소**로 인한 빈혈.",
+    "conceptTitle": "낫적혈구빈혈 vs 지중해빈혈 비교 (키워드84)",
+    "conceptBullets": [
+      "**낫적혈구빈혈**: β-글로빈 ==질적 이상(점돌연변이, Glu→Val)== → ==HbS== → 낫모양 변형·혈관폐색·용혈.",
+      "**지중해빈혈**: α 또는 β-글로빈 ==양적 이상(합성 감소)== → 저색소·소적혈구 빈혈."
+    ]
+  },
+  {
+    "id": "u05_q25",
+    "chapter": "13장 백혈구·림프절",
+    "exam": "77회",
+    "number": 7,
+    "topic": "급성골수세포백혈병(AML)",
+    "corrected": false,
+    "question": "다음에서 설명하는 질환은?\n• 골수에서 골수계 모세포가 20% 이상 존재함\n• 빈혈, 혈소판감소증, 호중구감소증 등 범혈구감소증이 나타남\n• 나이가 많아질수록 발생률이 증가하여 60세 이후 최대치에 도달함",
+    "choices": [
+      "다발골수종",
+      "급성골수세포백혈병",
+      "만성골수세포백혈병",
+      "급성림프구백혈병",
+      "만성림프구백혈병"
+    ],
+    "answer": 2,
+    "trigger": "==골수계 모세포(myeloblast) ≥20%== + ==범혈구감소증 + 60세 이후 최대== → **급성골수세포백혈병(AML)**",
+    "explanation": "골수에 미성숙 ==골수계 모세포(myeloblast)가 20% 이상== 축적되어 정상 조혈이 억제됨으로써 ==범혈구감소증==(빈혈·혈소판감소·호중구감소)이 나타나고, 고령(60세 이후 최대)에 호발하는 질환은 ==급성골수세포백혈병(AML)==입니다.\n• 조직 특징: ==Auer rod(아우어 막대)== 및 ==MPO(+)==.\n• ④ **급성림프구백혈병(ALL)**은 주로 **소아**(2~4세)에 호발하며 림프모구(lymphoblast) ≥20%.",
+    "conceptTitle": "AML vs ALL vs 다발골수종 감별 (기출 해설)",
+    "conceptBullets": [
+      "**AML**: 성인·노인(60세↑ 최대), ==골수모세포 ≥20%==, ==Auer rod==, 범혈구감소증.",
+      "**ALL**: ==소아== 호발, 림프모구 ≥20%, CNS 증상·종괴효과.",
+      "**다발골수종**: 형질세포 종양, 단클론성 Ig, ==병적 골절·고칼슘혈증·콩팥독성·체액면역 상실==."
+    ]
+  }
+]
+</script>
+
+<script id="unit-unseen" type="application/json">
+[
+  {
+    "id": "u05_unseen_1",
+    "title": "다발골수종 4대 특징 (CRAB) (13장)",
+    "detail": "• 형질세포 종양으로 ==단클론성 Ig(M-단백) / Bence-Jones 단백== 분비.\n• ==병적 골절(골용해 병변), 고칼슘혈증, 콩팥독성(신부전), 정상 체액면역 상실(감염↑)==."
+  },
+  {
+    "id": "u05_unseen_2",
+    "title": "비호지킨 림프종 유전자 3종 & 골수증식질환 (13장)",
+    "detail": "• ==소포림프종==: ==BCL2== 과발현(t(14;18), 자멸사 억제) / ==미만성큰B세포림프종==(성인 최다): ==BCL6== 변이 / ==버킷림프종==: ==MYC== 전위(t(8;14)).\n• ==진성적혈구증가증(PV)==: ==JAK2== 변이, 적혈구·과립구·혈소판 모두 증가(범골수세포증가증)."
+  },
+  {
+    "id": "u05_unseen_3",
+    "title": "유전구형적혈구증 · G6PD 결핍 · PNH (14장)",
+    "detail": "• ==유전구형적혈구증==: 적혈구 막골격단백(==스펙트린·안키린==) 결함 → 구형적혈구·삼투압 취약성↑·지라비대.\n• ==G6PD 결핍==: NADPH 부족 → 산화 약물 노출 시 용혈(==하인츠소체·물린세포==).\n• ==발작성 야간 혈색소뇨증(PNH)==: 후천적 PIGA 변이 → 보체억제단백 ==CD55·CD59 결핍== → 혈관내 용혈."
+  }
+]
+</script>
+
+<script>
+(function() {
+  const meta = JSON.parse(document.getElementById('unit-meta').textContent);
+  const questions = JSON.parse(document.getElementById('unit-questions').textContent);
+  const unseenItems = JSON.parse(document.getElementById('unit-unseen').textContent);
+
+  document.getElementById('unit-kicker-text').textContent = `${meta.subject} · ${String(meta.order).padStart(2, '0')}단원`;
+  document.getElementById('unit-subtitle-badge').textContent = meta.subtitle;
+  document.getElementById('unit-title').textContent = meta.title;
+
+  const STORAGE_KEY = meta.storagePrefix;
+  let state = {
+    answers: {},
+    struck: {},
+    starred: {},
+    unseenDone: {},
+    filter: 'all',
+    chapter: 'all',
+    allExpOpen: false,
+    theme: 'light'
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('theme-toggle-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Inline highlighter: ==keyword== -> amber mark, **bold** -> accent bold
+  function formatRich(str) {
+    let s = escapeHtml(str);
+    s = s.replace(/==([^=]+)==/g, '<mark class="kw-mark">$1</mark>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="kw-bold">$1</strong>');
+    return s;
+  }
+
+  function renderChapters() {
+    const chapters = [];
+    questions.forEach(q => {
+      if (q.chapter && chapters.indexOf(q.chapter) === -1) chapters.push(q.chapter);
+    });
+    const bar = document.getElementById('chapter-bar');
+    if (chapters.length <= 1) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.innerHTML =
+      `<button type="button" class="ch-chip ${state.chapter === 'all' ? 'active' : ''}" data-chapter="all">전 소단원 (${questions.length})</button>` +
+      chapters.map(ch => {
+        const cnt = questions.filter(q => q.chapter === ch).length;
+        return `<button type="button" class="ch-chip ${state.chapter === ch ? 'active' : ''}" data-chapter="${escapeHtml(ch)}">${escapeHtml(ch)} (${cnt})</button>`;
+      }).join('');
+  }
+
+  function renderStats() {
+    const total = questions.length;
+    let solved = 0, correct = 0, wrong = 0, starred = 0;
+    questions.forEach(q => {
+      const a = state.answers[q.id];
+      if (a) {
+        solved++;
+        if (a === q.answer) correct++;
+        else wrong++;
+      }
+      if (state.starred[q.id]) starred++;
+    });
+    const acc = solved ? Math.round((correct / solved) * 100) : 0;
+    document.getElementById('progress-fill').style.width = (total ? (solved / total) * 100 : 0) + '%';
+    document.getElementById('stat-solved').textContent = solved + '/' + total;
+    document.getElementById('stat-acc').textContent = acc + '%';
+    document.getElementById('stat-wrong').textContent = String(wrong);
+    document.getElementById('stat-star').textContent = String(starred);
+
+    document.querySelectorAll('#filter-chips .chip').forEach(c => {
+      const f = c.getAttribute('data-filter');
+      c.classList.toggle('active', f === state.filter);
+      if (f === 'all') c.textContent = `전체 (${total})`;
+      if (f === 'unsolved') c.textContent = `미풀이 (${total - solved})`;
+      if (f === 'wrong') c.textContent = `오답 (${wrong})`;
+      if (f === 'starred') c.textContent = `★ 북마크 (${starred})`;
+    });
+  }
+
+  function buildConceptHtml(q) {
+    let html = '';
+    if (q.conceptTable && q.conceptTable.headers && q.conceptTable.rows) {
+      html += '<table class="mini-table"><thead><tr>';
+      q.conceptTable.headers.forEach(h => { html += `<th>${formatRich(h)}</th>`; });
+      html += '</tr></thead><tbody>';
+      q.conceptTable.rows.forEach(row => {
+        html += '<tr>';
+        row.forEach(cell => { html += `<td>${formatRich(cell)}</td>`; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (q.conceptBullets && q.conceptBullets.length) {
+      html += '<ul>';
+      q.conceptBullets.forEach(b => { html += `<li>${formatRich(b)}</li>`; });
+      html += '</ul>';
+    }
+    return html;
+  }
+
+  const circleNums = ['①', '②', '③', '④', '⑤'];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-list');
+    const filtered = questions.filter(q => {
+      if (state.chapter !== 'all' && q.chapter !== state.chapter) return false;
+      const a = state.answers[q.id];
+      if (state.filter === 'unsolved') return !a;
+      if (state.filter === 'wrong') return a && a !== q.answer;
+      if (state.filter === 'starred') return !!state.starred[q.id];
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = `<div class="empty-state">현재 조건에 해당하는 문제가 없습니다.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(q => {
+      const idx = questions.indexOf(q) + 1;
+      const userAns = state.answers[q.id];
+      const isSolved = !!userAns;
+      const isCorrect = isSolved && userAns === q.answer;
+      const cardClass = isSolved ? (isCorrect ? 'q-card state-ok' : 'q-card state-err') : 'q-card';
+      const struckMap = state.struck[q.id] || {};
+      const expOpen = isSolved || state.allExpOpen;
+
+      const choicesHtml = q.choices.map((ch, i) => {
+        const num = i + 1;
+        let cls = 'choice-btn';
+        if (struckMap[num]) cls += ' struck';
+        if (isSolved) {
+          if (num === q.answer) cls += ' correct';
+          else if (num === userAns && userAns !== q.answer) cls += ' wrong';
+        }
+        return `
+          <div class="choice-row">
+            <button type="button" class="${cls}" data-action="choose" data-qid="${q.id}" data-num="${num}">
+              <span class="choice-idx">${circleNums[i]}</span>
+              <span>${escapeHtml(ch)}</span>
+            </button>
+            <button type="button" class="strike-btn ${struckMap[num] ? 'active' : ''}" data-action="strike" data-qid="${q.id}" data-num="${num}" title="소거선">×</button>
+          </div>
+        `;
+      }).join('');
+
+      const caseHtml = q.caseData ? `
+        <div class="case-box">
+          <div class="case-label">공통 지문</div>
+          <div>${escapeHtml(q.caseData)}</div>
+        </div>
+      ` : '';
+
+      const triggerHtml = q.trigger ? `
+        <div class="trigger-bar">
+          <span class="trigger-label">⚡ 정답 직결</span>
+          <span>${formatRich(q.trigger)}</span>
+        </div>
+      ` : '';
+
+      const correctedBadge = q.corrected ? `<span class="q-corrected">수정사항 반영</span>` : '';
+      const correctionNote = q.correctionNote ? `<div class="correction-note">※ 수정사항 반영: ${escapeHtml(q.correctionNote)}</div>` : '';
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="q-num">Q${idx}</span>
+              <span class="q-exam">${escapeHtml(q.exam)} · ${q.number}번</span>
+              ${q.chapter ? `<span class="q-tag">${escapeHtml(q.chapter)}</span>` : ''}
+              <span class="q-tag">${escapeHtml(q.topic)}</span>
+              ${correctedBadge}
+            </div>
+            <button type="button" class="star-btn ${state.starred[q.id] ? 'starred' : ''}" data-action="star" data-qid="${q.id}" title="북마크">
+              ${state.starred[q.id] ? '★' : '☆'}
+            </button>
+          </div>
+          ${caseHtml}
+          <p class="q-stem">${escapeHtml(q.question)}</p>
+          <div class="choices">${choicesHtml}</div>
+          <div class="exp-wrap ${expOpen ? 'open' : ''}" id="exp-${q.id}">
+            ${triggerHtml}
+            <div class="exp-box">
+              <div class="exp-head">
+                <span class="ans-badge">정답 ${circleNums[q.answer - 1]} ${escapeHtml(q.choices[q.answer - 1])}</span>
+                ${isSolved ? `<span>${isCorrect ? '✅ 정답' : '❌ 오답'}</span>` : ''}
+              </div>
+              <p class="exp-body">${formatRich(q.explanation)}</p>
+              ${correctionNote}
+            </div>
+            ${q.conceptTitle ? `
+            <div class="concept-card">
+              <button type="button" class="concept-toggle" data-action="toggle-concept" data-qid="${q.id}">
+                <span>📌 이 문제 핵심 정리 — ${escapeHtml(q.conceptTitle)}</span>
+                <span class="concept-arrow">${isSolved ? '▲ 접기' : '▼ 펼치기'}</span>
+              </button>
+              <div class="concept-body ${isSolved ? 'open' : ''}" id="concept-${q.id}">
+                ${buildConceptHtml(q)}
+              </div>
+            </div>` : ''}
+          </div>
+          <div class="q-footer">
+            ${isSolved ? `<button type="button" class="mini-btn" data-action="reset-one" data-qid="${q.id}">이 문제 다시 풀기</button>` : `<button type="button" class="mini-btn" data-action="peek-exp" data-qid="${q.id}">해설 보기</button>`}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderUnseen() {
+    const wrap = document.getElementById('unseen-wrap');
+    if (!unseenItems || !unseenItems.length) {
+      wrap.style.display = 'none';
+      return;
+    }
+    const body = document.getElementById('unseen-body');
+    body.innerHTML = unseenItems.map(item => {
+      const done = !!state.unseenDone[item.id];
+      return `
+        <label class="check-item ${done ? 'done' : ''}">
+          <input type="checkbox" data-unseen-id="${item.id}" ${done ? 'checked' : ''} />
+          <div>
+            <strong>${formatRich(item.title)}</strong>
+            <div style="white-space:pre-line;margin-top:4px;color:var(--text-muted);">${formatRich(item.detail)}</div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('quiz-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const qid = btn.getAttribute('data-qid');
+
+    if (action === 'choose') {
+      state.answers[qid] = Number(btn.getAttribute('data-num'));
+      saveState(); renderStats(); renderQuiz();
+    } else if (action === 'strike') {
+      const num = Number(btn.getAttribute('data-num'));
+      if (!state.struck[qid]) state.struck[qid] = {};
+      state.struck[qid][num] = !state.struck[qid][num];
+      saveState(); renderQuiz();
+    } else if (action === 'star') {
+      state.starred[qid] = !state.starred[qid];
+      saveState(); renderStats(); renderQuiz();
+      showToast(state.starred[qid] ? '★ 북마크에 추가했습니다.' : '북마크를 해제했습니다.');
+    } else if (action === 'toggle-concept') {
+      const box = document.getElementById('concept-' + qid);
+      if (box) {
+        const opened = box.classList.toggle('open');
+        const arrow = btn.querySelector('.concept-arrow');
+        if (arrow) arrow.textContent = opened ? '▲ 접기' : '▼ 펼치기';
+      }
+    } else if (action === 'peek-exp') {
+      const exp = document.getElementById('exp-' + qid);
+      if (exp) exp.classList.toggle('open');
+    } else if (action === 'reset-one') {
+      delete state.answers[qid];
+      delete state.struck[qid];
+      saveState(); renderStats(); renderQuiz();
+    }
+  });
+
+  document.getElementById('filter-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.filter = chip.getAttribute('data-filter');
+    saveState(); renderStats(); renderQuiz();
+  });
+
+  document.getElementById('chapter-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.ch-chip');
+    if (!chip) return;
+    state.chapter = chip.getAttribute('data-chapter');
+    saveState(); renderChapters(); renderQuiz();
+  });
+
+  document.getElementById('retry-wrong-btn').addEventListener('click', () => {
+    let count = 0;
+    questions.forEach(q => {
+      if (state.answers[q.id] && state.answers[q.id] !== q.answer) {
+        delete state.answers[q.id];
+        delete state.struck[q.id];
+        count++;
+      }
+    });
+    if (!count) { showToast('현재 오답 문제가 없습니다.'); return; }
+    state.filter = 'unsolved';
+    saveState(); renderStats(); renderQuiz();
+    showToast(`오답 ${count}문항을 다시 풀 수 있게 초기화했습니다.`);
+  });
+
+  document.getElementById('toggle-all-exp-btn').addEventListener('click', (e) => {
+    state.allExpOpen = !state.allExpOpen;
+    e.target.textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+    saveState(); renderQuiz();
+  });
+
+  document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); saveState();
+  });
+
+  document.getElementById('ql-close-btn').addEventListener('click', () => {
+    document.getElementById('ql-banner').classList.add('hidden');
+  });
+
+  const resetModal = document.getElementById('reset-modal');
+  document.getElementById('reset-btn').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('modal-cancel-btn').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+    state.answers = {}; state.struck = {}; state.filter = 'all';
+    saveState(); renderStats(); renderQuiz();
+    resetModal.classList.remove('open');
+    showToast('풀이 기록을 초기화했습니다.');
+  });
+
+  document.getElementById('unseen-toggle-btn').addEventListener('click', () => {
+    const body = document.getElementById('unseen-body');
+    const opened = body.classList.toggle('open');
+    document.getElementById('unseen-arrow').textContent = opened ? '▲ 접기' : '▼ 펼치기';
+  });
+  document.getElementById('unseen-body').addEventListener('change', (e) => {
+    const id = e.target.getAttribute('data-unseen-id');
+    if (!id) return;
+    state.unseenDone[id] = e.target.checked;
+    saveState(); renderUnseen();
+  });
+
+  // Apple Pencil Scratchpad
+  const canvas = document.getElementById('pad-canvas');
+  const ctx = canvas.getContext('2d');
+  const padToolbar = document.getElementById('pad-toolbar');
+  const padToggleBtn = document.getElementById('pad-toggle-btn');
+  let padActive = false, drawing = false, penColor = '#1f242c', penSize = 2.4, erasing = false;
+  let strokes = [], currentStroke = null;
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawStrokes();
+  }
+  function redrawStrokes() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    strokes.forEach(st => {
+      if (st.points.length < 2) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = st.size;
+      ctx.globalCompositeOperation = st.erasing ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = st.erasing ? 'rgba(0,0,0,1)' : st.color;
+      ctx.beginPath();
+      ctx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function setPadActive(on) {
+    padActive = on;
+    canvas.classList.toggle('active', on);
+    padToolbar.classList.toggle('active', on);
+    padToggleBtn.classList.toggle('active', on);
+    if (on) resizeCanvas();
+  }
+  padToggleBtn.addEventListener('click', () => setPadActive(!padActive));
+  document.getElementById('pad-done-btn').addEventListener('click', () => setPadActive(false));
+  document.getElementById('pad-clear-btn').addEventListener('click', () => { strokes = []; redrawStrokes(); });
+  document.getElementById('pad-undo-btn').addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
+  document.getElementById('pad-eraser-btn').addEventListener('click', (e) => {
+    erasing = !erasing; e.target.classList.toggle('active', erasing);
+  });
+  padToolbar.addEventListener('click', (e) => {
+    const dot = e.target.closest('.pen-dot');
+    if (!dot) return;
+    erasing = false;
+    document.getElementById('pad-eraser-btn').classList.remove('active');
+    padToolbar.querySelectorAll('.pen-dot').forEach(d => d.classList.remove('selected'));
+    dot.classList.add('selected');
+    penColor = dot.getAttribute('data-color');
+    penSize = Number(dot.getAttribute('data-size'));
+  });
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!padActive) return;
+    drawing = true; canvas.setPointerCapture(e.pointerId);
+    currentStroke = { color: penColor, size: erasing ? 18 : penSize, erasing, points: [{ x: e.clientX, y: e.clientY }] };
+    strokes.push(currentStroke);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !currentStroke) return;
+    currentStroke.points.push({ x: e.clientX, y: e.clientY });
+    redrawStrokes();
+  });
+  canvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
+  window.addEventListener('resize', () => { if (padActive) resizeCanvas(); });
+
+  loadState();
+  applyTheme();
+  document.getElementById('toggle-all-exp-btn').textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+  renderChapters();
+  renderStats();
+  renderQuiz();
+  renderUnseen();
+})();
+</script>
+</body>
+</html>

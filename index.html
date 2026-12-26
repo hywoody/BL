@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>병태생리학 78회 약사국시 단원별 기출 웹앱 (전 12단원 · 299문항)</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --text: #1f242c;
+    --text-muted: #5b6472;
+    --border: #e3e0d8;
+    --accent: #2c4c7c;
+    --accent-soft: #e7eef8;
+    --ok: #1f6f54;
+    --ok-bg: #eaf6f1;
+    --err: #b83232;
+    --warn: #9a5708;
+    --warn-bg: #fef7e6;
+    --warn-border: #f0d399;
+    --star: #d98200;
+    --radius: 16px;
+    --shadow: 0 2px 12px rgba(24, 34, 52, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #15181e;
+    --surface: #1e232c;
+    --surface-soft: #252b36;
+    --text: #edf0f5;
+    --text-muted: #9aa4b4;
+    --border: #303744;
+    --accent: #6ea0e6;
+    --accent-soft: #213046;
+    --ok: #4cc397;
+    --ok-bg: #183028;
+    --err: #f07676;
+    --warn: #f2be6b;
+    --warn-bg: #352a19;
+    --warn-border: #664f2b;
+    --star: #f5b335;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.55; font-size: 16px;
+  }
+  .ql-banner {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); color: var(--warn);
+    padding: 9px 16px; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ql-banner.hidden { display: none; }
+  .ql-close {
+    background: transparent; border: 1px solid var(--warn-border); color: var(--warn);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+  }
+  .hero {
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .hero-inner { max-width: 1000px; margin: 0 auto; padding: 20px 18px 18px; }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .kicker { font-size: 12.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+  h1 { margin: 4px 0 4px; font-size: 22px; font-weight: 800; line-height: 1.3; }
+  .sub { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .summary-bar {
+    margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+    background: var(--surface-soft); border: 1px solid var(--border);
+  }
+  .summary-nums {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .summary-nums strong { color: var(--text); font-weight: 800; }
+  .ok-txt { color: var(--ok) !important; }
+  .err-txt { color: var(--err) !important; }
+  .star-txt { color: var(--star) !important; }
+  .track { height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+
+  .controls {
+    max-width: 1000px; margin: 16px auto 0; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .grid {
+    max-width: 1000px; margin: 14px auto 48px; padding: 0 18px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+  }
+  .card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 17px; box-shadow: var(--shadow);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .unit-num {
+    font-size: 12px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); padding: 3px 9px; border-radius: 999px;
+  }
+  .corr-badge {
+    font-size: 11px; font-weight: 700; color: var(--warn);
+    background: var(--warn-bg); border: 1px solid var(--warn-border);
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .done-badge {
+    font-size: 11px; font-weight: 700; color: var(--ok);
+    background: var(--ok-bg); padding: 2px 8px; border-radius: 999px;
+  }
+  .card h2 { margin: 4px 0 4px; font-size: 17px; font-weight: 800; line-height: 1.32; }
+  .card-chs { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+  .card-foot { margin-top: auto; }
+  .mini-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+  .mini-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; }
+  .mini-fill.done { background: var(--ok); }
+  .card-stats {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; color: var(--text-muted);
+  }
+  .card-stats strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div id="ql-banner" class="ql-banner">
+  <span>💡 아이패드 파일 앱에서는 공유 버튼 → <strong>Safari에서 열기</strong>로 실행하면 단원 이동과 진도 저장이 모두 정상 작동합니다.</span>
+  <button type="button" class="ql-close" id="ql-close-btn">닫기</button>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <div class="kicker">78회 약사국시 대비 · 범문 9판 전 범위</div>
+        <h1>병태생리학 단원별 기출 웹앱</h1>
+        <p class="sub">전 12단원 · 기출 299문항 1:1 수록 · 과목별 수정사항 전원 반영 · 오프라인 완전 지원</p>
+      </div>
+      <button type="button" class="icon-btn" id="theme-btn">🌙 다크모드</button>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-nums">
+        <span>전체 진도 <strong id="all-solved">0 / 299</strong> (<strong id="all-pct">0%</strong>)</span>
+        <span>정답률 <strong class="ok-txt" id="all-acc">0%</strong></span>
+        <span>오답 <strong class="err-txt" id="all-wrong">0</strong></span>
+        <span>★ 북마크 <strong class="star-txt" id="all-star">0</strong></span>
+      </div>
+      <div class="track"><div class="fill" id="all-fill"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="chips" id="filter-chips">
+    <button type="button" class="chip active" data-f="all">전체 12단원</button>
+    <button type="button" class="chip" data-f="todo">미완료</button>
+    <button type="button" class="chip" data-f="wrong">오답 있음</button>
+    <button type="button" class="chip" data-f="star">★ 북마크 있음</button>
+  </div>
+</div>
+
+<main class="grid" id="unit-grid"></main>
+
+<script id="units-data" type="application/json">[{"order": 1, "file": "01_세포반응_염증수복.html", "title": "세포반응 · 염증과 수복", "subtitle": "범문 9판 2~3장 · 기출 24문항", "storagePrefix": "patho_u01_v1", "total": 24, "correctedCount": 0, "chapters": ["2장 세포반응", "3장 염증과 수복"], "answers": {"u01_q01": 2, "u01_q02": 3, "u01_q03": 2, "u01_q04": 4, "u01_q05": 3, "u01_q06": 2, "u01_q07": 3, "u01_q08": 5, "u01_q09": 2, "u01_q10": 1, "u01_q11": 2, "u01_q12": 3, "u01_q13": 5, "u01_q14": 3, "u01_q15": 5, "u01_q16": 5, "u01_q17": 1, "u01_q18": 5, "u01_q19": 1, "u01_q20": 2, "u01_q21": 3, "u01_q22": 1, "u01_q23": 4, "u01_q24": 5}}, {"order": 2, "file": "02_혈류역학_유전_면역.html", "title": "혈류역학 · 유전 · 면역계통 질환", "subtitle": "범문 9판 4~6장 · 기출 26문항 · 수정사항 반영", "storagePrefix": "patho_u02_v1", "total": 26, "correctedCount": 1, "chapters": ["4장 혈류역학", "5장 유전질환", "6장 면역계통"], "answers": {"u02_q01": 5, "u02_q02": 5, "u02_q03": 1, "u02_q04": 3, "u02_q05": 4, "u02_q06": 3, "u02_q07": 3, "u02_q08": 1, "u02_q09": 1, "u02_q10": 5, "u02_q11": 1, "u02_q12": 1, "u02_q13": 3, "u02_q14": 1, "u02_q15": 3, "u02_q16": 2, "u02_q17": 3, "u02_q18": 3, "u02_q19": 5, "u02_q20": 2, "u02_q21": 5, "u02_q22": 5, "u02_q23": 2, "u02_q24": 5, "u02_q25": 3, "u02_q26": 1}}, {"order": 3, "file": "03_신생물_감염_환경소아.html", "title": "신생물 · 감염 · 환경영양 · 소아기 질환", "subtitle": "범문 9판 7~10장 · 기출 21문항", "storagePrefix": "patho_u03_v1", "total": 21, "correctedCount": 0, "chapters": ["7장 신생물", "8장 감염성 질환", "9장 환경·영양", "10장 영아·소아기"], "answers": {"u03_q01": 5, "u03_q02": 4, "u03_q03": 1, "u03_q04": 4, "u03_q05": 4, "u03_q06": 2, "u03_q07": 2, "u03_q08": 3, "u03_q09": 4, "u03_q10": 1, "u03_q11": 3, "u03_q12": 1, "u03_q13": 4, "u03_q14": 2, "u03_q15": 1, "u03_q16": 1, "u03_q17": 4, "u03_q18": 3, "u03_q19": 1, "u03_q20": 2, "u03_q21": 5}}, {"order": 4, "file": "04_혈관_심장.html", "title": "혈관 · 심장 질환", "subtitle": "범문 9판 11~12장 · 기출 32문항", "storagePrefix": "patho_u04_v1", "total": 32, "correctedCount": 0, "chapters": ["11장 혈관", "12장 심장"], "answers": {"u04_q01": 3, "u04_q02": 4, "u04_q03": 2, "u04_q04": 1, "u04_q05": 4, "u04_q06": 3, "u04_q07": 3, "u04_q08": 1, "u04_q09": 5, "u04_q10": 1, "u04_q11": 5, "u04_q12": 3, "u04_q13": 2, "u04_q14": 3, "u04_q15": 3, "u04_q16": 5, "u04_q17": 4, "u04_q18": 5, "u04_q19": 2, "u04_q20": 5, "u04_q21": 2, "u04_q22": 5, "u04_q23": 5, "u04_q24": 2, "u04_q25": 4, "u04_q26": 5, "u04_q27": 4, "u04_q28": 3, "u04_q29": 4, "u04_q30": 5, "u04_q31": 4, "u04_q32": 2}}, {"order": 5, "file": "05_혈액_출혈질환.html", "title": "백혈구·림프절 · 적혈구·출혈질환", "subtitle": "범문 9판 13~14장 · 기출 25문항 (수정사항 1건 반영)", "storagePrefix": "patho_u05_v1", "total": 25, "correctedCount": 1, "chapters": ["13장 백혈구·림프절", "14장 적혈구·출혈질환"], "answers": {"u05_q01": 1, "u05_q02": 1, "u05_q03": 2, "u05_q04": 1, "u05_q05": 5, "u05_q06": 5, "u05_q07": 2, "u05_q08": 3, "u05_q09": 2, "u05_q10": 3, "u05_q11": 1, "u05_q12": 5, "u05_q13": 4, "u05_q14": 1, "u05_q15": 3, "u05_q16": 3, "u05_q17": 5, "u05_q18": 5, "u05_q19": 3, "u05_q20": 5, "u05_q21": 2, "u05_q22": 4, "u05_q23": 3, "u05_q24": 3, "u05_q25": 2}}, {"order": 6, "file": "06_폐_두경부.html", "title": "폐 · 두경부 질환", "subtitle": "범문 9판 15~16장 · 기출 25문항", "storagePrefix": "patho_u06_v1", "total": 25, "correctedCount": 0, "chapters": ["15장 폐", "16장 두경부"], "answers": {"u06_q01": 4, "u06_q02": 2, "u06_q03": 1, "u06_q04": 1, "u06_q05": 4, "u06_q06": 4, "u06_q07": 1, "u06_q08": 1, "u06_q09": 4, "u06_q10": 2, "u06_q11": 2, "u06_q12": 5, "u06_q13": 3, "u06_q14": 4, "u06_q15": 2, "u06_q16": 4, "u06_q17": 1, "u06_q18": 3, "u06_q19": 3, "u06_q20": 4, "u06_q21": 2, "u06_q22": 3, "u06_q23": 3, "u06_q24": 5, "u06_q25": 4}}, {"order": 7, "file": "07_위창자관.html", "title": "위창자관 질환", "subtitle": "범문 9판 17장 · 기출 21문항", "storagePrefix": "patho_u07_v1", "total": 21, "correctedCount": 0, "chapters": ["17장 위창자관"], "answers": {"u07_q01": 2, "u07_q02": 1, "u07_q03": 4, "u07_q04": 5, "u07_q05": 5, "u07_q06": 5, "u07_q07": 2, "u07_q08": 2, "u07_q09": 3, "u07_q10": 3, "u07_q11": 5, "u07_q12": 2, "u07_q13": 1, "u07_q14": 3, "u07_q15": 1, "u07_q16": 1, "u07_q17": 1, "u07_q18": 1, "u07_q19": 1, "u07_q20": 4, "u07_q21": 2}}, {"order": 8, "file": "08_간_쓸개_이자.html", "title": "간 · 쓸개 · 이자 질환", "subtitle": "범문 9판 18~19장 · 기출 34문항 (수정사항 2건 반영)", "storagePrefix": "patho_u08_v1", "total": 34, "correctedCount": 2, "chapters": ["18장 간과 쓸개", "19장 이자"], "answers": {"u08_q01": 1, "u08_q02": 5, "u08_q03": 3, "u08_q04": 5, "u08_q05": 1, "u08_q06": 1, "u08_q07": 2, "u08_q08": 5, "u08_q09": 1, "u08_q10": 4, "u08_q11": 4, "u08_q12": 3, "u08_q13": 4, "u08_q14": 2, "u08_q15": 4, "u08_q16": 2, "u08_q17": 1, "u08_q18": 1, "u08_q19": 2, "u08_q20": 3, "u08_q21": 1, "u08_q22": 1, "u08_q23": 1, "u08_q24": 5, "u08_q25": 4, "u08_q26": 5, "u08_q27": 2, "u08_q28": 3, "u08_q29": 4, "u08_q30": 1, "u08_q31": 3, "u08_q32": 3, "u08_q33": 4, "u08_q34": 2}}, {"order": 9, "file": "09_콩팥_비뇨생식.html", "title": "콩팥 · 비뇨 · 생식계 질환", "subtitle": "범문 9판 20~22장 · 기출 26문항", "storagePrefix": "patho_u09_v1", "total": 26, "correctedCount": 0, "chapters": ["20장 콩팥", "21장 하부요로·남성생식계", "22장 여성생식관"], "answers": {"u09_q01": 4, "u09_q02": 1, "u09_q03": 4, "u09_q04": 3, "u09_q05": 3, "u09_q06": 2, "u09_q07": 4, "u09_q08": 1, "u09_q09": 2, "u09_q10": 4, "u09_q11": 1, "u09_q12": 5, "u09_q13": 3, "u09_q14": 5, "u09_q15": 3, "u09_q16": 4, "u09_q17": 5, "u09_q18": 3, "u09_q19": 1, "u09_q20": 2, "u09_q21": 2, "u09_q22": 1, "u09_q23": 1, "u09_q24": 5, "u09_q25": 4, "u09_q26": 3}}, {"order": 10, "file": "10_유방_내분비.html", "title": "유방 · 내분비계 질환", "subtitle": "범문 9판 23~24장 · 기출 27문항 (수정사항 1건 반영)", "storagePrefix": "patho_u10_v1", "total": 27, "correctedCount": 1, "chapters": ["23장 유방", "24장 내분비계"], "answers": {"u10_q01": 3, "u10_q02": 2, "u10_q03": 2, "u10_q04": 4, "u10_q05": 2, "u10_q06": 4, "u10_q07": 5, "u10_q08": 4, "u10_q09": 5, "u10_q10": 1, "u10_q11": 4, "u10_q12": 2, "u10_q13": 5, "u10_q14": 4, "u10_q15": 2, "u10_q16": 1, "u10_q17": 2, "u10_q18": 5, "u10_q19": 2, "u10_q20": 1, "u10_q21": 5, "u10_q22": 4, "u10_q23": 5, "u10_q24": 2, "u10_q25": 5, "u10_q26": 5, "u10_q27": 5}}, {"order": 11, "file": "11_피부_근골격.html", "title": "피부 · 뼈 · 관절 질환", "subtitle": "범문 9판 25~26장 · 기출 17문항", "storagePrefix": "patho_u11_v1", "total": 17, "correctedCount": 0, "chapters": ["25장 피부", "26장 뼈·관절·물렁조직종양"], "answers": {"u11_q01": 2, "u11_q02": 1, "u11_q03": 5, "u11_q04": 1, "u11_q05": 1, "u11_q06": 4, "u11_q07": 1, "u11_q08": 5, "u11_q09": 1, "u11_q10": 5, "u11_q11": 5, "u11_q12": 1, "u11_q13": 5, "u11_q14": 5, "u11_q15": 2, "u11_q16": 4, "u11_q17": 1}}, {"order": 12, "file": "12_신경_눈.html", "title": "말초신경 · 근육 · 신경계 · 눈 질환", "subtitle": "범문 9판 27~29장 · 기출 21문항 (수정사항 1건 반영)", "storagePrefix": "patho_u12_v1", "total": 21, "correctedCount": 1, "chapters": ["27장 말초신경·뼈대근", "28장 신경계", "29장 눈"], "answers": {"u12_q01": 4, "u12_q02": 2, "u12_q03": 2, "u12_q04": 4, "u12_q05": 5, "u12_q06": 4, "u12_q07": 4, "u12_q08": 5, "u12_q09": 2, "u12_q10": 5, "u12_q11": 1, "u12_q12": 4, "u12_q13": 5, "u12_q14": 5, "u12_q15": 5, "u12_q16": 1, "u12_q17": 5, "u12_q18": 1, "u12_q19": 4, "u12_q20": 4, "u12_q21": 3}}]</script>
+<script>
+(function() {
+  const units = JSON.parse(document.getElementById('units-data').textContent);
+  let activeFilter = 'all';
+
+  const themeBtn = document.getElementById('theme-btn');
+  let theme = 'light';
+  try { theme = localStorage.getItem('patho_hub_theme') || 'light'; } catch (e) {}
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️ 라이트모드' : '🌙 다크모드';
+  }
+  applyTheme();
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('patho_hub_theme', theme); } catch (e) {}
+    applyTheme();
+  });
+
+  document.getElementById('ql-close-btn').addEventListener('click', () => {
+    document.getElementById('ql-banner').classList.add('hidden');
+  });
+
+  function readUnitProgress(u) {
+    let solved = 0, correct = 0, wrong = 0, starred = 0;
+    try {
+      const raw = localStorage.getItem(u.storagePrefix);
+      if (raw) {
+        const st = JSON.parse(raw);
+        const ans = st.answers || {};
+        const stMap = st.starred || {};
+        for (const [qid, rightAns] of Object.entries(u.answers)) {
+          if (ans[qid] !== undefined && ans[qid] !== null) {
+            solved++;
+            if (Number(ans[qid]) === Number(rightAns)) correct++;
+            else wrong++;
+          }
+          if (stMap[qid]) starred++;
+        }
+      }
+    } catch (e) {}
+    return { solved, correct, wrong, starred };
+  }
+
+  function render() {
+    let tSolved = 0, tCorrect = 0, tWrong = 0, tStar = 0, tTotal = 0;
+    const enriched = units.map(u => {
+      const p = readUnitProgress(u);
+      tSolved += p.solved; tCorrect += p.correct; tWrong += p.wrong; tStar += p.starred; tTotal += u.total;
+      return { ...u, ...p };
+    });
+
+    const pct = tTotal ? Math.round((tSolved / tTotal) * 100) : 0;
+    const acc = tSolved ? Math.round((tCorrect / tSolved) * 100) : 0;
+    document.getElementById('all-solved').textContent = `${tSolved} / ${tTotal}`;
+    document.getElementById('all-pct').textContent = `${pct}%`;
+    document.getElementById('all-acc').textContent = `${acc}%`;
+    document.getElementById('all-wrong').textContent = `${tWrong}`;
+    document.getElementById('all-star').textContent = `${tStar}`;
+    document.getElementById('all-fill').style.width = `${pct}%`;
+
+    const grid = document.getElementById('unit-grid');
+    grid.innerHTML = '';
+    const filtered = enriched.filter(u => {
+      if (activeFilter === 'todo') return u.solved < u.total;
+      if (activeFilter === 'wrong') return u.wrong > 0;
+      if (activeFilter === 'star') return u.starred > 0;
+      return true;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:36px 0;">해당 조건에 맞는 단원이 없습니다.</div>';
+      return;
+    }
+
+    for (const u of filtered) {
+      const upct = u.total ? Math.round((u.solved / u.total) * 100) : 0;
+      const isDone = u.solved === u.total && u.total > 0;
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = u.file;
+      a.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="unit-num">${String(u.order).padStart(2, '0')}단원 · ${u.total}문항</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              ${u.correctedCount ? `<span class="corr-badge">수정 ${u.correctedCount}건</span>` : ''}
+              ${isDone ? '<span class="done-badge">완료</span>' : ''}
+            </div>
+          </div>
+          <h2>${u.title}</h2>
+          <div class="card-chs">${u.chapters.join(' · ')}</div>
+        </div>
+        <div class="card-foot">
+          <div class="mini-track"><div class="mini-fill ${isDone ? 'done' : ''}" style="width:${upct}%"></div></div>
+          <div class="card-stats">
+            <span>풀이 <strong>${u.solved}/${u.total}</strong></span>
+            <span>${u.wrong ? `<strong class="err-txt">오답 ${u.wrong}</strong>` : (u.solved ? `<strong class="ok-txt">정답률 ${Math.round((u.correct/u.solved)*100)}%</strong>` : '미풀이')}${u.starred ? ` · <strong class="star-txt">★${u.starred}</strong>` : ''}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(a);
+    }
+  }
+
+  document.getElementById('filter-chips').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    activeFilter = btn.dataset.f;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
+    render();
+  });
+
+  window.addEventListener('pageshow', render);
+  render();
+})();
+</script>
+</body>
+</html>

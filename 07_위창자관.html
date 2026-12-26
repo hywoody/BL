@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>병태생리학 07단원 - 위창자관 질환</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --surface-tint: #eef3f9;
+    --text: #1f242c;
+    --text-muted: #5b6472;
+    --border: #e3e0d8;
+    --accent: #2c4c7c;
+    --accent-soft: #e7eef8;
+    --ok: #1f6f54;
+    --ok-bg: #eaf6f1;
+    --ok-border: #9bd3be;
+    --err: #b83232;
+    --err-bg: #fdf0f0;
+    --err-border: #eab3b3;
+    --warn: #9a5708;
+    --warn-bg: #fef7e6;
+    --warn-border: #f0d399;
+    --mark-bg: #fff0a8;
+    --mark-text: #1c1912;
+    --star: #d98200;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(24, 34, 52, 0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #15181e;
+    --surface: #1e232c;
+    --surface-soft: #252b36;
+    --surface-tint: #223044;
+    --text: #edf0f5;
+    --text-muted: #9aa4b4;
+    --border: #303744;
+    --accent: #6ea0e6;
+    --accent-soft: #213046;
+    --ok: #4cc397;
+    --ok-bg: #183028;
+    --ok-border: #2a5b4a;
+    --err: #f07676;
+    --err-bg: #361e20;
+    --err-border: #683338;
+    --warn: #f2be6b;
+    --warn-bg: #352a19;
+    --warn-border: #664f2b;
+    --mark-bg: #665115;
+    --mark-text: #fff7d6;
+    --star: #f5b335;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.62; font-size: 16px; overflow-x: hidden;
+  }
+
+  .ql-banner {
+    background: var(--warn-bg); border-bottom: 1px solid var(--warn-border); color: var(--warn);
+    padding: 9px 16px; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ql-banner.hidden { display: none; }
+  .ql-close {
+    background: transparent; border: 1px solid var(--warn-border); color: var(--warn);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .topbar-inner { max-width: 920px; margin: 0 auto; padding: 12px 16px 10px; }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .title-block { min-width: 0; }
+  .unit-kicker {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .sub-badge {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  h1 { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .stats-row {
+    margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .progress-track { flex: 1; min-width: 120px; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+  .stat-pill { font-weight: 700; color: var(--text); }
+  .stat-ok { color: var(--ok); }
+  .stat-err { color: var(--err); }
+
+  .filter-bar {
+    max-width: 920px; margin: 14px auto 0; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Chapter sub-filter */
+  .chapter-bar {
+    max-width: 920px; margin: 10px auto 0; padding: 0 16px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .ch-chip {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .ch-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  main {
+    max-width: 920px; margin: 14px auto 90px; padding: 0 16px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .empty-state {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 36px 20px; text-align: center; color: var(--text-muted);
+  }
+
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .q-card.state-ok { border-left: 4px solid var(--ok); }
+  .q-card.state-err { border-left: 4px solid var(--err); }
+
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .q-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .q-num { font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 7px; }
+  .q-exam { font-size: 12.5px; font-weight: 700; color: var(--text-muted); background: var(--surface-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 7px; }
+  .q-tag { font-size: 12px; color: var(--text-muted); padding: 2px 7px; border-radius: 7px; background: var(--surface-soft); }
+  .q-corrected {
+    font-size: 11.5px; font-weight: 700; color: var(--warn);
+    background: var(--warn-bg); border: 1px solid var(--warn-border); padding: 2px 8px; border-radius: 7px;
+  }
+  .star-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+    border-radius: 8px; padding: 4px 9px; font-size: 14px; cursor: pointer; line-height: 1.2;
+  }
+  .star-btn.starred { color: var(--star); border-color: var(--warn-border); background: var(--warn-bg); }
+
+  .case-box {
+    background: var(--surface-soft); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 12px; font-size: 14.5px;
+  }
+  .case-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .q-stem { font-size: 16.5px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-row { display: flex; align-items: stretch; gap: 6px; }
+  .choice-btn {
+    flex: 1; text-align: left; border: 1.5px solid var(--border); background: var(--surface-soft);
+    color: var(--text); border-radius: 11px; padding: 11px 14px; font-size: 15px; line-height: 1.45;
+    cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .choice-btn:hover { border-color: var(--accent); }
+  .choice-idx { font-weight: 800; color: var(--accent); flex-shrink: 0; min-width: 20px; }
+  .choice-btn.struck { opacity: 0.45; text-decoration: line-through; }
+  .choice-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+  .choice-btn.correct .choice-idx { color: var(--ok); }
+  .choice-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
+  .choice-btn.wrong .choice-idx { color: var(--err); }
+  .strike-btn {
+    width: 34px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .strike-btn.active { background: var(--border); color: var(--text); }
+
+  /* Explanation + Trigger Keyword Bar */
+  .exp-wrap { margin-top: 14px; display: none; flex-direction: column; gap: 10px; }
+  .exp-wrap.open { display: flex; }
+
+  .trigger-bar {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    border-radius: 11px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .trigger-label {
+    background: var(--warn);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .kw-mark {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+  }
+  .kw-bold {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .exp-box {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 11px; padding: 13px 15px; font-size: 14.5px;
+  }
+  .exp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-weight: 800; font-size: 14px;
+  }
+  .ans-badge { color: var(--ok); }
+  .exp-body { margin: 0; white-space: pre-line; line-height: 1.72; }
+  .correction-note {
+    margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border);
+    color: var(--warn); font-size: 13px; font-weight: 600;
+  }
+
+  .concept-card { background: var(--surface-tint); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+  .concept-toggle {
+    width: 100%; border: none; background: transparent; color: var(--accent);
+    padding: 11px 15px; font-size: 14px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .concept-body { padding: 0 15px 14px; font-size: 14px; display: none; }
+  .concept-body.open { display: block; }
+  .concept-body ul { margin: 6px 0 0; padding-left: 18px; }
+  .concept-body li { margin-bottom: 4px; }
+  .mini-table {
+    width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
+    background: var(--surface); border-radius: 8px; overflow: hidden;
+  }
+  .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  .mini-table th { background: var(--surface-soft); font-weight: 700; color: var(--accent); }
+  .q-footer { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+
+  .unseen-wrap { max-width: 920px; margin: -60px auto 80px; padding: 0 16px; }
+  .unseen-card { background: var(--surface); border: 1.5px solid var(--accent); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .unseen-head {
+    width: 100%; border: none; background: var(--accent-soft); color: var(--accent);
+    padding: 14px 18px; font-size: 15px; font-weight: 800; text-align: left;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .unseen-body { padding: 16px 18px; display: none; flex-direction: column; gap: 12px; }
+  .unseen-body.open { display: flex; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); font-size: 14px;
+  }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+  .check-item.done { opacity: 0.6; }
+
+  #pad-canvas { position: fixed; inset: 0; z-index: 60; pointer-events: none; touch-action: none; display: none; }
+  #pad-canvas.active { display: block; pointer-events: auto; cursor: crosshair; }
+  .pad-toolbar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+    padding: 7px 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    display: none; align-items: center; gap: 8px;
+  }
+  .pad-toolbar.active { display: flex; }
+  .pen-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .pen-dot.selected { border-color: var(--text); transform: scale(1.12); }
+  .pad-btn {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .pad-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80; background: rgba(15, 20, 30, 0.5);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 380px; width: 100%; padding: 20px; }
+  .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-primary { background: var(--err); color: #fff; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .toast {
+    position: fixed; bottom: 24px; right: 20px; z-index: 90;
+    background: #1f242c; color: #fff; padding: 10px 15px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 0.95; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 17px; }
+    .q-card { padding: 15px; }
+    .q-stem { font-size: 15.5px; }
+    .choice-btn { font-size: 14.5px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ql-banner" class="ql-banner">
+  <span>💡 아이패드 파일 앱 미리보기(Quick Look)에서는 저장·필기가 제한될 수 있습니다. 공유 버튼 → <strong>Safari에서 열기</strong>로 사용해 주세요.</span>
+  <button type="button" class="ql-close" id="ql-close-btn">닫기</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <div class="title-block">
+        <div class="unit-kicker">
+          <span id="unit-kicker-text">병태생리학</span>
+          <span class="sub-badge" id="unit-subtitle-badge"></span>
+        </div>
+        <h1 id="unit-title"></h1>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn" href="index.html" style="text-decoration:none;">🏠 홈</a>
+        <button type="button" class="icon-btn" id="pad-toggle-btn">✏️ 필기</button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn">🌙</button>
+        <button type="button" class="icon-btn" id="reset-btn">↺ 초기화</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <span>풀이 <span class="stat-pill" id="stat-solved">0/0</span></span>
+      <span>정답률 <span class="stat-pill stat-ok" id="stat-acc">0%</span></span>
+      <span>오답 <span class="stat-pill stat-err" id="stat-wrong">0</span></span>
+      <span>★ <span class="stat-pill" id="stat-star">0</span></span>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-chips" id="filter-chips">
+    <button type="button" class="chip active" data-filter="all">전체</button>
+    <button type="button" class="chip" data-filter="unsolved">미풀이</button>
+    <button type="button" class="chip" data-filter="wrong">오답</button>
+    <button type="button" class="chip" data-filter="starred">★ 북마크</button>
+  </div>
+  <div class="sub-actions">
+    <button type="button" class="mini-btn" id="retry-wrong-btn">오답만 다시 풀기</button>
+    <button type="button" class="mini-btn" id="toggle-all-exp-btn">해설 전체 펼치기</button>
+  </div>
+</div>
+
+<div class="chapter-bar" id="chapter-bar"></div>
+
+<main id="quiz-list"></main>
+
+<section class="unseen-wrap" id="unseen-wrap">
+  <div class="unseen-card">
+    <button type="button" class="unseen-head" id="unseen-toggle-btn">
+      <span>🎯 78회 대비 미출제 핵심 1분 체크 (요약집 3종 기반)</span>
+      <span id="unseen-arrow">▼ 펼치기</span>
+    </button>
+    <div class="unseen-body" id="unseen-body"></div>
+  </div>
+</section>
+
+<canvas id="pad-canvas"></canvas>
+<div class="pad-toolbar" id="pad-toolbar">
+  <button type="button" class="pen-dot selected" data-color="#1f242c" data-size="2.4" style="background:#1f242c;" title="검정펜"></button>
+  <button type="button" class="pen-dot" data-color="#2c4c7c" data-size="2.4" style="background:#2c4c7c;" title="파랑펜"></button>
+  <button type="button" class="pen-dot" data-color="#c92a2a" data-size="2.4" style="background:#c92a2a;" title="빨강펜"></button>
+  <button type="button" class="pen-dot" data-color="rgba(255, 212, 59, 0.45)" data-size="14" style="background:#ffd43b;" title="형광펜"></button>
+  <button type="button" class="pad-btn" id="pad-eraser-btn">지우개</button>
+  <button type="button" class="pad-btn" id="pad-undo-btn">되돌리기</button>
+  <button type="button" class="pad-btn" id="pad-clear-btn">모두 지우기</button>
+  <button type="button" class="pad-btn active" id="pad-done-btn">완료</button>
+</div>
+
+<div class="modal-backdrop" id="reset-modal">
+  <div class="modal-box">
+    <h3>풀이 기록을 초기화할까요?</h3>
+    <p>선택한 답안과 소거선 표시가 초기화됩니다. (★ 북마크와 1분 체크 기록은 유지됩니다.)</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="modal-cancel-btn">취소</button>
+      <button type="button" class="btn-primary" id="modal-confirm-btn">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="unit-meta" type="application/json">
+{
+  "id": "patho_u07",
+  "order": 7,
+  "subject": "병태생리학",
+  "title": "위창자관 질환",
+  "subtitle": "범문 9판 17장 · 기출 21문항",
+  "storagePrefix": "patho_u07_v1"
+}
+</script>
+
+<script id="unit-questions" type="application/json">
+[
+  {
+    "id": "u07_q01",
+    "chapter": "17장 위창자관",
+    "exam": "14년 모의",
+    "number": 17,
+    "topic": "궤양성 대장염 특성",
+    "corrected": false,
+    "question": "만성 설사와 직장 출혈을 주증상으로 하는 궤양성 대장염의 특성은?",
+    "choices": [
+      "육아종 소견이 있음",
+      "염증이 점막층에 국한",
+      "흡수불량과 영양 부족 유발",
+      "건너뛰기 병변 있음",
+      "주로 소장 원위부 발병"
+    ],
+    "answer": 2,
+    "trigger": "==궤양성 대장염(UC)== → 직장·대장 연속 침범 + **염증이 점막층(및 점막하층)에 국한**",
+    "explanation": "==궤양성 대장염(ulcerative colitis, UC)==은 직장에서 시작해 대장(결장)에만 연속적으로 침범하며 ==염증이 점막층(및 점막밑층)에 국한==되는 것이 핵심 특징입니다.\n• ① 육아종 소견, ③ 흡수불량·영양 부족, ④ 건너뛰기 병변(비연속적), ⑤ 소장 원위부(회장 말단) 호발은 모두 ==크론병(Crohn disease)==의 특징입니다.",
+    "conceptTitle": "크론병(CD) vs 궤양성 대장염(UC) 1초 비교 (키워드84 · GNUP16)",
+    "conceptTable": {
+      "headers": [
+        "항목",
+        "크론병 (CD)",
+        "궤양성 대장염 (UC)"
+      ],
+      "rows": [
+        [
+          "호발 부위",
+          "입~항문 어디나 (==소장 원위부·회장== 최다)",
+          "==직장·대장(결장) 국한=="
+        ],
+        [
+          "분포 양상",
+          "==건너뛰기 병변(비연속적)==, 자갈모양 점막",
+          "==연속적== · 미만성 병변"
+        ],
+        [
+          "침범 깊이",
+          "==장벽 전층(벽경유 염증)== → 섬유화·협착·누공",
+          "==점막층·점막밑층 국한== (얕은 궤양)"
+        ],
+        [
+          "특징 병리",
+          "==비건락성 육아종(+약 35%)==, ==NOD2== 변이",
+          "==거짓폴립(가용종)==, ==창자샘농양==, ==독성거대결장=="
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u07_q02",
+    "chapter": "17장 위창자관",
+    "exam": "15년 2차 모의",
+    "number": 4,
+    "topic": "바레트 식도·화생",
+    "corrected": false,
+    "question": "만성적인 위식도 역류의 결과인 바레트 식도 환자의 식도 조직 현미경적 관찰에서 가장 특징적으로 나타나는 것은?",
+    "choices": [
+      "점막세포의 화생",
+      "점막세포의 위축",
+      "점막세포의 사멸",
+      "점막세포의 과증식",
+      "점막세포의 비대"
+    ],
+    "answer": 1,
+    "trigger": "==만성 위식도 역류 → 바레트 식도== → 편평상피가 원주상피(장상피)로 대체 → **점막세포의 화생**",
+    "explanation": "==바레트 식도(Barrett esophagus)==는 만성 위식도 역류(GERD)에 대한 적응반응으로 식도 하부의 정상 중층==편평상피가 술잔세포를 포함한 원주상피(장상피)로 대체되는 화생(metaplasia)==입니다.\n• 내시경상 연어 살색 점막으로 보이며, ==식도샘암종(선암)으로 진행할 위험==이 높아지는 전암성 병변입니다(74회 9번 반복 출제!).",
+    "conceptTitle": "바레트 식도 핵심 암기 (키워드84 · GNUP16)",
+    "conceptBullets": [
+      "**정의**: ==편평상피 → 원주상피(장상피) 화생== (만성 GERD 합병증).",
+      "**임상 의의**: ==식도샘암종(adenocarcinoma)== 발생 위험 현저 증가."
+    ]
+  },
+  {
+    "id": "u07_q03",
+    "chapter": "17장 위창자관",
+    "exam": "66회",
+    "number": 10,
+    "topic": "소화성궤양 병태생리",
+    "corrected": false,
+    "question": "위의 원위부와 십이지장 상부에 발생한 소화성궤양의 병태생리학적 기전은?",
+    "choices": [
+      "위배출속도 감소",
+      "미주신경 전도 감소",
+      "수분 흡수 결함",
+      "점막방어인자 감소",
+      "분비샘 자극 항진"
+    ],
+    "answer": 4,
+    "trigger": "==소화성궤양(PUD) 핵심 기전== → 공격인자(위산·펩신)↑ 또는 **점막방어인자 감소**",
+    "explanation": "==소화성궤양(peptic ulcer disease)==은 위점막의 ==방어인자(점액·중탄산염·점막혈류·프로스타글란딘) 감소==와 공격인자(위산·펩신, H. pylori, NSAIDs) 증가 사이의 불균형으로 발생합니다.\n• ① 십이지장 궤양에서는 위배출속도가 정상보다 **빠릅니다**(산성 위내용물이 빠르게 십이지장으로 유입).",
+    "conceptTitle": "소화성궤양 공격인자 vs 방어인자 (기출 해설)",
+    "conceptBullets": [
+      "**공격인자(↑)**: 위산·펩신, ==H. pylori 감염==, ==NSAIDs==(프로스타글란딘 합성 억제), 흡연.",
+      "**방어인자(↓)**: 점액층, ==중탄산염(HCO₃⁻) 분비==, 점막 미세혈류, 상피재생, 프로스타글란딘(PGE₂)."
+    ]
+  },
+  {
+    "id": "u07_q04",
+    "chapter": "17장 위창자관",
+    "exam": "68회",
+    "number": 10,
+    "topic": "대장암·철결핍빈혈",
+    "corrected": false,
+    "question": "대장암환자에서 철결핍빈혈을 일으키는 주요병인은?",
+    "choices": [
+      "식욕부진",
+      "간으로의 암 전이",
+      "내장의 기계적 폐쇄",
+      "종양으로 인한 불량한 영양 흡수",
+      "궤양화된 표면에서의 만성 출혈"
+    ],
+    "answer": 5,
+    "trigger": "==대장암(특히 우측 결장암) + 철결핍빈혈== → **궤양화된 표면에서의 만성 출혈**(잠혈)",
+    "explanation": "대장암(특히 내강이 넓어 폐쇄 증상이 늦게 나타나는 우측 대장암) 환자에서는 종양의 ==궤양화된 표면에서 지속적인 만성 무증상 출혈(잠혈)==이 일어나 ==철결핍성 빈혈==과 피로감이 주요 초기 임상소견으로 나타납니다.",
+    "conceptTitle": "우측 vs 좌측 대장암 임상 특징",
+    "conceptBullets": [
+      "**우측 결장암**: 내강 넓음 → ==만성 잠혈 출혈에 의한 철결핍성 빈혈==·피로가 주증상.",
+      "**좌측 결장암**: 내강 좁음(고리모양 침윤) → ==장폐쇄, 변비·배변습관 변화, 선홍색 혈변==."
+    ]
+  },
+  {
+    "id": "u07_q05",
+    "chapter": "17장 위창자관",
+    "exam": "68회",
+    "number": 11,
+    "topic": "크론병 특징",
+    "corrected": false,
+    "question": "염증성 질환인 크론병에 대한 설명으로 맞는 것은?",
+    "choices": [
+      "육아종 소견이 없다.",
+      "불연속적 병변이 없다.",
+      "장간막 섬유화가 없다.",
+      "점막층에 염증이 국한되어 있다.",
+      "소장 원위부에 주로 발생한다."
+    ],
+    "answer": 5,
+    "trigger": "==크론병(Crohn disease)== → 입~항문 어디나 가능하지만 **소장 원위부(회장 말단) 호발**",
+    "explanation": "==크론병==은 위장관 어느 부위에도 발생할 수 있으나 ==소장 원위부(말단 회장)와 맹장==에 가장 흔히 발생합니다.\n• ① **비건락성 육아종**이 약 30~35%에서 관찰됨 / ② **불연속적(건너뛰기) 병변**이 특징 / ③ **장벽 전층(벽경유) 염증**으로 인해 장간막 섬유화·협착·누공이 잘 생김(④ 점막층 국한은 궤양성 대장염).",
+    "conceptTitle": "크론병 주요 합병증 암기",
+    "conceptBullets": [
+      "**벽경유 염증 결과**: 장벽 비후·==섬유화 협착==, ==누공(장-장, 항문주위)==, 천공, 흡수장애(Vit B₁₂·철결핍)."
+    ]
+  },
+  {
+    "id": "u07_q06",
+    "chapter": "17장 위창자관",
+    "exam": "68회",
+    "number": 12,
+    "topic": "졸링거-엘리슨 증후군",
+    "corrected": false,
+    "question": "가스트린을 분비하는 G세포 유래 종양으로 인한 난치성 위산 과다분비와 심한 소화성 궤양 증상을 보이는 질환은?",
+    "choices": [
+      "인슐린종",
+      "글루카곤종",
+      "카르시노마종",
+      "버너-모리슨 증후군",
+      "졸링거-엘리슨 증후군"
+    ],
+    "answer": 5,
+    "trigger": "==가스트린 분비 종양(가스트린종)== + ==난치성 위산 과다분비 · 다발성 소화성 궤양== → **졸링거-엘리슨 증후군**",
+    "explanation": "==졸링거-엘리슨 증후군(Zollinger-Ellison syndrome)==은 이자나 십이지장의 ==가스트린 분비 종양(gastrinoma)==으로 인해 위산이 과다분비되어 난치성·다발성 ==소화성 궤양==과 설사를 일으키는 질환입니다.\n• ① **인슐린종**: 공복 저혈당 / ② **글루카곤종**: 고혈당 + 괴사용해이동홍반 / ④ **버너-모리슨 증후군**: VIP 분비 종양(췌장 콜레라, 심한 수양성 설사·저칼륨혈증).",
+    "conceptTitle": "이자 신경내분비종양 4종 비교 (기출 해설)",
+    "conceptTable": {
+      "headers": [
+        "질환",
+        "과다분비 호르몬",
+        "핵심 증상"
+      ],
+      "rows": [
+        [
+          "졸링거-엘리슨 증후군",
+          "==가스트린(Gastrin)==",
+          "난치성 위산 과다분비 · 다발성 소화성 궤양"
+        ],
+        [
+          "인슐린종",
+          "인슐린(β세포)",
+          "공복 시 심한 저혈당 · 의식장애"
+        ],
+        [
+          "글루카곤종",
+          "글루카곤(α세포)",
+          "고혈당(당뇨) · 괴사용해이동홍반"
+        ],
+        [
+          "버너-모리슨 증후군",
+          "==VIP==",
+          "심한 수양성 설사 · 탈수 · 저칼륨혈증"
+        ]
+      ]
+    },
+    "conceptBullets": []
+  },
+  {
+    "id": "u07_q07",
+    "chapter": "17장 위창자관",
+    "exam": "69회",
+    "number": 9,
+    "topic": "스트레스 급성 위궤양(SRMD)",
+    "corrected": false,
+    "question": "쇼크나 패혈증 등의 스트레스로 인해 야기되는 급성 출혈성 미란성 위염 또는 급성 위궤양의 발병기전과 가장 밀접한 것은?",
+    "choices": [
+      "점액질 합성 감소",
+      "위벽과 위점막층 혈류 감소",
+      "에피네프린으로 인한 운동성 증가",
+      "위산, 펩시노겐 분비 증가",
+      "담즙과 이자분비물 내 중탄산염 감소"
+    ],
+    "answer": 2,
+    "trigger": "==쇼크·패혈증 스트레스 급성 위궤양(SRMD)== → 내장혈관 수축·국소 허혈 → **위벽과 위점막층 혈류 감소**",
+    "explanation": "쇼크, 패혈증, 중증 외상, 광범위 화상(컬링 궤양) 등에서 발생하는 ==스트레스 관련 점막질환(SRMD, 급성 출혈성 위염/궤양)==의 가장 핵심적인 발병기전은 내장혈관 수축에 따른 ==국소적 허혈(위벽과 위점막층 혈류 감소)==입니다.\n• 참고: 두개내 뇌손상 관련 ==쿠싱 궤양(Cushing ulcer)==은 미주신경핵 직접 자극에 의한 ==위산 분비 증가==가 주원인입니다.",
+    "conceptTitle": "스트레스 위궤양(SRMD) 2가지 기전 (GNUP16)",
+    "conceptBullets": [
+      "**쇼크·패혈증·화상(컬링 궤양)**: 내장혈관 수축 → ==국소 허혈(위점막 혈류 감소)==.",
+      "**뇌손상·뇌수술(쿠싱 궤양)**: 미주신경핵 자극 → ==위산 분비 증가==."
+    ]
+  },
+  {
+    "id": "u07_q08",
+    "chapter": "17장 위창자관",
+    "exam": "70회",
+    "number": 11,
+    "topic": "직장결장암·KRAS·세툭시맙",
+    "corrected": false,
+    "question": "직장결장암의 다단계 발암 과정에서 다음 설명에 해당하는 유전자는?\n• APC 변이, DNA 메틸화 비정상화(abnormality) 단계 후에 돌연변이가 발생함\n• 돌연변이 시 표피성장인자수용체 차단제인 세툭시맙(cetuximab)에 대한 약물 반응성이 없음",
+    "choices": [
+      "DCC",
+      "KRAS",
+      "MSH2",
+      "TCF-4",
+      "TP53"
+    ],
+    "answer": 2,
+    "trigger": "==APC 변이 다음 단계== + ==EGFR 차단제 세툭시맙(cetuximab) 내성== → **KRAS**",
+    "explanation": "대장암의 전형적인 샘종–암종 순서(adenoma-carcinoma sequence)는 ==APC 소실 → DNA 메틸화 이상 → KRAS 활성화 돌연변이 → SMAD2/4(18q21)·DCC 소실 → TP53 불활성화== 순으로 진행합니다.\n• ==KRAS==는 EGFR 하류 신호전달 단백질이므로, ==KRAS 돌연변이==가 있으면 EGFR 신호 없이도 스스로 증식하여 ==항-EGFR 항체인 세툭시맙(cetuximab)에 반응하지 않습니다==.",
+    "conceptTitle": "대장암 다단계 발암 순서 & 유전자 역할 (키워드84 · 기출)",
+    "conceptBullets": [
+      "**샘종–암종 순서**: ==APC==(초기, β-카테닌 분해) → ==KRAS==(중기, ==세툭시맙 내성==) → ==SMAD2/4·DCC== → ==TP53==(후기, 침습암).",
+      "**불일치복구(MSI) 경로**: ==MSH2 · MLH1== 결함 → 미소위성체 불안정성(린치 증후군)."
+    ]
+  },
+  {
+    "id": "u07_q09",
+    "chapter": "17장 위창자관",
+    "exam": "71회",
+    "number": 9,
+    "topic": "소화성궤양 원인",
+    "corrected": false,
+    "question": "Helicobacter pylori, 비스테로이드항염증제(NSAID), 흡연 등이 원인이 되며 위산 분비 증가 또는 중탄산 분비 저하에 의해서 유발되는 질환은?",
+    "choices": [
+      "크론병",
+      "휘플병",
+      "소화성궤양",
+      "바레트식도",
+      "과민성대장증후군"
+    ],
+    "answer": 3,
+    "trigger": "==H. pylori · NSAID · 흡연== + ==위산↑ 또는 중탄산↓== → **소화성궤양**",
+    "explanation": "==소화성궤양(PUD)==은 ==H. pylori 감염, NSAIDs, 흡연== 등이 주요 원인이며, 위산 분비 증가 또는 십이지장·위 점막의 중탄산염 분비 저하(방어기전 약화)로 발생합니다.\n• ② **휘플병(Whipple disease)**: 방선균 *Tropheryma whipplei* 감염 → 균을 포식한 대식세포가 소장 림프관을 폐쇄해 흡수장애·설사 유발.",
+    "conceptTitle": "위장관 대표 감염·흡수장애 3종 (GNUP16)",
+    "conceptBullets": [
+      "**휘플병**: *T. whipplei* 포식 대식세포 → ==림프관 폐쇄 → 설사·흡수장애==.",
+      "**복강질환(셀리악병)**: 글루텐(글리아딘) → T세포 활성화(==HLA-DQ==) → 소장 융모 위축."
+    ]
+  },
+  {
+    "id": "u07_q10",
+    "chapter": "17장 위창자관",
+    "exam": "71회",
+    "number": 10,
+    "topic": "크론병·건너뛰기병변",
+    "corrected": false,
+    "question": "궤양성대장염(ulcerative colitis)과 구별되는 크론병(Crohn disease)의 주된 임상소견은?",
+    "choices": [
+      "점막층에 국한된 염증",
+      "거짓폴립(pseudopolyps)",
+      "건너뛰기병변(skip lesions)",
+      "대장(colon)에 국한된 병변",
+      "넓은바닥궤양(broad-based ulcer)"
+    ],
+    "answer": 3,
+    "trigger": "==궤양성대장염과 구별되는 크론병 핵심 소견== → **건너뛰기병변(skip lesions)** (비연속적 분포)",
+    "explanation": "==크론병==은 염증 부위와 정상 부위가 번갈아 나타나는 ==건너뛰기병변(skip lesions, 비연속적)==과 장벽 전층(벽경유) 침범, 깊은 종주형 궤양·자갈모양 점막, 육아종이 특징입니다.\n• ① 점막층 국한, ② 거짓폴립, ④ 대장 국한, ⑤ 얕고 넓은바닥궤양은 모두 ==궤양성 대장염(UC)==의 특징입니다.",
+    "conceptTitle": "UC vs CD 헷갈리는 선지 1초 소거법",
+    "conceptBullets": [
+      "**UC(궤양성 대장염)**: 점막 국한 · 연속적 · 대장(직장) 국한 · ==거짓폴립== · ==넓은바닥궤양==.",
+      "**CD(크론병)**: 전층(벽경유) · ==건너뛰기병변== · 소장 말단 호발 · ==육아종 · 자갈모양 점막 · 누공==."
+    ]
+  },
+  {
+    "id": "u07_q11",
+    "chapter": "17장 위창자관",
+    "exam": "73회",
+    "number": 11,
+    "topic": "역류식도염·반응성섬유화",
+    "corrected": false,
+    "question": "지속적인 식도 역류와 궤양으로 식도벽 기저부까지 손상된 역류식도염에서 식도 내강이 좁아지게 되는 원인은?",
+    "choices": [
+      "미란(erosion)",
+      "위축(atrophy)",
+      "충혈(hyperemia)",
+      "이형성(dysplasia)",
+      "반응성섬유화(reactive fibrosis)"
+    ],
+    "answer": 5,
+    "trigger": "==역류식도염 궤양·기저부 손상 → 식도 내강 협착(좁아짐)== → **반응성섬유화(reactive fibrosis)**",
+    "explanation": "지속적인 위식도 역류로 식도 점막이 반복 손상·궤양화되어 기저부까지 침범하면, 치유 과정에서 콜라겐이 과도하게 침착되는 ==반응성 섬유화(reactive fibrosis, 반흔 형성)==가 일어나 ==식도 내강이 좁아지는 협착(stricture)==이 초래됩니다.",
+    "conceptTitle": "역류식도염(GERD) 주요 합병증 3가지",
+    "conceptBullets": [
+      "**1. 궤양·출혈**: 산에 의한 반복 점막 손상.",
+      "**2. 식도 협착**: 치유 과정의 ==반응성 섬유화==로 내강이 좁아짐.",
+      "**3. 바레트 식도**: 편평 → 원주상피 ==화생== → 식도샘암종 위험↑."
+    ]
+  },
+  {
+    "id": "u07_q12",
+    "chapter": "17장 위창자관",
+    "exam": "73회",
+    "number": 12,
+    "topic": "H. pylori 날문방위염 → 샘창자궤양",
+    "corrected": false,
+    "question": "Helicobacter pylori 감염으로 인한 만성날문방위염(chronic antral gastritis)이 샘창자소화궤양(duodenal ulcer)으로 악화되는 주요 원인은?",
+    "choices": [
+      "위점막 위축",
+      "위산 분비 증가",
+      "비타민 B12 결핍",
+      "요소분해효소 분비 증가",
+      "점막연관림프조직 활성화"
+    ],
+    "answer": 2,
+    "trigger": "==H. pylori 만성날문방위염 → 샘창자(십이지장) 소화궤양== → **위산 분비 증가** (+ 샘창자 중탄산염 감소)",
+    "explanation": "==H. pylori==에 의한 ==만성 날문방(전정부) 위염==은 소마토스타틴 분비(D세포)를 억제해 가스트린 분비를 늘림으로써 ==위산 분비 증가==와 샘창자 중탄산염 분비 감소를 일으켜 ==샘창자(십이지장) 소화궤양==으로 악화됩니다.\n• 참고: 위몸통·위바닥의 범위염이나 자가면역위염에서는 ==위점막 위축== 및 위산 감소(①③)가 나타납니다.",
+    "conceptTitle": "H. pylori 위염 부위별 결과 비교 (키워드84)",
+    "conceptBullets": [
+      "**날문방(전정부) 위염**: ==위산 분비 증가== + 중탄산염↓ → ==십이지장(샘창자) 궤양== (73회·75회!).",
+      "**위몸통·위바닥 위염 / 자가면역위염**: 벽세포 손상 → ==점막 위축== → 위산↓ · 가스트린↑ · Vit B₁₂↓."
+    ]
+  },
+  {
+    "id": "u07_q13",
+    "chapter": "17장 위창자관",
+    "exam": "73회",
+    "number": 14,
+    "topic": "APC 유전자·가족성폴립증",
+    "corrected": false,
+    "question": "Wnt 신호전달경로의 β-카테닌을 분해하는 종양억제유전자로서 돌연변이에 의해 가족성주름창자폴립증(familial polyposis)을 유발할 수 있는 것은?",
+    "choices": [
+      "APC",
+      "MYC",
+      "PTEN",
+      "RB",
+      "VHL"
+    ],
+    "answer": 1,
+    "trigger": "==Wnt 경로 β-카테닌 분해 종양억제유전자== + ==가족성주름창자폴립증(FAP)== → **APC**",
+    "explanation": "==APC(Adenomatous Polyposis Coli)==는 Wnt 신호전달경로의 핵심 음성조절자(종양억제유전자)로, 평소 ==β-카테닌과 결합해 분해를 촉진==합니다. APC 돌연변이가 생기면 β-카테닌이 축적되어 10대에 수많은 대장 용종이 생기는 상염색체 우성 질환 ==가족성 샘종성 폴립증(FAP)==과 대장암을 유발합니다.\n• ③ **PTEN**: PI3K/AKT 억제(코우덴 증후군) / ④ **RB**: G1/S 억제(망막모세포종) / ⑤ **VHL**: HIF 억제(신세포암).",
+    "conceptTitle": "APC 유전자 3회 연속 출제 포인트 (73·74·76회)",
+    "conceptBullets": [
+      "**기능**: Wnt 신호전달 억제(==β-카테닌 분해 촉진==), 대장암 초기 두 맞섬유전자 불활성화.",
+      "**질환**: 상염색체 우성 ==가족성 샘종 폴립증(FAP)== → 100% 대장암 진행 위험."
+    ]
+  },
+  {
+    "id": "u07_q14",
+    "chapter": "17장 위창자관",
+    "exam": "74회",
+    "number": 9,
+    "topic": "바레트식도·화생",
+    "corrected": false,
+    "question": "정상식도가 바레트식도로 변할 때 식도 점막층 내 상피 세포의 적응반응은?",
+    "choices": [
+      "비대",
+      "위축",
+      "화생",
+      "석회화",
+      "과다증식"
+    ],
+    "answer": 3,
+    "trigger": "==정상식도(편평상피) → 바레트식도(원주상피)== → 분화된 한 세포가 다른 유형으로 대체 → **화생(metaplasia)**",
+    "explanation": "만성 위식도 역류로 식도의 중층편평상피가 위산에 더 잘 견디는 원주상피(장상피)로 바뀌는 ==바레트 식도==는 ==화생(metaplasia)==의 가장 대표적인 예입니다(15년 2차 모의 4번과 동일 개념 반복!).",
+    "conceptTitle": "세포 적응반응 4종 1초 확인",
+    "conceptBullets": [
+      "**비대**: 세포 크기↑ / **과다증식**: 세포 수↑ / **위축**: 크기·수↓ / **화생**: ==한 유형의 성숙세포 → 다른 유형의 성숙세포== (바레트 식도, 흡연자 기관지 편평화생)."
+    ]
+  },
+  {
+    "id": "u07_q15",
+    "chapter": "17장 위창자관",
+    "exam": "74회",
+    "number": 10,
+    "topic": "가족성샘종폴립증·APC",
+    "corrected": false,
+    "question": "돌연변이에 의해 가족성샘종폴립증을 유발할 수 있는 유전자는?",
+    "choices": [
+      "APC",
+      "DCC",
+      "KRAS",
+      "TP53",
+      "VHL"
+    ],
+    "answer": 1,
+    "trigger": "==가족성샘종폴립증(FAP)== 유발 종양억제유전자 → **APC**",
+    "explanation": "==가족성샘종폴립증(FAP)==은 Wnt 경로 억제자인 ==APC 종양억제유전자==의 생식선 돌연변이로 발생하는 상염색체 우성 질환입니다(73회 14번 → 74회 10번 → 76회 12번 초빈출!).",
+    "conceptTitle": "대장암 관련 유전자 1초 정리",
+    "conceptBullets": [
+      "**APC**: ==가족성샘종폴립증(FAP)==, β-카테닌 분해, 발암 **초기**.",
+      "**KRAS**: 종양유전자, 변이 시 ==세툭시맙(항-EGFR) 내성==.",
+      "**TP53**: 발암 **후기**(샘종 → 침습암 전환)."
+    ]
+  },
+  {
+    "id": "u07_q16",
+    "chapter": "17장 위창자관",
+    "exam": "75회",
+    "number": 11,
+    "topic": "소화궤양 특성",
+    "corrected": false,
+    "question": "다음 특성을 지닌 소화기 질환은?\n• 헬리코박터균(Helicobacter pylori) 감염\n• 위날문(유문)이나 샘창자 점막의 손상\n• 위산 분비의 증가와 샘창자에서 중탄산염 분비의 감소",
+    "choices": [
+      "소화궤양",
+      "메켈곁주머니",
+      "메네트리에병",
+      "가족성샘종폴립증",
+      "카르시노이드종양"
+    ],
+    "answer": 1,
+    "trigger": "==H. pylori 감염 + 위날문·샘창자 점막 손상 + 위산↑·중탄산염↓== → **소화궤양**",
+    "explanation": "헬리코박터균 감염, 위날문방·샘창자 점막 손상, ==위산 분비 증가 및 샘창자 중탄산염 분비 감소==는 ==소화궤양(peptic ulcer)==의 전형적인 특성입니다.\n• ② **메켈곁주머니**: 태아 난황줄기 퇴화 불완전(선천성 게실) / ③ **메네트리에병**: 위 점액세포 과증식으로 거대 위주름·단백소실위병증 / ⑤ **카르시노이드종양**: 위장관 장크롬친화세포 기원 신경내분비종양.",
+    "conceptTitle": "소화궤양 vs 보기 질환 1초 정리",
+    "conceptBullets": [
+      "**소화궤양(PUD)**: ==H. pylori, NSAIDs==, 위산↑·중탄산염↓ → 출혈·천공·폐쇄 합병.",
+      "**메네트리에병**: TGF-α 과다 → ==거대 위주름 + 저단백혈증==."
+    ]
+  },
+  {
+    "id": "u07_q17",
+    "chapter": "17장 위창자관",
+    "exam": "76회",
+    "number": 11,
+    "topic": "자가면역위염·가스트린 증가",
+    "corrected": false,
+    "question": "위산분비를 자극하며, 자가면역위염 환자에서 분비가 증가하는 것은?",
+    "choices": [
+      "가스트린",
+      "세크레틴",
+      "인크레틴",
+      "소마토스타틴",
+      "콜레시스토카닌"
+    ],
+    "answer": 1,
+    "trigger": "==위산분비 자극== + ==자가면역위염(벽세포 파괴→위산↓→음성되먹임 해제)== → **가스트린(Gastrin) 증가**",
+    "explanation": "==자가면역위염==에서는 CD4⁺ T세포 및 자가항체에 의해 위몸통·위바닥의 ==벽세포가 파괴==되어 위산 분비가 감소(무산증)합니다. 위산에 의한 음성되먹임 억제가 풀리면서 날문방(전정부) ==G세포가 과다형성되어 가스트린 분비가 현저히 증가(고가스트린혈증)==합니다.",
+    "conceptTitle": "자가면역위염 3대 결과 암기 (키워드84 · GNUP16)",
+    "conceptBullets": [
+      "**1. 위산 감소(무산증)** → 전정부 G세포 과다형성 → ==고가스트린혈증(가스트린↑)==.",
+      "**2. 내인성 인자(IF) 결핍** → Vit B₁₂ 흡수↓ → ==악성빈혈(거대적아구성 빈혈)==.",
+      "**3. 점막위축·장상피화생** → 위샘암종·유암종(카르시노이드) 위험↑."
+    ]
+  },
+  {
+    "id": "u07_q18",
+    "chapter": "17장 위창자관",
+    "exam": "76회",
+    "number": 12,
+    "topic": "직장결장암·APC",
+    "corrected": false,
+    "question": "직장결장암의 다단계 발암과정에서 다음 설명에 해당하는 유전자는?\n• 종양억제유전자\n• 종양진행 초기에 두 맞섬유전자(allele)에서 불활성화됨\n• β-카테닌의 분해에 관여함",
+    "choices": [
+      "APC",
+      "TP53",
+      "KRAS",
+      "BRAF",
+      "TCF4"
+    ],
+    "answer": 1,
+    "trigger": "==종양억제유전자 + 초기 두 맞섬유전자 불활성화 + β-카테닌 분해== → **APC**",
+    "explanation": "직장결장암 다단계 발암의 가장 ==초기== 단계에서 두 맞섬유전자(allele)가 모두 불활성화(Knudson 2-hit)되며 ==β-카테닌 분해==에 관여하는 종양억제유전자는 ==APC==입니다.\n• ② **TP53**은 발암 **후기**에 불활성화 / ③④ **KRAS·BRAF**는 활성화되는 **종양유전자**.",
+    "conceptTitle": "APC–β-카테닌 신호경로 1줄 요약",
+    "conceptBullets": [
+      "**정상 APC**: β-카테닌 분해 → 증식 억제. / **APC 소실**: β-카테닌 핵 이동 + TCF 결합 → ==MYC·사이클린 D1 전사 활성화== → 용종·암."
+    ]
+  },
+  {
+    "id": "u07_q19",
+    "chapter": "17장 위창자관",
+    "exam": "76회",
+    "number": 19,
+    "topic": "크론병 사례 (19~20)",
+    "corrected": false,
+    "question": "[19~20] 20대 남자가 특별한 이유를 알 수 없이 한 달 이상 설사, 복통, 체중감소가 나타났으며, 검사결과는 다음과 같다.\n• 대장내시경 검사 결과, 소장 끝과 대장 여러 곳에서 종주형 궤양과 자갈모양 점막 형태의 비연속성 염증 병소가 관찰됨\n• 유전자 검사 결과 세균 성분과 결합하여 NF-κB 신호 전달경로를 활성화시키는 것으로 알려진 유전자의 변이가 확인됨\n\n이 환자의 질환은?",
+    "choices": [
+      "크론병(Crohn disease)",
+      "휘플병(Whipple disease)",
+      "궤양대장염(ulcerative colitis)",
+      "바이러스위장염(viral gastroenteritis)",
+      "과민대장증후군(irritable bowel syndrome)"
+    ],
+    "answer": 1,
+    "trigger": "==소장 끝(회장 말단) + 종주형 궤양 + 자갈모양 점막 + 비연속성(건너뛰기) 염증== → **크론병(Crohn disease)**",
+    "explanation": "젊은 성인에서 만성 설사·복통·체중감소와 함께 ==소장 끝(말단 회장)과 대장의 비연속성(건너뛰기) 염증, 종주형 궤양, 자갈모양 점막(cobblestone appearance)==이 관찰되면 전형적인 ==크론병(Crohn disease)==입니다.",
+    "conceptTitle": "크론병 내시경·임상 4대 키워드",
+    "conceptBullets": [
+      "**키워드**: ==소장 끝(말단 회장)== · ==비연속성(건너뛰기)== · ==종주형 궤양== · ==자갈모양 점막==."
+    ]
+  },
+  {
+    "id": "u07_q20",
+    "chapter": "17장 위창자관",
+    "exam": "76회",
+    "number": 20,
+    "topic": "크론병 유전자·NOD2 (사례)",
+    "corrected": false,
+    "question": "[19~20 사례 연계] 이 환자(크론병)에게서 확인된 변이 유전자로 예상할 수 있는 것은?",
+    "choices": [
+      "ECM1",
+      "FBN1",
+      "BRCA1",
+      "NOD2",
+      "COL3A1"
+    ],
+    "answer": 4,
+    "trigger": "==크론병 + 세균 성분(펩티도글리칸) 결합 → NF-κB 활성화 유전자== → **NOD2**",
+    "explanation": "==크론병==과 가장 강하게 연관된 대표 감수성 유전자는 ==NOD2(CARD15)==로, 세포 내 세균 펩티도글리칸 성분과 결합해 ==NF-κB 신호전달경로==를 활성화하는 선천면역 수용체를 암호화합니다(그 외 ATG16L1, IRGM 연관).\n• ② **FBN1**: 마르판증후군(피브릴린-1) / ③ **BRCA1**: 유전성 유방암·난소암 / ⑤ **COL3A1**: 혈관형 엘러스-단로스 증후군.",
+    "conceptTitle": "크론병 감수성 유전자 3종 (범문 9판)",
+    "conceptBullets": [
+      "**NOD2**: 세균 펩티도글리칸 인식 → ==NF-κB 활성화== (크론병 최다 연관!).",
+      "**ATG16L1 · IRGM**: 자가포식(autophagy) 관련 유전자."
+    ]
+  },
+  {
+    "id": "u07_q21",
+    "chapter": "17장 위창자관",
+    "exam": "77회",
+    "number": 11,
+    "topic": "NSAID 소화궤양 기전",
+    "corrected": false,
+    "question": "비스테로이드항염증제 사용 증가로 인한 소화궤양 유발의 주요 기전은?",
+    "choices": [
+      "위산 생성 증가",
+      "점막방어장벽 손상",
+      "자가항체 반응 증가",
+      "요소분해효소 활성 증가",
+      "점막연관림프조직 활성 유도"
+    ],
+    "answer": 2,
+    "trigger": "==NSAIDs(COX 억제 → 프로스타글란딘↓)== → 점액·중탄산염·혈류↓ → **점막방어장벽 손상**",
+    "explanation": "==비스테로이드항염증제(NSAIDs)==는 COX-1을 억제하여 위점막 보호에 필수적인 ==프로스타글란딘(PGE₂) 합성을 차단==함으로써 점액·중탄산염 분비와 점막 혈류를 떨어뜨려 ==점막방어장벽(위점막 보호기전)을 손상==시켜 소화궤양을 유발합니다.\n• ③ 자가항체 반응: 자가면역위염 / ④ 요소분해효소(urease)·⑤ MALT 활성화: *H. pylori* 감염.",
+    "conceptTitle": "NSAIDs vs H. pylori 소화궤양 기전 대비",
+    "conceptBullets": [
+      "**NSAIDs**: COX 억제 → 프로스타글란딘↓ → ==점막방어장벽 손상== (점액·중탄산염·혈류↓).",
+      "**H. pylori**: 편모·==요소분해효소(urease)==·부착소·독소 CagA → 만성위염·위산↑·MALT 림프종."
+    ]
+  }
+]
+</script>
+
+<script id="unit-unseen" type="application/json">
+[
+  {
+    "id": "u07_unseen_1",
+    "title": "식도정맥류 · 호산구식도염 (17장)",
+    "detail": "• ==식도정맥류==: 간경화·==문맥고혈압==으로 점막밑 정맥이 확장 → 파열 시 ==치명적 토혈(상부위장관 출혈)==.\n• ==호산구식도염==: 상피내 호산구 증가, 아토피 환자에서 호발."
+  },
+  {
+    "id": "u07_unseen_2",
+    "title": "감염성 장염 & 흡수장애 3종 (17장)",
+    "detail": "• ==콜레라==: 콜레라 독소 → cAMP↑ → 장관 내 ==Cl⁻ 방출 + HCO₃⁻·Na⁺·수분 축적==(쌀뜨물 설사).\n• ==장티푸스==: 작은창자 ==M세포== 침습.\n• ==복강질환(셀리악병)==: 글루텐(글리아딘) → T세포 활성화(==HLA-DQ==) → 소장 융모 위축."
+  },
+  {
+    "id": "u07_unseen_3",
+    "title": "치핵 · 급성막창자꼬리염(충수염) · 린치증후군 (17장)",
+    "detail": "• ==치핵==: 곧창자정맥얼기 내 정맥압 증가.\n• ==급성막창자꼬리염==: 분변석 등 내강 폐쇄 → ==정맥유출 억제하는 내강내 압력 상승== → 허혈·괴사.\n• ==유전성 비용종 대장암(린치증후군)==: DNA 불일치복구 유전자(==MSH2, MLH1==) 결함 → ==미소위성체 불안정성(MSI)==."
+  }
+]
+</script>
+
+<script>
+(function() {
+  const meta = JSON.parse(document.getElementById('unit-meta').textContent);
+  const questions = JSON.parse(document.getElementById('unit-questions').textContent);
+  const unseenItems = JSON.parse(document.getElementById('unit-unseen').textContent);
+
+  document.getElementById('unit-kicker-text').textContent = `${meta.subject} · ${String(meta.order).padStart(2, '0')}단원`;
+  document.getElementById('unit-subtitle-badge').textContent = meta.subtitle;
+  document.getElementById('unit-title').textContent = meta.title;
+
+  const STORAGE_KEY = meta.storagePrefix;
+  let state = {
+    answers: {},
+    struck: {},
+    starred: {},
+    unseenDone: {},
+    filter: 'all',
+    chapter: 'all',
+    allExpOpen: false,
+    theme: 'light'
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('theme-toggle-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Inline highlighter: ==keyword== -> amber mark, **bold** -> accent bold
+  function formatRich(str) {
+    let s = escapeHtml(str);
+    s = s.replace(/==([^=]+)==/g, '<mark class="kw-mark">$1</mark>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="kw-bold">$1</strong>');
+    return s;
+  }
+
+  function renderChapters() {
+    const chapters = [];
+    questions.forEach(q => {
+      if (q.chapter && chapters.indexOf(q.chapter) === -1) chapters.push(q.chapter);
+    });
+    const bar = document.getElementById('chapter-bar');
+    if (chapters.length <= 1) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.innerHTML =
+      `<button type="button" class="ch-chip ${state.chapter === 'all' ? 'active' : ''}" data-chapter="all">전 소단원 (${questions.length})</button>` +
+      chapters.map(ch => {
+        const cnt = questions.filter(q => q.chapter === ch).length;
+        return `<button type="button" class="ch-chip ${state.chapter === ch ? 'active' : ''}" data-chapter="${escapeHtml(ch)}">${escapeHtml(ch)} (${cnt})</button>`;
+      }).join('');
+  }
+
+  function renderStats() {
+    const total = questions.length;
+    let solved = 0, correct = 0, wrong = 0, starred = 0;
+    questions.forEach(q => {
+      const a = state.answers[q.id];
+      if (a) {
+        solved++;
+        if (a === q.answer) correct++;
+        else wrong++;
+      }
+      if (state.starred[q.id]) starred++;
+    });
+    const acc = solved ? Math.round((correct / solved) * 100) : 0;
+    document.getElementById('progress-fill').style.width = (total ? (solved / total) * 100 : 0) + '%';
+    document.getElementById('stat-solved').textContent = solved + '/' + total;
+    document.getElementById('stat-acc').textContent = acc + '%';
+    document.getElementById('stat-wrong').textContent = String(wrong);
+    document.getElementById('stat-star').textContent = String(starred);
+
+    document.querySelectorAll('#filter-chips .chip').forEach(c => {
+      const f = c.getAttribute('data-filter');
+      c.classList.toggle('active', f === state.filter);
+      if (f === 'all') c.textContent = `전체 (${total})`;
+      if (f === 'unsolved') c.textContent = `미풀이 (${total - solved})`;
+      if (f === 'wrong') c.textContent = `오답 (${wrong})`;
+      if (f === 'starred') c.textContent = `★ 북마크 (${starred})`;
+    });
+  }
+
+  function buildConceptHtml(q) {
+    let html = '';
+    if (q.conceptTable && q.conceptTable.headers && q.conceptTable.rows) {
+      html += '<table class="mini-table"><thead><tr>';
+      q.conceptTable.headers.forEach(h => { html += `<th>${formatRich(h)}</th>`; });
+      html += '</tr></thead><tbody>';
+      q.conceptTable.rows.forEach(row => {
+        html += '<tr>';
+        row.forEach(cell => { html += `<td>${formatRich(cell)}</td>`; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (q.conceptBullets && q.conceptBullets.length) {
+      html += '<ul>';
+      q.conceptBullets.forEach(b => { html += `<li>${formatRich(b)}</li>`; });
+      html += '</ul>';
+    }
+    return html;
+  }
+
+  const circleNums = ['①', '②', '③', '④', '⑤'];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-list');
+    const filtered = questions.filter(q => {
+      if (state.chapter !== 'all' && q.chapter !== state.chapter) return false;
+      const a = state.answers[q.id];
+      if (state.filter === 'unsolved') return !a;
+      if (state.filter === 'wrong') return a && a !== q.answer;
+      if (state.filter === 'starred') return !!state.starred[q.id];
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = `<div class="empty-state">현재 조건에 해당하는 문제가 없습니다.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(q => {
+      const idx = questions.indexOf(q) + 1;
+      const userAns = state.answers[q.id];
+      const isSolved = !!userAns;
+      const isCorrect = isSolved && userAns === q.answer;
+      const cardClass = isSolved ? (isCorrect ? 'q-card state-ok' : 'q-card state-err') : 'q-card';
+      const struckMap = state.struck[q.id] || {};
+      const expOpen = isSolved || state.allExpOpen;
+
+      const choicesHtml = q.choices.map((ch, i) => {
+        const num = i + 1;
+        let cls = 'choice-btn';
+        if (struckMap[num]) cls += ' struck';
+        if (isSolved) {
+          if (num === q.answer) cls += ' correct';
+          else if (num === userAns && userAns !== q.answer) cls += ' wrong';
+        }
+        return `
+          <div class="choice-row">
+            <button type="button" class="${cls}" data-action="choose" data-qid="${q.id}" data-num="${num}">
+              <span class="choice-idx">${circleNums[i]}</span>
+              <span>${escapeHtml(ch)}</span>
+            </button>
+            <button type="button" class="strike-btn ${struckMap[num] ? 'active' : ''}" data-action="strike" data-qid="${q.id}" data-num="${num}" title="소거선">×</button>
+          </div>
+        `;
+      }).join('');
+
+      const caseHtml = q.caseData ? `
+        <div class="case-box">
+          <div class="case-label">공통 지문</div>
+          <div>${escapeHtml(q.caseData)}</div>
+        </div>
+      ` : '';
+
+      const triggerHtml = q.trigger ? `
+        <div class="trigger-bar">
+          <span class="trigger-label">⚡ 정답 직결</span>
+          <span>${formatRich(q.trigger)}</span>
+        </div>
+      ` : '';
+
+      const correctedBadge = q.corrected ? `<span class="q-corrected">수정사항 반영</span>` : '';
+      const correctionNote = q.correctionNote ? `<div class="correction-note">※ 수정사항 반영: ${escapeHtml(q.correctionNote)}</div>` : '';
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="q-num">Q${idx}</span>
+              <span class="q-exam">${escapeHtml(q.exam)} · ${q.number}번</span>
+              ${q.chapter ? `<span class="q-tag">${escapeHtml(q.chapter)}</span>` : ''}
+              <span class="q-tag">${escapeHtml(q.topic)}</span>
+              ${correctedBadge}
+            </div>
+            <button type="button" class="star-btn ${state.starred[q.id] ? 'starred' : ''}" data-action="star" data-qid="${q.id}" title="북마크">
+              ${state.starred[q.id] ? '★' : '☆'}
+            </button>
+          </div>
+          ${caseHtml}
+          <p class="q-stem">${escapeHtml(q.question)}</p>
+          <div class="choices">${choicesHtml}</div>
+          <div class="exp-wrap ${expOpen ? 'open' : ''}" id="exp-${q.id}">
+            ${triggerHtml}
+            <div class="exp-box">
+              <div class="exp-head">
+                <span class="ans-badge">정답 ${circleNums[q.answer - 1]} ${escapeHtml(q.choices[q.answer - 1])}</span>
+                ${isSolved ? `<span>${isCorrect ? '✅ 정답' : '❌ 오답'}</span>` : ''}
+              </div>
+              <p class="exp-body">${formatRich(q.explanation)}</p>
+              ${correctionNote}
+            </div>
+            ${q.conceptTitle ? `
+            <div class="concept-card">
+              <button type="button" class="concept-toggle" data-action="toggle-concept" data-qid="${q.id}">
+                <span>📌 이 문제 핵심 정리 — ${escapeHtml(q.conceptTitle)}</span>
+                <span class="concept-arrow">${isSolved ? '▲ 접기' : '▼ 펼치기'}</span>
+              </button>
+              <div class="concept-body ${isSolved ? 'open' : ''}" id="concept-${q.id}">
+                ${buildConceptHtml(q)}
+              </div>
+            </div>` : ''}
+          </div>
+          <div class="q-footer">
+            ${isSolved ? `<button type="button" class="mini-btn" data-action="reset-one" data-qid="${q.id}">이 문제 다시 풀기</button>` : `<button type="button" class="mini-btn" data-action="peek-exp" data-qid="${q.id}">해설 보기</button>`}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderUnseen() {
+    const wrap = document.getElementById('unseen-wrap');
+    if (!unseenItems || !unseenItems.length) {
+      wrap.style.display = 'none';
+      return;
+    }
+    const body = document.getElementById('unseen-body');
+    body.innerHTML = unseenItems.map(item => {
+      const done = !!state.unseenDone[item.id];
+      return `
+        <label class="check-item ${done ? 'done' : ''}">
+          <input type="checkbox" data-unseen-id="${item.id}" ${done ? 'checked' : ''} />
+          <div>
+            <strong>${formatRich(item.title)}</strong>
+            <div style="white-space:pre-line;margin-top:4px;color:var(--text-muted);">${formatRich(item.detail)}</div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('quiz-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const qid = btn.getAttribute('data-qid');
+
+    if (action === 'choose') {
+      state.answers[qid] = Number(btn.getAttribute('data-num'));
+      saveState(); renderStats(); renderQuiz();
+    } else if (action === 'strike') {
+      const num = Number(btn.getAttribute('data-num'));
+      if (!state.struck[qid]) state.struck[qid] = {};
+      state.struck[qid][num] = !state.struck[qid][num];
+      saveState(); renderQuiz();
+    } else if (action === 'star') {
+      state.starred[qid] = !state.starred[qid];
+      saveState(); renderStats(); renderQuiz();
+      showToast(state.starred[qid] ? '★ 북마크에 추가했습니다.' : '북마크를 해제했습니다.');
+    } else if (action === 'toggle-concept') {
+      const box = document.getElementById('concept-' + qid);
+      if (box) {
+        const opened = box.classList.toggle('open');
+        const arrow = btn.querySelector('.concept-arrow');
+        if (arrow) arrow.textContent = opened ? '▲ 접기' : '▼ 펼치기';
+      }
+    } else if (action === 'peek-exp') {
+      const exp = document.getElementById('exp-' + qid);
+      if (exp) exp.classList.toggle('open');
+    } else if (action === 'reset-one') {
+      delete state.answers[qid];
+      delete state.struck[qid];
+      saveState(); renderStats(); renderQuiz();
+    }
+  });
+
+  document.getElementById('filter-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.filter = chip.getAttribute('data-filter');
+    saveState(); renderStats(); renderQuiz();
+  });
+
+  document.getElementById('chapter-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.ch-chip');
+    if (!chip) return;
+    state.chapter = chip.getAttribute('data-chapter');
+    saveState(); renderChapters(); renderQuiz();
+  });
+
+  document.getElementById('retry-wrong-btn').addEventListener('click', () => {
+    let count = 0;
+    questions.forEach(q => {
+      if (state.answers[q.id] && state.answers[q.id] !== q.answer) {
+        delete state.answers[q.id];
+        delete state.struck[q.id];
+        count++;
+      }
+    });
+    if (!count) { showToast('현재 오답 문제가 없습니다.'); return; }
+    state.filter = 'unsolved';
+    saveState(); renderStats(); renderQuiz();
+    showToast(`오답 ${count}문항을 다시 풀 수 있게 초기화했습니다.`);
+  });
+
+  document.getElementById('toggle-all-exp-btn').addEventListener('click', (e) => {
+    state.allExpOpen = !state.allExpOpen;
+    e.target.textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+    saveState(); renderQuiz();
+  });
+
+  document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); saveState();
+  });
+
+  document.getElementById('ql-close-btn').addEventListener('click', () => {
+    document.getElementById('ql-banner').classList.add('hidden');
+  });
+
+  const resetModal = document.getElementById('reset-modal');
+  document.getElementById('reset-btn').addEventListener('click', () => resetModal.classList.add('open'));
+  document.getElementById('modal-cancel-btn').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+    state.answers = {}; state.struck = {}; state.filter = 'all';
+    saveState(); renderStats(); renderQuiz();
+    resetModal.classList.remove('open');
+    showToast('풀이 기록을 초기화했습니다.');
+  });
+
+  document.getElementById('unseen-toggle-btn').addEventListener('click', () => {
+    const body = document.getElementById('unseen-body');
+    const opened = body.classList.toggle('open');
+    document.getElementById('unseen-arrow').textContent = opened ? '▲ 접기' : '▼ 펼치기';
+  });
+  document.getElementById('unseen-body').addEventListener('change', (e) => {
+    const id = e.target.getAttribute('data-unseen-id');
+    if (!id) return;
+    state.unseenDone[id] = e.target.checked;
+    saveState(); renderUnseen();
+  });
+
+  // Apple Pencil Scratchpad
+  const canvas = document.getElementById('pad-canvas');
+  const ctx = canvas.getContext('2d');
+  const padToolbar = document.getElementById('pad-toolbar');
+  const padToggleBtn = document.getElementById('pad-toggle-btn');
+  let padActive = false, drawing = false, penColor = '#1f242c', penSize = 2.4, erasing = false;
+  let strokes = [], currentStroke = null;
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawStrokes();
+  }
+  function redrawStrokes() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    strokes.forEach(st => {
+      if (st.points.length < 2) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = st.size;
+      ctx.globalCompositeOperation = st.erasing ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = st.erasing ? 'rgba(0,0,0,1)' : st.color;
+      ctx.beginPath();
+      ctx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function setPadActive(on) {
+    padActive = on;
+    canvas.classList.toggle('active', on);
+    padToolbar.classList.toggle('active', on);
+    padToggleBtn.classList.toggle('active', on);
+    if (on) resizeCanvas();
+  }
+  padToggleBtn.addEventListener('click', () => setPadActive(!padActive));
+  document.getElementById('pad-done-btn').addEventListener('click', () => setPadActive(false));
+  document.getElementById('pad-clear-btn').addEventListener('click', () => { strokes = []; redrawStrokes(); });
+  document.getElementById('pad-undo-btn').addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
+  document.getElementById('pad-eraser-btn').addEventListener('click', (e) => {
+    erasing = !erasing; e.target.classList.toggle('active', erasing);
+  });
+  padToolbar.addEventListener('click', (e) => {
+    const dot = e.target.closest('.pen-dot');
+    if (!dot) return;
+    erasing = false;
+    document.getElementById('pad-eraser-btn').classList.remove('active');
+    padToolbar.querySelectorAll('.pen-dot').forEach(d => d.classList.remove('selected'));
+    dot.classList.add('selected');
+    penColor = dot.getAttribute('data-color');
+    penSize = Number(dot.getAttribute('data-size'));
+  });
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!padActive) return;
+    drawing = true; canvas.setPointerCapture(e.pointerId);
+    currentStroke = { color: penColor, size: erasing ? 18 : penSize, erasing, points: [{ x: e.clientX, y: e.clientY }] };
+    strokes.push(currentStroke);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !currentStroke) return;
+    currentStroke.points.push({ x: e.clientX, y: e.clientY });
+    redrawStrokes();
+  });
+  canvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
+  window.addEventListener('resize', () => { if (padActive) resizeCanvas(); });
+
+  loadState();
+  applyTheme();
+  document.getElementById('toggle-all-exp-btn').textContent = state.allExpOpen ? '해설 전체 접기' : '해설 전체 펼치기';
+  renderChapters();
+  renderStats();
+  renderQuiz();
+  renderUnseen();
+})();
+</script>
+</body>
+</html>
